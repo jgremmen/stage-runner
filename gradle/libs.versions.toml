@@ -8,6 +8,11 @@ junit = '6.1.+'
 lombok =  '[1.18,1.19)'
 spring = '[5.3,7.2)'
 
+# Spring Framework major versions the library is tested against (stage-runner.spring-compatibility)
+spring5 = '[5.3,6.0)'
+spring6 = '[6.0,7.0)'
+spring7 = '[7.0,7.2)'
+
 [libraries]
 byte-buddy = { module = 'net.bytebuddy:byte-buddy', version.ref = 'byte-buddy' }
 jetbrains-annotations = { module = 'org.jetbrains:annotations', version.ref = 'jetbrains-annotations' }

@@ -478,10 +478,11 @@ loaders must be able to load the stage runner library and Spring. Otherwise, the
 The project uses the Gradle wrapper and a Java 21 toolchain.
 
 ```bash
-./gradlew build          # compile, test, and assemble
-./gradlew test           # run unit tests (includes the module path tests)
-./gradlew moduleTest     # run the module path integration tests only
-./gradlew javadoc        # generate API documentation
+./gradlew build                    # compile, test, and assemble
+./gradlew test                     # run unit tests (includes the module path tests)
+./gradlew moduleTest               # run the module path integration tests only
+./gradlew springCompatibilityTest  # run all tests against Spring 5, 6 and 7 (part of build)
+./gradlew javadoc                  # generate API documentation
 ```
 
 Build outputs are written to `.build/`.
