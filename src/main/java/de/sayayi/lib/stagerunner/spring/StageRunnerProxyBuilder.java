@@ -27,7 +27,7 @@ import java.util.List;
  * Strategy for creating the proxy that implements a user defined stage runner interface.
  * <p>
  * The proxy exposes the single functional method of the stage runner interface and delegates its invocation to a
- * {@link StageRunnerFactory} for the configured stage enumeration.
+ * {@link StageRunnerFactory} for the configured stage enum type.
  *
  * @author Jeroen Gremmen
  * @since 0.3.0
@@ -45,7 +45,7 @@ public interface StageRunnerProxyBuilder
    * callback for the execution. At most one entry is a {@code CallbackParameter}, and only for a parameter whose type
    * is assignable to {@link de.sayayi.lib.stagerunner.StageRunnerCallback StageRunnerCallback}.
    *
-   * @param stageType                   stage enumeration type, not {@code null}
+   * @param stageType                   stage enum type, not {@code null}
    * @param stageRunnerInterfaceType    stage runner interface type, not {@code null}
    * @param stageRunnerInterfaceMethod  functional interface method of {@code stageRunnerInterfaceType}, not
    *                                    {@code null}
@@ -56,7 +56,7 @@ public interface StageRunnerProxyBuilder
    * @return  stage runner proxy instance, never {@code null}
    *
    * @param <R>  stage runner interface type
-   * @param <S>  stage enumeration type
+   * @param <S>  stage enum type
    *
    * @throws StageRunnerConfigurationException  if the proxy cannot be built for the given interface
    */

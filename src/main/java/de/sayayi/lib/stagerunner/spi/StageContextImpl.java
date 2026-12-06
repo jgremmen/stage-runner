@@ -42,7 +42,7 @@ import static java.util.Objects.requireNonNull;
  * <p>
  * Instances are not thread safe and must only be used by the thread executing the stage runner.
  *
- * @param <S>  Stage enum type
+ * @param <S>  stage enum type
  *
  * @author Jeroen Gremmen
  * @since 0.3.0
@@ -266,6 +266,8 @@ final class StageContextImpl<S extends Enum<S>> implements StageContext<S>
    * {@inheritDoc}
    * <p>
    * The stage function is looked up by its exact name, without copying all named stage functions of the factory.
+   *
+   * @since 0.4.0
    */
   @Override
   public boolean enableNamedStageFunction(@NotNull String name)
@@ -476,6 +478,8 @@ final class StageContextImpl<S extends Enum<S>> implements StageContext<S>
    *
    * @throws RuntimeException  any exception thrown by the exception handler of {@code callback}
    * @throws Error             any error thrown by the stage function
+   *
+   * @since 0.4.0
    */
   private void executeStageFunction(@NotNull StageOrderFunction<S> stageFunctionEntry,
                                     @NotNull StageRunnerCallback<S> callback)
@@ -625,7 +629,7 @@ final class StageContextImpl<S extends Enum<S>> implements StageContext<S>
    * Adapter exposing a {@link StageOrderFunction} together with its current execution state through the public
    * {@link Function} view returned by {@link StageContext#getFunctions()}.
    *
-   * @param <S>  stage enumeration type
+   * @param <S>  stage enum type
    */
   @SuppressWarnings("ClassCanBeRecord")
   private static final class FunctionAdapter<S extends Enum<S>> implements Function<S>

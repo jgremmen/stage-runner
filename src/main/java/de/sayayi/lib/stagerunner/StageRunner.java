@@ -29,7 +29,7 @@ import static de.sayayi.lib.stagerunner.StageRunnerCallback.defaultCallback;
  * A new instance can be {@link StageRunnerFactory#createRunner() created} by the stage runner factory. The runners
  * provided by this library can be run any number of times; each run uses its own {@link StageContext stage context}.
  *
- * @param <S>  Stage enum type
+ * @param <S>  stage enum type
  *
  * @author Jeroen Gremmen
  * @since 0.3.0

@@ -22,6 +22,7 @@
  *   <li>{@link de.sayayi.lib.stagerunner.exception.StageRunnerConfigurationException} signals an invalid stage
  *       runner or stage function configuration.</li>
  * </ul>
+ * <p>
  * Both exceptions are unchecked.
  *
  * @author Jeroen Gremmen

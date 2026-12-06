@@ -54,6 +54,7 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
  *     chosen; equally strong matches of different entries are rejected as ambiguous.
  *   </li>
  * </ol>
+ * <p>
  * Matching by parameter name requires the parameter names to be present in the class file, i.e. the class must be
  * compiled with {@code -parameters}. Without them, the third rule matches by type only. The parameter names of the
  * stage runner interface are required as well, unless every data parameter is annotated with a name. An annotation

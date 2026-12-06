@@ -50,7 +50,7 @@ import org.jetbrains.annotations.NotNull;
  *   </li>
  * </ul>
  *
- * @param <S>  Stage enum type
+ * @param <S>  stage enum type
  *
  * @author Jeroen Gremmen
  * @since 0.3.0

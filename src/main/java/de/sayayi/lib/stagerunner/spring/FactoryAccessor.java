@@ -27,7 +27,7 @@ import org.jetbrains.annotations.NotNull;
  * Proxies created by the default {@link StageRunnerProxyBuilder} implement this interface. Casting a proxy to
  * {@code FactoryAccessor} allows applications to register additional stage functions programmatically.
  *
- * @param <S>  Stage enum type
+ * @param <S>  stage enum type
  *
  * @author Jeroen Gremmen
  * @since 0.3.2

@@ -24,7 +24,7 @@ import org.jetbrains.annotations.NotNull;
  * Stage functions are registered with a {@link StageFunctionConfigurer}, either on the factory (applying to every
  * execution) or on the {@link StageContext} (applying to the current execution only).
  *
- * @param <S>  Stage enum type
+ * @param <S>  stage enum type
  *
  * @author Jeroen Gremmen
  * @since 0.3.0

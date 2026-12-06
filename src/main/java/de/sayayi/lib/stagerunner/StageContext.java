@@ -63,13 +63,14 @@ import static java.util.Objects.requireNonNull;
  *     this point.
  *   </li>
  * </ul>
+ * <p>
  * If a function cannot be added at its position, the function is not added, the execution is aborted and a
  * {@link StageRunnerConfigurationException StageRunnerConfigurationException} is thrown. Adding functions after the
  * execution has terminated also results in this exception. The same rules apply to enabling named stage functions.
  * <p>
  * A stage context is bound to the thread executing the stage runner and is not thread safe.
  *
- * @param <S>  Stage enum type
+ * @param <S>  stage enum type
  *
  * @author Jeroen Gremmen
  * @since 0.3.0
@@ -228,7 +229,7 @@ public interface StageContext<S extends Enum<S>> extends StageFunctionConfigurer
   /**
    * Read only view of a stage function within a stage runner execution.
    *
-   * @param <S>  stage enumeration type
+   * @param <S>  stage enum type
    *
    * @see StageContext#getFunctions()
    *
@@ -248,7 +249,7 @@ public interface StageContext<S extends Enum<S>> extends StageFunctionConfigurer
     /**
      * Returns the stage this function belongs to.
      *
-     * @return  stage enumeration, never {@code null}
+     * @return  stage, never {@code null}
      */
     @Contract(pure = true)
     @NotNull S getStage();

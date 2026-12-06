@@ -44,7 +44,18 @@ import static org.junit.jupiter.api.Assertions.*;
  *     stage functions added dynamically during an execution, including the rejection of functions positioned before
  *     the current stage function and of named stage functions which cannot be enabled
  *   </li>
- *   <li>the function states reported after a rejected stage function or a failing callback</li>
+ *   <li>
+ *     the function states reported after a rejected stage function or a failing callback, and the stage of a failed
+ *     function being neither completed nor processed
+ *   </li>
+ *   <li>
+ *     aborting an execution from a callback or a stage function, and running a stage runner multiple times
+ *   </li>
+ *   <li>
+ *     the exception handling: exception handlers which return normally, the wrapping performed by the default
+ *     exception handler, configuration exceptions passed to their own handler, errors rethrown unchanged and
+ *     exceptions from {@code postStageFunctionCallback} which do not mask a preceding exception
+ *   </li>
  * </ul>
  *
  * @author Jeroen Gremmen

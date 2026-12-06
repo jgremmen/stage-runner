@@ -28,16 +28,26 @@
  * <p>
  * The module exports the following packages:
  * <ul>
- *   <li>{@link de.sayayi.lib.stagerunner}: the public API, consisting of the stage runner, factory, stage function,
- *       stage context and callback interfaces.</li>
- *   <li>{@link de.sayayi.lib.stagerunner.exception}: the unchecked exceptions thrown by the library.</li>
- *   <li>{@link de.sayayi.lib.stagerunner.spi}: ready to use and reusable base implementations of the API, including
- *       {@link de.sayayi.lib.stagerunner.spi.DefaultStageRunnerFactory}.</li>
- *   <li>{@link de.sayayi.lib.stagerunner.spring}: optional integration with the Spring Framework. It discovers
- *       annotated methods on Spring managed beans and wires them into a stage runner factory, so applications can
- *       declare stage functions instead of registering them manually.</li>
- *   <li>{@link de.sayayi.lib.stagerunner.spring.annotation}: the annotations used for declaring stage functions and
- *       their data parameters in the Spring integration.</li>
+ *   <li>
+ *     {@link de.sayayi.lib.stagerunner}: the public API, consisting of the stage runner, factory, stage function, stage
+ *     function configurer, stage context and callback interfaces.
+ *   </li>
+ *   <li>
+ *     {@link de.sayayi.lib.stagerunner.exception}: the unchecked exceptions thrown by the library.
+ *   </li>
+ *   <li>
+ *     {@link de.sayayi.lib.stagerunner.spi}: ready to use and reusable base implementations of the API, including
+ *     {@link de.sayayi.lib.stagerunner.spi.DefaultStageRunnerFactory}.
+ *   </li>
+ *   <li>
+ *     {@link de.sayayi.lib.stagerunner.spring}: optional integration with the Spring Framework. It discovers annotated
+ *     methods on Spring managed beans and wires them into a stage runner factory, so applications can declare stage
+ *     functions instead of registering them manually.
+ *   </li>
+ *   <li>
+ *     {@link de.sayayi.lib.stagerunner.spring.annotation}: the annotations used for declaring stage functions and their
+ *     data parameters in the Spring integration.
+ *   </li>
  * </ul>
  * <p>
  * The Spring integration requires Spring Framework and ByteBuddy at runtime. Both are optional dependencies and are not

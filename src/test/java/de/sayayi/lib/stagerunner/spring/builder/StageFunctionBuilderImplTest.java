@@ -250,6 +250,12 @@ class StageFunctionBuilderImplTest
    * Builds a stage function for {@link TestTarget#process(CharSequence)} with the given data types, runs it with data
    * values named after their entry ({@code "weak"} is a {@link StringBuilder}, all others are strings) and returns the
    * value bound to the parameter.
+   *
+   * @param dataNameTypeMap  data names and types passed to the stage function builder
+   *
+   * @return  string representation of the value bound to the {@code CharSequence} parameter
+   *
+   * @throws ReflectiveOperationException  if method {@code process(CharSequence)} cannot be found on the test target
    */
   private String boundCharSequence(Map<String,ResolvableType> dataNameTypeMap) throws ReflectiveOperationException
   {

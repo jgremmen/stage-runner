@@ -43,7 +43,7 @@ import static java.util.Objects.requireNonNull;
  * affect that execution; they apply to executions started afterwards. Named stage functions become available for
  * enabling immediately.
  *
- * @param <S>  Stage enum type
+ * @param <S>  stage enum type
  *
  * @author Jeroen Gremmen
  * @since 0.3.0

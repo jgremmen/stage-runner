@@ -26,7 +26,7 @@ import static java.util.Objects.requireNonNull;
  * <p>
  * Instances are immutable and are used as the element type of {@link StageOrderFunctionArray}.
  *
- * @param <S>  Stage enum type
+ * @param <S>  stage enum type
  *
  * @author Jeroen Gremmen
  * @since 0.3.0

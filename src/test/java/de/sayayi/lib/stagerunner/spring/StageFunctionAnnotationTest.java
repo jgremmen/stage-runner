@@ -37,7 +37,7 @@ import static org.junit.jupiter.api.Assertions.*;
  * <p>
  * Covers the detection of the stage definition properties of a fully and a minimally specified stage function
  * annotation, the rejection of malformed annotations, accepting an annotation which is only applicable to annotation
- * types for use as meta-annotation, and treating an empty name or description as absent.
+ * types for use as meta annotation, and treating an empty name or description as absent.
  *
  * @since 0.3.0
  */

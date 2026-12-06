@@ -31,6 +31,11 @@ import java.io.Serial;
  */
 public class StageRunnerConfigurationException extends StageRunnerException
 {
+  /**
+   * Serialization version identifier of this exception class.
+   *
+   * @since 0.4.1
+   */
   @Serial
   private static final long serialVersionUID = 6572383369734890799L;
 
@@ -50,8 +55,8 @@ public class StageRunnerConfigurationException extends StageRunnerException
   /**
    * Constructs a new stage runner configuration exception with the specified detail message and cause.
    * <p>
-   * Note that the detail message associated with {@code cause} is <i>not</i> automatically incorporated in
-   * this runtime exception's detail message.
+   * Note that the detail message associated with {@code cause} is <i>not</i> automatically incorporated in this runtime
+   * exception's detail message.
    *
    * @param message  the detail message, not {@code null}. The detail message is saved for later retrieval by the
    *                 {@link #getMessage()} method.

@@ -36,7 +36,7 @@ import static java.util.Arrays.fill;
  * {@link de.sayayi.lib.stagerunner.StageContext.FunctionState execution state} so that a stage runner can report
  * progress.
  *
- * @param <S>  Stage enum type
+ * @param <S>  stage enum type
  *
  * @author Jeroen Gremmen
  * @since 0.3.0

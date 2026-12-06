@@ -62,7 +62,7 @@ import static org.springframework.context.annotation.ScopedProxyMode.TARGET_CLAS
  * interceptors applied by Spring's auto proxy infrastructure.
  * <p>
  * A scoped proxy registers 2 beans: the scoped proxy itself and the hidden target bean ({@code scopedTarget.*}). Both
- * expose the same stage functions, which must be registered only once. Covered aspects are singleton and non-singleton
+ * expose the same stage functions, which must be registered only once. Covered aspects are singleton and non singleton
  * targets, class based and interface based scoped proxies, targets which are proxied themselves because of a Spring
  * interceptor (caching, async execution or a custom advisor) independent of the creation order of proxy and target, and
  * a singleton which is exposed by 2 bean names.
@@ -233,6 +233,9 @@ class ScopedProxyBeanTest
   /**
    * Asserts that the only stage function is registered with the bean which is exposed to the application as
    * {@code service}, and that the stage function has been invoked through the classes of the given beans.
+   *
+   * @param context    application context of the test, not {@code null}
+   * @param beanNames  names of the AOP proxy beans whose classes must appear in the recorded call stack
    */
   private static void assertInvokedThrough(AnnotationConfigApplicationContext context, String... beanNames)
   {

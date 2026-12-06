@@ -24,7 +24,7 @@ import org.jetbrains.annotations.NotNull;
  * <p>
  * The factory holds the stage function configuration that is shared by all runners it creates.
  *
- * @param <S>  Stage enum type
+ * @param <S>  stage enum type
  *
  * @author Jeroen Gremmen
  * @since 0.3.0

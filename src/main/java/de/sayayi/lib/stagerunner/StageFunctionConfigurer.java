@@ -28,7 +28,7 @@ import org.jetbrains.annotations.NotNull;
  * Stage functions are executed in stage order. Within the same stage, functions with a lower order are executed first;
  * functions with identical stage and order are executed in the order they have been added.
  *
- * @param <S>  Stage enum type
+ * @param <S>  stage enum type
  *
  * @author Jeroen Gremmen
  * @since 0.3.0 (renamed from StageConfigurer)
@@ -119,7 +119,7 @@ public interface StageFunctionConfigurer<S extends Enum<S>>
    * specific execution, using {@link StageContext#enableNamedStageFunction(String)} or
    * {@link StageContext#enableNamedStageFunctions(java.util.function.Predicate)}.
    *
-   * @param <S>  Stage enum type
+   * @param <S>  stage enum type
    *
    * @author Jeroen Gremmen
    * @since 0.3.0

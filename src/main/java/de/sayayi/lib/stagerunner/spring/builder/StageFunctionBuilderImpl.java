@@ -413,7 +413,7 @@ public final class StageFunctionBuilderImpl extends AbstractBuilder implements S
    *
    * @return  generated stage function class, never {@code null}
    *
-   * @param <S>  stage enumeration type
+   * @param <S>  stage enum type
    */
   @SuppressWarnings("unchecked")
   private @NotNull <S extends Enum<S>> Class<? extends StageFunction<S>> createStageFunctionType(
@@ -856,7 +856,7 @@ public final class StageFunctionBuilderImpl extends AbstractBuilder implements S
    * class loaders would share one generated class.
    *
    * @param method      the target method, not {@code null}
-   * @param stageType   the stage enumeration type implemented by the generated class, not {@code null}
+   * @param stageType   the stage enum type implemented by the generated class, not {@code null}
    * @param parameters  the resolved parameter bindings, not {@code null}
    *
    * @since 0.4.0

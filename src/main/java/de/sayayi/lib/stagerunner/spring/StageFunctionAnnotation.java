@@ -244,7 +244,7 @@ public final class StageFunctionAnnotation
    * <p>
    * The annotation must have {@link java.lang.annotation.RetentionPolicy#RUNTIME runtime} retention. If it declares a
    * {@link Target @Target}, the target must include {@link java.lang.annotation.ElementType#METHOD METHOD} or, for use
-   * as meta-annotation of a composed annotation, {@link java.lang.annotation.ElementType#ANNOTATION_TYPE
+   * as meta annotation of a composed annotation, {@link java.lang.annotation.ElementType#ANNOTATION_TYPE
    * ANNOTATION_TYPE}.
    *
    * @param stageFunctionAnnotation  the annotation type to analyze, not {@code null}
@@ -345,6 +345,9 @@ public final class StageFunctionAnnotation
 
   /**
    * {@inheritDoc}
+   * <p>
+   * Two descriptors are equal if they describe the same annotation type and stage type, using the same stage, order,
+   * description and name properties.
    */
   @Override
   public boolean equals(Object o)

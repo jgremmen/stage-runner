@@ -31,7 +31,7 @@ import static java.util.Objects.requireNonNull;
  * stage functions configured on the associated {@link AbstractStageRunnerFactory factory}. Subclasses may extend this
  * class in order to expose an application specific runner API on top of the standard runner contract.
  *
- * @param <S>  Stage enum type
+ * @param <S>  stage enum type
  *
  * @author Jeroen Gremmen
  * @since 0.3.0

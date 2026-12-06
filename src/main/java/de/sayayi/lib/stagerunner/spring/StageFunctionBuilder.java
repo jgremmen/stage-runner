@@ -53,7 +53,7 @@ public interface StageFunctionBuilder
    *
    * @return  the executable stage function, never {@code null}
    *
-   * @param <S>  stage enumeration type
+   * @param <S>  stage enum type
    *
    * @throws StageRunnerConfigurationException  if the method cannot be adapted to a stage function, for example when a
    *                                            parameter cannot be matched against the data name/type map

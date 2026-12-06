@@ -32,6 +32,11 @@ import java.io.Serial;
  */
 public class StageRunnerException extends RuntimeException
 {
+  /**
+   * Serialization version identifier of this exception class.
+   *
+   * @since 0.4.1
+   */
   @Serial
   private static final long serialVersionUID = -2868347670902944275L;
 

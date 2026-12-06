@@ -26,7 +26,7 @@ import org.jetbrains.annotations.NotNull;
  * This factory is sufficient for most use cases. Applications that need custom runner behavior can subclass
  * {@link AbstractStageRunnerFactory} directly and provide their own {@link #createRunner()} implementation.
  *
- * @param <S>  Stage enum type
+ * @param <S>  stage enum type
  *
  * @author Jeroen Gremmen
  * @since 0.3.0

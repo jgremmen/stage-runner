@@ -79,7 +79,7 @@ import static org.springframework.util.StringUtils.hasLength;
  * function annotation. Matching methods are turned into stage functions and registered with an internal
  * {@link StageRunnerFactory} which the proxy delegates to. Only public methods, including inherited ones, are
  * considered. The annotation may also be inherited from an overridden or implemented method or be present as a
- * meta-annotation of a composed annotation (see {@link #isStageFunction(Method)}). Lazy-init singletons whose declared
+ * meta annotation of a composed annotation (see {@link #isStageFunction(Method)}). Lazy-init singletons whose declared
  * type has stage functions are created at that point; other lazy-init singletons are not, unless
  * {@link #setCreateLazySingletons(boolean) setCreateLazySingletons} is enabled. The stage runner cannot be run before
  * the stage functions have been discovered (see {@link #afterSingletonsInstantiated()}).
@@ -133,6 +133,8 @@ public class StageRunnerFactoryProcessor<R>
   /**
    * Unmodifiable list describing how each parameter of {@link #stageRunnerInterfaceMethod} is passed to the stage
    * runner, indexed by parameter position.
+   *
+   * @since 0.4.0
    */
   private final List<StageRunnerParameter> stageRunnerParameters;
 
@@ -296,11 +298,11 @@ public class StageRunnerFactoryProcessor<R>
    * Creates the internal stage runner factory. Its runners can only be created after the stage functions of all
    * singleton beans have been discovered.
    *
-   * @param stageType  stage enumeration type, not {@code null}
+   * @param stageType  stage enum type, not {@code null}
    *
    * @return  stage runner factory, never {@code null}
    *
-   * @param <S>  stage enumeration type
+   * @param <S>  stage enum type
    *
    * @since 0.4.0
    */
@@ -455,9 +457,10 @@ public class StageRunnerFactoryProcessor<R>
    *   <li>
    *     The target bean of a scoped proxy ({@code scopedTarget.*}) is skipped. Its stage functions are discovered and
    *     invoked through the scoped proxy, which is the bean exposed to the application. This works for singleton and
-   *     non-singleton scopes alike.
+   *     non singleton scopes alike.
    *   </li>
    * </ul>
+   * <p>
    * Non singleton beans are skipped. Only beans of the bean factory owning this processor are discovered; beans of a
    * parent bean factory, like the root application context of a web application, are not. Until this method has
    * completed, running the stage runner fails with a {@link StageRunnerException}.
@@ -702,7 +705,7 @@ public class StageRunnerFactoryProcessor<R>
    * @param description  stage function description or {@code null}
    * @param function     stage function for the factory's stage type, not {@code null}
    *
-   * @param <S>  stage enumeration type
+   * @param <S>  stage enum type
    *
    * @throws StageRunnerConfigurationException  if {@code name} is not unique for the factory
    *
@@ -750,7 +753,7 @@ public class StageRunnerFactoryProcessor<R>
   /**
    * Factory method used by the singleton bean definition to lazily create the stage runner proxy.
    *
-   * @param <S>  stage enumeration type
+   * @param <S>  stage enum type
    *
    * @return  the stage runner proxy instance, never {@code null}
    *
@@ -879,12 +882,11 @@ public class StageRunnerFactoryProcessor<R>
    * The stage type must be passed explicitly so that a mismatch with the stage type of the stage function annotation is
    * detected here, instead of failing later when the stage runner is executed.
    *
-   * @param stageType  stage enumeration type, as returned by {@link StageFunctionAnnotation#getStageType()}, not
-   *                   {@code null}
+   * @param stageType  stage enum type, as returned by {@link StageFunctionAnnotation#getStageType()}, not {@code null}
    *
    * @return  stage runner factory, never {@code null}
    *
-   * @param <S>  stage enumeration type
+   * @param <S>  stage enum type
    *
    * @throws IllegalArgumentException  if {@code stageType} is not the stage type of the stage function annotation
    * @throws NullPointerException      if {@code stageType} is {@code null}
