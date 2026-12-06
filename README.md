@@ -27,7 +27,7 @@ An optional Spring integration wires stage functions directly from annotated met
 
 - Java 21 or newer.
 - Optional runtime dependencies, only required for the Spring integration:
-  - Spring Framework 5.3 up to 6.x (`spring-context`).
+  - Spring Framework 5.3 up to 7.1 (`spring-context`).
   - Byte Buddy 1.15 up to 1.18 (used to generate the runner proxy and stage function classes).
 
 ## Installation

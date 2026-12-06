@@ -27,8 +27,6 @@ import de.sayayi.lib.stagerunner.spring.StageRunnerParameter.DataParameter;
 import de.sayayi.lib.stagerunner.spring.annotation.Data;
 import de.sayayi.lib.stagerunner.spring.builder.StageFunctionBuilderImpl;
 import de.sayayi.lib.stagerunner.spring.builder.StageRunnerProxyBuilderImpl;
-import org.apache.commons.logging.Log;
-import org.apache.commons.logging.LogFactory;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Unmodifiable;
@@ -48,6 +46,7 @@ import org.springframework.core.ResolvableType;
 import org.springframework.core.annotation.AnnotationAttributes;
 import org.springframework.core.convert.ConversionService;
 import org.springframework.core.convert.support.DefaultConversionService;
+import org.springframework.core.log.LogAccessor;
 import org.springframework.util.ClassUtils;
 
 import java.lang.annotation.Annotation;
@@ -117,7 +116,7 @@ public class StageRunnerFactoryProcessor<R>
     implements BeanDefinitionRegistryPostProcessor, BeanFactoryAware, InitializingBean, SmartInitializingSingleton
 {
   /** Logger used by this processor. */
-  private final Log logger = LogFactory.getLog(StageRunnerFactoryProcessor.class);
+  private final LogAccessor logger = new LogAccessor(StageRunnerFactoryProcessor.class);
 
   /** Stage runner interface implemented by the registered proxy bean. */
   private final Class<R> stageRunnerInterfaceType;

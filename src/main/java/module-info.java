@@ -53,7 +53,7 @@ module de.sayayi.lib.stagerunner
   requires static spring.aop;
   requires static spring.core;
   requires static spring.beans;
-  requires static spring.jcl;
+  requires static org.apache.commons.logging;
 
   // compile time requirement
   requires static org.jetbrains.annotations;
