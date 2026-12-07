@@ -225,14 +225,17 @@ public final class StageFunctionBuilder extends AbstractBuilder
     final var hostLookup = hostLookup(invocableMethod.getDeclaringClass());
 
     try {
-      return this.<S>createStageFunctionType(invocableMethod, methodDescription, parameters, stageFunctionAnnotation,
-              hostLookup)
+      return this
+          .<S>createStageFunctionType(invocableMethod, methodDescription, parameters, stageFunctionAnnotation, hostLookup)
           .getDeclaredConstructor(Object.class, ConversionService.class, TypeDescriptor[].class)
           .newInstance(bean, conversionService, Arrays
               .stream(parameters)
               .map(p -> p instanceof DataBinding db && db.isConvertable() ? db.type : null)
               .toArray(TypeDescriptor[]::new));
-    } catch(ReflectiveOperationException ex) {
+    } catch(StageRunnerConfigurationException ex) {
+      throw ex;
+    } catch(ReflectiveOperationException | RuntimeException ex) {
+      // ByteBuddy reports problems with the generated class as runtime exceptions
       throw new StageRunnerConfigurationException(
           "failed to generate stage function for method " + methodDescription, ex);
     } catch(LinkageError ex) {

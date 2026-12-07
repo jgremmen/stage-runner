@@ -20,7 +20,6 @@ import net.bytebuddy.description.type.TypeDescription;
 import net.bytebuddy.dynamic.scaffold.InstrumentedType;
 import net.bytebuddy.implementation.Implementation;
 import net.bytebuddy.utility.RandomString;
-import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.ApiStatus.Internal;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
@@ -94,8 +93,8 @@ abstract class AbstractBuilder
    */
   @Contract(pure = true)
   protected static @NotNull StageRunnerConfigurationException linkageFailure(@NotNull String message,
-                                                                            @NotNull Class<?> hostClass,
-                                                                            @NotNull LinkageError error)
+                                                                             @NotNull Class<?> hostClass,
+                                                                             @NotNull LinkageError error)
   {
     return new StageRunnerConfigurationException(message + "; the class loader " + hostClass.getClassLoader() +
         " of " + hostClass.getName() + " must be able to load the stage runner library and Spring", error);

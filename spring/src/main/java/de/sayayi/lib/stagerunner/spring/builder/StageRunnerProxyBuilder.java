@@ -158,6 +158,8 @@ public final class StageRunnerProxyBuilder extends AbstractBuilder
           .getLoaded()
           .getDeclaredConstructor(StageRunnerFactory.class)
           .newInstance(stageRunnerFactory);
+    } catch(StageRunnerConfigurationException ex) {
+      throw ex;
     } catch(Exception ex) {
       throw new StageRunnerConfigurationException("failed to create proxy for stage runner interface " +
           stageRunnerInterfaceType, ex);
