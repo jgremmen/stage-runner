@@ -20,16 +20,22 @@ import de.sayayi.lib.stagerunner.exception.StageRunnerConfigurationException;
 import de.sayayi.lib.stagerunner.spring.annotation.StageDefinition;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 import org.springframework.core.annotation.AnnotationAttributes;
 
 import java.lang.annotation.Annotation;
 import java.lang.annotation.Retention;
 import java.lang.annotation.Target;
+import java.util.stream.Stream;
 
 import static java.lang.annotation.ElementType.ANNOTATION_TYPE;
 import static java.lang.annotation.ElementType.FIELD;
 import static java.lang.annotation.RetentionPolicy.*;
 import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Named.named;
+import static org.junit.jupiter.params.provider.Arguments.arguments;
 
 
 /**
@@ -94,20 +100,31 @@ class StageFunctionAnnotationTest
   }
 
 
-  @Test
-  @DisplayName("Malformed function annotations are rejected")
-  void malformedAnnotations()
+  static Stream<Arguments> malformedAnnotationCases()
   {
-    assertRejected(NoStage.class, "No @Stage annotation found for ");
-    assertRejected(StageNotEnum.class, "Stage type is not an enum for ");
-    assertRejected(DuplicateStage.class, "Duplicate @Stage annotation for ");
-    assertRejected(OrderNotInt.class, "Order type is not an int for ");
-    assertRejected(NameNotString.class, "Stage function name is not a String for ");
-    assertRejected(DescriptionNotString.class, "Description type is not a String for ");
-    assertRejected(NoRetention.class, "Annotation must have runtime retention: ");
-    assertRejected(ClassRetention.class, "Annotation must have runtime retention: ");
-    assertRejected(SourceRetention.class, "Annotation must have runtime retention: ");
-    assertRejected(FieldTarget.class, "Annotation must be applicable to methods or annotation types: ");
+    return Stream.of(
+        malformedAnnotation(NoStage.class, "No @Stage annotation found for "),
+        malformedAnnotation(StageNotEnum.class, "Stage type is not an enum for "),
+        malformedAnnotation(DuplicateStage.class, "Duplicate @Stage annotation for "),
+        malformedAnnotation(OrderNotInt.class, "Order type is not an int for "),
+        malformedAnnotation(NameNotString.class, "Stage function name is not a String for "),
+        malformedAnnotation(DescriptionNotString.class, "Description type is not a String for "),
+        malformedAnnotation(NoRetention.class, "Annotation must have runtime retention: "),
+        malformedAnnotation(ClassRetention.class, "Annotation must have runtime retention: "),
+        malformedAnnotation(SourceRetention.class, "Annotation must have runtime retention: "),
+        malformedAnnotation(FieldTarget.class, "Annotation must be applicable to methods or annotation types: "));
+  }
+
+
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("malformedAnnotationCases")
+  @DisplayName("Malformed function annotations are rejected with a descriptive message")
+  void malformedAnnotations(Class<? extends Annotation> annotationType, String messagePrefix)
+  {
+    final var exception = assertThrows(StageRunnerConfigurationException.class,
+        () -> StageFunctionAnnotation.buildFrom(annotationType));
+
+    assertTrue(exception.getMessage().startsWith(messagePrefix), exception.getMessage());
   }
 
 
@@ -122,12 +139,8 @@ class StageFunctionAnnotationTest
   }
 
 
-  private static void assertRejected(Class<? extends Annotation> annotationType, String messagePrefix)
-  {
-    final var exception = assertThrows(StageRunnerConfigurationException.class,
-        () -> StageFunctionAnnotation.buildFrom(annotationType));
-
-    assertTrue(exception.getMessage().startsWith(messagePrefix), exception.getMessage());
+  private static Arguments malformedAnnotation(Class<? extends Annotation> annotationType, String messagePrefix) {
+    return arguments(named(annotationType.getSimpleName(), annotationType), messagePrefix);
   }
 
 
@@ -160,7 +173,8 @@ class StageFunctionAnnotationTest
 
   @Retention(RUNTIME)
   @SuppressWarnings("unused")
-  @interface DuplicateStage {
+  @interface DuplicateStage
+  {
     @StageDefinition.Stage TestStage stage1();
     @StageDefinition.Stage TestStage stage2();
   }
@@ -170,7 +184,8 @@ class StageFunctionAnnotationTest
 
   @Retention(RUNTIME)
   @SuppressWarnings("unused")
-  @interface OrderNotInt {
+  @interface OrderNotInt
+  {
     @StageDefinition.Stage TestStage stage();
     @StageDefinition.Order long order();
   }
@@ -179,7 +194,8 @@ class StageFunctionAnnotationTest
 
 
   @Retention(RUNTIME)
-  @interface NameNotString {
+  @interface NameNotString
+  {
     @StageDefinition.Stage TestStage stage();
     @StageDefinition.Name int name();
   }
@@ -189,7 +205,8 @@ class StageFunctionAnnotationTest
 
   @Retention(RUNTIME)
   @SuppressWarnings("unused")
-  @interface DescriptionNotString {
+  @interface DescriptionNotString
+  {
     @StageDefinition.Stage TestStage stage();
     @StageDefinition.Description int description();
   }
