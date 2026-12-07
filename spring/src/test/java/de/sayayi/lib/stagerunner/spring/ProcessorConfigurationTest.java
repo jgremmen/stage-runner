@@ -18,15 +18,20 @@ package de.sayayi.lib.stagerunner.spring;
 import de.sayayi.lib.stagerunner.TestStage;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 import org.springframework.core.convert.support.DefaultConversionService;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 
 /**
  * Tests that configuration setters of {@link StageRunnerFactoryProcessor}, which are passed to the builders when they
  * are created, are rejected once the corresponding builder exists.
+ * <p>
+ * It also covers the rejection of a processor which has not been registered as a bean.
  *
  * @author Jeroen Gremmen
  * @since 0.4.0
@@ -59,25 +64,40 @@ class ProcessorConfigurationTest
 
 
   @Test
-  @DisplayName("Copy interface method annotations is accepted before the proxy builder exists")
-  void copyAnnotationsBeforeBuilder()
+  @DisplayName("Copy interface method annotations is accepted before the stage runner bean is created")
+  void copyAnnotationsBeforeProxy()
   {
     final var processor = createProcessor();
 
     assertDoesNotThrow(() -> processor.setCopyInterfaceMethodAnnotations(true));
-    assertDoesNotThrow(processor::afterPropertiesSet);
+    assertNotNull(processor.createStageRunnerProxy());
   }
 
 
   @Test
-  @DisplayName("Copy interface method annotations is rejected after the proxy builder has been created")
-  void copyAnnotationsAfterBuilder()
+  @DisplayName("Copy interface method annotations is rejected after the stage runner bean has been created")
+  void copyAnnotationsAfterProxy()
   {
     final var processor = createProcessor();
 
-    processor.afterPropertiesSet();
+    processor.createStageRunnerProxy();
 
     assertThrows(IllegalStateException.class, () -> processor.setCopyInterfaceMethodAnnotations(true));
+  }
+
+
+  @Test
+  @DisplayName("Processor which is not registered as a bean is rejected with an explanation")
+  void notRegisteredAsBean()
+  {
+    try(var context = new AnnotationConfigApplicationContext()) {
+      context.addBeanFactoryPostProcessor(createProcessor());
+
+      final var exception = assertThrows(IllegalStateException.class, context::refresh);
+
+      assertEquals("stage runner factory processor for " + MyRunnerInterface.class.getName() +
+          " must be registered as a bean, for example through a static @Bean method", exception.getMessage());
+    }
   }
 
 

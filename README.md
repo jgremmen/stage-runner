@@ -424,8 +424,8 @@ Notes:
 | `setCreateLazySingletons`           | Instantiates all lazy-init singletons and factory bean products during discovery, regardless of their declared type. |
 
 `setConversionService` must be invoked before the first stage function is registered, and
-`setCopyInterfaceMethodAnnotations` before the processor has been initialized. `setCreateLazySingletons` must be invoked before the stage functions are
-discovered. For further customization, subclass the processor and use its protected methods.
+`setCopyInterfaceMethodAnnotations` before the stage runner bean is created. `setCreateLazySingletons` must be invoked
+before the stage functions are discovered. For further customization, subclass the processor and use its protected methods.
 
 The generated proxy implements `FactoryAccessor`, which gives access to the underlying factory for registering
 additional stage functions programmatically:

@@ -8,7 +8,7 @@ lists all settings with their defaults, and describes when each of them may be c
 ## Configuring in the Bean Method
 
 The processor is configured in the static bean method which creates it. At that point, the processor has neither
-been initialized nor discovered any stage functions, so every setting can still be changed. The following version
+created the stage runner bean nor discovered any stage functions, so every setting can still be changed. The following version
 of `DeliveryConfiguration` from [Minimal Application](index.md#minimal-application) adds a switch for a quiet mode, in
 which no stage functions of `NOTIFY` are registered:
 
@@ -123,8 +123,8 @@ is not a restriction in practice.
 `setCopyInterfaceMethodAnnotations(boolean)`
 
 - Copies the annotations of the functional method of the stage runner interface to the method of the generated
-  implementation. Default: `false`. It can be changed until the processor has been initialized. The processor is initialized right after its bean method returns, so the bean
-  method is the only place for this setting.
+  implementation. Default: `false`. It can be changed until the stage runner bean is created, at its first injection
+  or lookup.
 
 `setCreateLazySingletons(boolean)`
 

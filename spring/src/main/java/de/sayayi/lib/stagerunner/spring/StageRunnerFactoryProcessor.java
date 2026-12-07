@@ -36,7 +36,6 @@ import org.springframework.aop.scope.ScopedObject;
 import org.springframework.aop.target.AbstractBeanFactoryBasedTargetSource;
 import org.springframework.beans.factory.BeanFactory;
 import org.springframework.beans.factory.BeanFactoryAware;
-import org.springframework.beans.factory.InitializingBean;
 import org.springframework.beans.factory.SmartInitializingSingleton;
 import org.springframework.beans.factory.config.ConfigurableListableBeanFactory;
 import org.springframework.beans.factory.support.BeanDefinitionRegistry;
@@ -99,8 +98,11 @@ import static org.springframework.util.StringUtils.hasLength;
  * {@link StageRunnerCallback#defaultCallback() default callback} is used. The binding of stage function parameters is
  * described by {@link Data @Data}.
  * <p>
- * The processor is registered as a bean, for example through a {@code static} bean method in a Spring configuration
- * class:
+ * The processor must be registered as a bean, for example through a {@code static} bean method in a Spring
+ * configuration class. It relies on the bean lifecycle for accessing the bean factory and for discovering the stage
+ * functions, so it cannot be added with
+ * {@link org.springframework.context.ConfigurableApplicationContext#addBeanFactoryPostProcessor
+ * addBeanFactoryPostProcessor}:
  * <pre>
  * &#x40;Bean
  * static StageRunnerFactoryProcessor&lt;MyRunner&gt; myRunnerProcessor() {
@@ -114,7 +116,7 @@ import static org.springframework.util.StringUtils.hasLength;
  * @since 0.3.0
  */
 public class StageRunnerFactoryProcessor<R>
-    implements BeanDefinitionRegistryPostProcessor, BeanFactoryAware, InitializingBean, SmartInitializingSingleton
+    implements BeanDefinitionRegistryPostProcessor, BeanFactoryAware, SmartInitializingSingleton
 {
   /** Logger used by this processor. */
   private final LogAccessor logger = new LogAccessor(StageRunnerFactoryProcessor.class);
@@ -148,7 +150,10 @@ public class StageRunnerFactoryProcessor<R>
   /** Conversion service used by the stage function builder, or {@code null} if not yet determined. */
   private ConversionService conversionService;
 
-  /** Builder for the stage runner proxy, or {@code null} if not yet created in {@link #afterPropertiesSet()}. */
+  /**
+   * Builder for the stage runner proxy, or {@code null} if not yet created. Access it through
+   * {@link #getStageRunnerProxyBuilder()}, which creates it on first use.
+   */
   private StageRunnerProxyBuilder stageRunnerProxyBuilder;
 
   /**
@@ -379,19 +384,21 @@ public class StageRunnerFactoryProcessor<R>
 
 
   /**
-   * {@inheritDoc}
-   * <p>
-   * Creates the builder for the stage runner proxy. The builder for stage functions is not created here, but when the
-   * first stage function is registered.
+   * Returns the stage runner proxy builder, creating it on first use, when the stage runner bean is created.
+   *
+   * @return  stage runner proxy builder, never {@code null}
+   *
+   * @since 0.5.0
    */
-  @Override
-  public void afterPropertiesSet()
+  private @NotNull StageRunnerProxyBuilder getStageRunnerProxyBuilder()
   {
     if (stageRunnerProxyBuilder == null)
     {
       logger.trace("create stage runner proxy builder");
       stageRunnerProxyBuilder = new StageRunnerProxyBuilder(copyInterfaceMethodAnnotations);
     }
+
+    return stageRunnerProxyBuilder;
   }
 
 
@@ -732,10 +739,20 @@ public class StageRunnerFactoryProcessor<R>
    * fully qualified interface name. The bean is created through {@link #createStageRunnerProxy()} on first access.
    *
    * @param beanDefinitionRegistry  the target bean definition registry, not {@code null}
+   *
+   * @throws IllegalStateException  if the processor has not been registered as a bean, so the bean factory has not been
+   *                                set
    */
   @Override
   public void postProcessBeanDefinitionRegistry(@NotNull BeanDefinitionRegistry beanDefinitionRegistry)
   {
+    // without a bean factory, the processor has not been registered as a bean and would never discover stage functions
+    if (beanFactory == null)
+    {
+      throw new IllegalStateException("stage runner factory processor for " + stageRunnerInterfaceType.getName() +
+          " must be registered as a bean, for example through a static @Bean method");
+    }
+
     final var bean = new RootBeanDefinition(stageRunnerInterfaceType, SCOPE_SINGLETON, this::createStageRunnerProxy);
 
     bean.setTargetType(ResolvableType.forClass(stageRunnerInterfaceType));
@@ -826,7 +843,7 @@ public class StageRunnerFactoryProcessor<R>
   {
     logger.trace("create singleton stage runner proxy bean");
 
-    return stageRunnerProxyBuilder.createProxy(
+    return getStageRunnerProxyBuilder().createProxy(
         (Class<S>)stageFunctionAnnotation.getStageType(),
         stageRunnerInterfaceType,
         stageRunnerInterfaceMethod,
@@ -1107,12 +1124,12 @@ public class StageRunnerFactoryProcessor<R>
    * Controls whether annotations declared on the stage runner interface method are copied to the generated proxy
    * method. The setting is disabled by default.
    * <p>
-   * The setting is passed to the stage runner proxy builder when it is created, so it must be changed before
-   * {@link #afterPropertiesSet()} has been invoked.
+   * The setting is passed to the stage runner proxy builder when it is created, so it must be changed before the stage
+   * runner bean is created.
    *
    * @param copyInterfaceMethodAnnotations  {@code true} to copy interface method annotations, {@code false} otherwise
    *
-   * @throws IllegalStateException  if the stage runner proxy builder already exists
+   * @throws IllegalStateException  if the stage runner bean has already been created
    *
    * @since 0.3.1
    */
@@ -1122,7 +1139,7 @@ public class StageRunnerFactoryProcessor<R>
     if (stageRunnerProxyBuilder != null)
     {
       throw new IllegalStateException(
-          "copy interface method annotations must be set before the stage runner proxy builder exists");
+          "copy interface method annotations must be set before the stage runner bean is created");
     }
 
     this.copyInterfaceMethodAnnotations = copyInterfaceMethodAnnotations;

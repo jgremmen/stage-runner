@@ -111,6 +111,11 @@ The following failures are not reported as `StageRunnerConfigurationException`:
 
 - Byte Buddy has been excluded from the dependencies. See [Dependencies](setup.md#dependencies).
 
+`IllegalStateException`: `stage runner factory processor for ... must be registered as a bean`
+
+- The processor has been added with `addBeanFactoryPostProcessor` instead of being registered as a bean. See
+  [Declaring the Processor](processor.md#declaring-the-processor).
+
 `IllegalStateException` from a setter of the processor
 
 - A setting has been changed after the point up to which it is accepted. See

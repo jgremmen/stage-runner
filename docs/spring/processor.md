@@ -44,6 +44,10 @@ The processor is a `BeanDefinitionRegistryPostProcessor`, so its bean method is 
 also the place for configuring the processor with its setters, before the application context is refreshed. The
 settings are described in [Processor Configuration](configuration.md).
 
+The processor must be registered as a bean. It relies on the bean lifecycle for accessing the bean factory and for
+discovering the stage functions. A processor added with `addBeanFactoryPostProcessor` of the application context is
+not registered as a bean, and the refresh fails with an `IllegalStateException`.
+
 The component scan in the example registers the beans which declare the stage functions. The processor does not
 depend on it. It discovers stage functions in every singleton bean of the application context, however the bean has
 been registered. See [Stage Function Discovery](discovery.md).
