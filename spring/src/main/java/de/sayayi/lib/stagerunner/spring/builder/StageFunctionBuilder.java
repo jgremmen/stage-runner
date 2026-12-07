@@ -631,15 +631,11 @@ public final class StageFunctionBuilder extends AbstractBuilder
       nameQualifiers.sort(null);
       nameWithQualifier = nameQualifiers.get(0);
 
-      if (nameQualifiers.size() > 1)
+      // the candidates stem from the keys of the data map, so equally strong candidates always have different names
+      if (nameQualifiers.size() > 1 && nameQualifiers.get(1).qualifier == nameWithQualifier.qualifier)
       {
-        var nwq2 = nameQualifiers.get(1);
-
-        if (nameWithQualifier.qualifier == nwq2.qualifier && !nameWithQualifier.name.equals(nwq2.name))
-        {
-          throw new StageRunnerConfigurationException("Ambiguous type for parameter " + parameter +
-              "; please specify @Data annotation" + missingParameterNameHint(parameter));
-        }
+        throw new StageRunnerConfigurationException("Ambiguous type for parameter " + parameter +
+            "; please specify @Data annotation" + missingParameterNameHint(parameter));
       }
     }
 
