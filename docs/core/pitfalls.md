@@ -60,12 +60,12 @@ public class OnlyNamedExample
       }
     };
 
-    // returns true, but prints nothing: there is no stage to begin
-    System.out.println(factory.createRunner().run(Map.of(), callback));
+    var first = factory.createRunner().run(Map.of(), callback);  // (1)!
+    System.out.println(first);
 
-    // a regular stage function gives the run a stage to begin
-    factory.addStageFunction(VALIDATE, ctx -> {});
-    System.out.println(factory.createRunner().run(Map.of(), callback));
+    factory.addStageFunction(VALIDATE, ctx -> {});  // (2)!
+    var second = factory.createRunner().run(Map.of(), callback);
+    System.out.println(second);
   }
 }
 
@@ -74,6 +74,11 @@ public class OnlyNamedExample
 // wrapping bags
 // true
 ```
+
+1.  The run returns `true` without printing anything. The factory has no regular stage function, so the run has no
+    stage to begin and never invokes `preStageCallback`.
+2.  A regular stage function gives the run a stage to begin. Its `preStageCallback` enables `gift-wrap`, which is then
+    executed in `PACK`.
 
 ## A Run Fails with a `StageRunnerConfigurationException`
 

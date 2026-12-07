@@ -34,7 +34,8 @@ callback only overrides the methods it needs.
 `postStageFunctionCallback(StageContext)`
 
 - Invoked after each stage function, whether it has succeeded or failed. In case of a failure, the exception handler
-  has already been invoked. The method receives no description, so a callback which needs it keeps it from
+  has already been invoked, unless the failure is an `Error`, which is never passed to an exception handler. The
+  method receives no description, so a callback which needs it keeps it from
   `preStageFunctionCallback`. It is not invoked if `preStageFunctionCallback` has thrown an exception.
 
 `postStageCallback(StageContext, S)`

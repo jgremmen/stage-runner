@@ -3,7 +3,6 @@
 The Spring integration is published separately from the core API, as one artifact for each supported Spring
 Framework major version. This page describes the dependencies, the compiler setting and the module declaration the
 integration requires. A complete application is shown in [Minimal Application](index.md#minimal-application).
-
 ## Dependencies
 
 The application declares the artifact matching its Spring Framework version. All artifacts provide the same API:
@@ -133,16 +132,19 @@ default. Other builds enable it as follows:
 ## Module Declaration
 
 The Spring integration is the module `de.sayayi.lib.stagerunner.spring`. It requires the core module
-`de.sayayi.lib.stagerunner` transitively, as well as Byte Buddy and the Spring modules it uses, so an application module
-which requires the integration module needs no further `requires` clauses for them. The logging module required by the
-integration depends on the Spring Framework version: `spring.jcl` for Spring Framework 5 and 6, and
-`org.apache.commons.logging` for Spring Framework 7.
+`de.sayayi.lib.stagerunner` transitively, so an application module which requires the integration module can use the
+core API without a further `requires` clause. The Spring modules and Byte Buddy are not required transitively. An
+application module declares `requires` clauses for the Spring modules it uses itself, such as `spring.context` in the
+example below. The logging module required by the integration depends on the Spring Framework version: `spring.jcl`
+for Spring Framework 5 and 6, and `org.apache.commons.logging` for Spring Framework 7.
 
-The packages of the application must be open to the integration module. The integration defines the generated
-classes in the packages of the classes they belong to. The implementation of the stage
-runner interface is defined in the package of the interface. Each generated stage function is defined in the package of
-the class declaring the stage function method. These packages must be open to `de.sayayi.lib.stagerunner.spring`.
-Otherwise, startup fails with a `StageRunnerConfigurationException` which names the package.
+The packages of the application must be open to the integration module, because the integration defines its generated
+classes in the packages of the classes they belong to. The implementation of the stage runner interface is defined in
+the package of the interface. Each generated stage function is defined in the package of the class declaring the
+stage function method. For an inherited method, this is the superclass or interface declaring it. For a bean exposed
+as JDK dynamic proxy, it is the interface through which the method is invoked. These packages must be open to
+`de.sayayi.lib.stagerunner.spring`. Otherwise, startup fails with a `StageRunnerConfigurationException` which names
+the package.
 
 Defining the generated classes in these packages allows stage runner interfaces, bean classes and parameter types to be
 package-private. The following module declaration fits the [Minimal Application](index.md#minimal-application) example.
@@ -156,23 +158,29 @@ module com.example.roastery {
   requires de.sayayi.lib.stagerunner.spring;
   requires spring.context;
 
-  // package of the stage runner interface
-  opens com.example.roastery.delivery to de.sayayi.lib.stagerunner.spring;
+  opens com.example.roastery.delivery to  // (1)!
+      de.sayayi.lib.stagerunner.spring;
 
-  // package of the beans with stage functions
-  opens com.example.roastery.delivery.steps to
+  opens com.example.roastery.delivery.steps to  // (2)!
       de.sayayi.lib.stagerunner.spring, spring.core, spring.beans;
 
-  opens com.example.roastery.config to
+  opens com.example.roastery.config to  // (3)!
       spring.core, spring.beans, spring.context;
 }
 ```
 
+1.  The package of the stage runner interface `DeliveryPipeline`. The integration defines the implementation of the
+    interface in this package.
+2.  The package of the beans `ShippingService` and `CustomerNotifier`. The integration defines the generated stage
+    functions of their methods in this package, while the Spring modules create the beans.
+3.  The package of the configuration class. It is only accessed by Spring, not by the integration.
+
 ## Class Loaders
 
-The integration defines each generated class in the class loader of the class it belongs to: the implementation
-of the stage runner interface in the class loader of the interface, and each stage function in the class loader of the
-bean class. The generated classes refer to the library and to Spring, so these class loaders must be able to load both.
+The integration defines each generated class in the class loader of the class it belongs to: the implementation of
+the stage runner interface in the class loader of the interface, and each stage function in the class loader of the
+class declaring the stage function method. The generated classes refer to the library and to Spring, so these class
+loaders must be able to load both.
 
 In a flat class path, this is always the case. In hierarchical class loader setups, such as application servers or
 plugin systems, the library and Spring must be visible to the class loaders of the application classes. A class loader

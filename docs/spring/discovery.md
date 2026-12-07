@@ -22,24 +22,26 @@ The processor goes through the bean names of all singletons of its application c
 ```mermaid
 flowchart TD
   A{Target bean of a<br/>scoped proxy?} -- yes --> X[skipped]
-  A -- no --> B{Singleton instance<br/>already created?}
+  A -- no --> B{Singleton already<br/>created and not<br/>a factory bean?}
   B -- yes --> I[inspected]
   C{createLazySingletons<br/>set, or declared type<br/>has stage functions?}
   B -- no --> C
-  C -- yes --> D[created and inspected]
+  C -- yes --> D[created if needed<br/>and inspected]
   C -- no --> X
 ```
 
 /// define
 Created singletons
 
-- Every singleton which exists when discovery starts is inspected. This includes all non-lazy singletons.
+- Every singleton which exists when discovery starts is inspected, except for objects created by a factory bean. This
+  includes all non-lazy singletons.
 
 Lazy-init singletons and factory bean products
 
-- A singleton which has not been created yet is judged by its declared type: the return type of its `@Bean` method,
-  its bean class, or the object type of its factory bean. If the declared type has stage function methods, the bean
-  is created and inspected. Otherwise, it is skipped and remains uncreated.
+- A singleton which has not been created yet, and every object created by a factory bean, is judged by its declared
+  type: the return type of its `@Bean` method, its bean class, or the object type of its factory bean. If the declared
+  type has stage function methods, the bean is created if necessary and inspected. Otherwise, it is skipped, and a
+  bean which has not been created yet remains uncreated.
 
 Scoped proxies
 

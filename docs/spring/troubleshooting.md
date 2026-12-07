@@ -93,12 +93,13 @@ Errors in a stage function method are detected when the processor discovers it. 
 
 `failed to access package ... the package must be open to`
 
-- On the module path, the package of the bean class is not open to `de.sayayi.lib.stagerunner.spring`. See
-  [Module Declaration](setup.md#module-declaration).
+- On the module path, the package of the class declaring the stage function method is not open to
+  `de.sayayi.lib.stagerunner.spring`. See [Module Declaration](setup.md#module-declaration).
 
 `... must be able to load the stage runner library and Spring`
 
-- The class loader of the bean class cannot load the library or Spring. See [Class Loaders](setup.md#class-loaders).
+- The class loader of the class declaring the stage function method cannot load the library or Spring. See
+  [Class Loaders](setup.md#class-loaders).
 ///
 
 The last two messages also occur for the package and the class loader of the stage runner interface. They are then
@@ -133,9 +134,14 @@ have been discovered`
 
 `NullPointerException`: `Data value '...' must not be null`
 
-- A data entry with a `null` value is bound to a primitive parameter. With the default callback, the run ends with a
-  `StageRunnerException` whose message contains this text. Declare the parameter with the wrapper type, or pass a
-  value. See [Primitive Parameters and null](stage-function-methods.md#primitive-parameters-and-null).
+- A data entry with a `null` value is bound to a primitive parameter without conversion. With the default callback,
+  the run ends with a `StageRunnerException` whose message contains this text. Declare the parameter with the wrapper
+  type, or pass a value. See [Primitive Parameters and null](stage-function-methods.md#primitive-parameters-and-null).
+
+`ConversionFailedException` for a `null` value and a primitive type
+
+- A data entry with a `null` value is converted to a primitive parameter. The conversion service rejects the value.
+  The remedies are the same as for the `NullPointerException` above.
 ///
 
 Exceptions thrown by the stage function methods themselves are handled like those of any stage function. See

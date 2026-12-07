@@ -29,19 +29,19 @@ public final class ShippingStep implements StageFunction<DeliveryStage>
   @Override
   public void process(StageContext<DeliveryStage> ctx)
   {
-    // the declared type of the variable determines the cast
-    Delivery delivery = ctx.getData("delivery");
-
-    // with var, the type must be given explicitly; otherwise it is Object
-    var report = ctx.<DispatchReport>getData("report");
+    Delivery delivery = ctx.getData("delivery");  // (1)!
+    var report = ctx.<DispatchReport>getData("report");  // (2)!
 
     report.setTrackingNumber("CL-" + delivery.id());
-
-    // compiles, but throws ClassCastException: the entry is a Delivery
-    // Customer customer = ctx.getData("delivery");
   }
 }
 ```
+
+1.  The declared type of the variable determines the cast. The declaration `Customer customer =
+    ctx.getData("delivery")` compiles as well, but throws a `ClassCastException`, because the data entry holds a
+    `Delivery`.
+2.  A variable declared with `var` provides no target type, so the type argument is given explicitly. Without it, the
+    variable has the type `Object`.
 
 ## Progress of a Run
 

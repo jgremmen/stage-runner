@@ -60,8 +60,10 @@ The result of `run` tells the caller how the run has ended:
 
 - The run has been aborted by `StageContext.abort()`. This also applies if `abort()` has been invoked by the last stage
   function of the run. A stage function added at a position the run has already passed aborts the run as well. In
-  that case, `run` only returns `false` if the callback handles the resulting `StageRunnerConfigurationException`; the
-  default callback rethrows it. See [Adding Stage Functions During a Run](dynamic-stage-functions.md).
+  that case, `run` returns `false` if the resulting `StageRunnerConfigurationException` is caught by the code which
+  has added the stage function, or handled by the callback. Otherwise, `run` throws it, which is the behavior of the
+  default callback. See
+  [Rejected Stage Functions](dynamic-stage-functions.md#rejected-stage-functions).
 
 Exception
 

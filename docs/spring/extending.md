@@ -144,7 +144,6 @@ factory, typed for the given stage enum, and throws an `IllegalArgumentException
 function annotation. A subclass which overrides `registerStageFunction` builds the stage function for a method and
 bean with `createStageFunction(Class, Method, Object)`, which cannot be overridden. Like
 `getStageRunnerFactory(Class)`, it rejects a stage enum which does not match the stage function annotation.
-
 The following subclass ignores stage function methods which are marked as `@Deprecated`. Unlike a filter, it can
 inspect the method itself:
 
@@ -258,7 +257,7 @@ import java.util.List;
 
 public class ExtensionExample
 {
-  static void main(String[] args)
+  public static void main(String[] args)
   {
     try(var context = new AnnotationConfigApplicationContext(
         DeliveryConfiguration.class)) {

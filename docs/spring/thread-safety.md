@@ -149,8 +149,8 @@ public class ConcurrentSpringExample
 
 /// warning | Unsafe Singleton
 Without the `@Scope` annotation, `LabelPrinter` is a singleton, and all eight threads share one buffer. Runs then
-overwrite each other's labels. In test runs of the example above, more than 150 of the 1000 reports contained a wrong
-label:
+overwrite each other's labels. In test runs of the example above, between a few and more than 150 of the 1000 reports
+contained a wrong label, varying from run to run:
 
 ```java title="LabelPrinter.java (unsafe excerpt)"
 // UNSAFE: a singleton whose buffer is shared by concurrent runs

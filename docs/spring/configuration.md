@@ -2,15 +2,15 @@
 
 The `StageRunnerFactoryProcessor` works without configuration. Its setters adjust which stage functions are
 registered, how they are named, how parameter values are converted and whether the generated stage runner
-implementation carries the annotations of the interface method. This page
-lists all settings with their defaults, and describes when each of them may be changed.
+implementation carries the annotations of the interface method. This page lists all settings with their defaults, and
+describes when each of them may be changed.
 
 ## Configuring in the Bean Method
 
 The processor is configured in the static bean method which creates it. At that point, the processor has neither
-created the stage runner bean nor discovered any stage functions, so every setting can still be changed. The following version
-of `DeliveryConfiguration` from [Minimal Application](index.md#minimal-application) adds a switch for a quiet mode, in
-which no stage functions of `NOTIFY` are registered:
+created the stage runner bean nor discovered any stage functions, so every setting can still be changed. The following
+version of `DeliveryConfiguration` from [Minimal Application](index.md#minimal-application) adds a switch for a quiet
+mode, in which no stage functions of `NOTIFY` are registered:
 
 ```java title="DeliveryConfiguration.java"
 package com.example.roastery.config;

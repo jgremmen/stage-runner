@@ -23,7 +23,8 @@ Return value
 Exceptions
 
 - An exception thrown by the method is passed to the exception handlers of the callback, like an exception of any
-  stage function. See [Error Handling](../core/error-handling.md).
+  stage function. Unlike `StageFunction.process`, the method may declare checked exceptions. These reach the
+  exception handlers as thrown, without being wrapped. See [Error Handling](../core/error-handling.md).
 
 Static methods
 
@@ -32,7 +33,7 @@ Static methods
 Visibility of types
 
 - The method must be public, but its bean class and parameter types may be package-private, as the generated stage
-  function is defined in the package of the bean class. See [Setup](setup.md#module-declaration).
+  function is defined in the package of the class declaring the method. See [Setup](setup.md#module-declaration).
 ///
 
 The method is invoked on the bean as exposed by the application context. If the bean is an AOP proxy, the invocation
@@ -58,7 +59,8 @@ The types involved are the declared types of the parameters of the [stage runner
 including generic type arguments, not the classes of the values passed at run time. The binding is therefore decided
 once, when the stage functions are discovered. A parameter which cannot be bound, a missing data entry for an `@Data`
 name, an unsuitable type or an ambiguous match make the startup fail with a `StageRunnerConfigurationException`
-naming the parameter and the method.
+naming the parameter and the method. The parameter types of a method inherited from a generic superclass or interface
+are resolved against the bean class, so a type variable binds like the type argument the bean class declares for it.
 
 Matching by parameter name requires the bean class to be compiled with `-parameters`. Without it, rule 3 matches by
 type only. See [Parameter Names](setup.md#parameter-names).
@@ -67,15 +69,16 @@ type only. See [Parameter Names](setup.md#parameter-names).
 Only a parameter of type `StageContext` receives the stage context. A parameter of type `Object` or
 `StageFunctionConfigurer` is bound to a data entry like any other parameter. An `Object` parameter without a matching
 name accepts every data entry by type. It is therefore ambiguous as soon as the stage runner interface declares more
-than one data parameter.
+than one data parameter, unless exactly one of them is declared as `Object` itself.
 ///
 
 ### Opting Out of the Stage Context
 
-`@Data` without a name is allowed only on a parameter which could receive the stage context, that is, a parameter of
-type `StageContext`, `StageFunctionConfigurer` or `Object`. It prevents the parameter from receiving the stage
-context, and binds it by rule 3 instead. This is only needed if a data entry itself holds a stage context. On any
-other parameter, `@Data` without a name is rejected.
+`@Data` without a name is allowed only on a parameter whose type the stage context can be assigned to, such as
+`StageContext`, `StageFunctionConfigurer` or `Object`. On a `StageContext` parameter, it prevents the parameter from
+receiving the stage context, and binds it by rule 3 instead. This is only needed if a data entry itself holds a stage
+context. On a `StageFunctionConfigurer` or `Object` parameter, the annotation has no effect, since such a parameter is
+bound by rule 3 anyway. On any other parameter, `@Data` without a name is rejected.
 
 ### Inherited `@Data` Annotations
 
@@ -109,8 +112,10 @@ startup. Parameter types should match the types declared by the stage runner int
 A data entry can have a `null` value, for example because `null` was passed to the stage runner interface. A
 parameter of a reference type then receives `null`. A parameter of a primitive type cannot. When the stage function is
 executed with a `null` value for a primitive parameter, it throws a `NullPointerException` with the message
-`Data value '<name>' must not be null`. Like any exception of a stage function, it is passed to the exception handler
-of the callback.
+`Data value '<name>' must not be null`. A data entry which is [converted](#type-conversion) to the primitive type is
+passed to the conversion service instead, which decides how to handle the `null` value. The conversion services of
+Spring reject it with a `ConversionFailedException`. Like any exception of a stage function, either exception is
+passed to the exception handler of the callback.
 
 ## Using the Stage Context
 

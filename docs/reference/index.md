@@ -15,7 +15,8 @@ The generated Javadoc uses the module directory layout, so class pages are locat
 -->
 
 This section collects reference information which the other parts of the manual refer to: the packages of the
-library, the supported versions of Java and the optional dependencies, the [glossary](glossary.md) and the changelog.
+library, the supported versions of Java, Spring Framework and Byte Buddy, the [glossary](glossary.md) and the
+changelog.
 
 ## API Documentation
 

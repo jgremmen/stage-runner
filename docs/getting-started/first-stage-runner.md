@@ -171,8 +171,9 @@ runner.run(Map.of("delivery", emptyDelivery, "customer", customer));
 ```
 
 The stage functions of the later stages are not executed. A `StageRunnerException` thrown by a stage function is
-rethrown as is, and an `Error` is rethrown unchanged. This behavior is provided by the default callback and can be
-changed with a custom callback, as described in [Error Handling](../core/error-handling.md).
+rethrown as is. This behavior is provided by the default callback and can be changed with a custom callback, as
+described in [Error Handling](../core/error-handling.md). An `Error` thrown by a stage function is never passed to an
+exception handler of the callback. It always ends the run and is rethrown unchanged.
 
 ## Next Steps
 
