@@ -244,7 +244,7 @@ public class StageRunnerFactoryProcessor<R>
     for(var p = 0; p < parameterCount; p++)
     {
       final var dataAnnotation = findMergedAnnotation(parameters[p], Data.class);
-      final var resolvableType = forMethodParameter(stageRunnerInterfaceMethod, p);
+      final var resolvableType = forMethodParameter(stageRunnerInterfaceMethod, p, stageRunnerInterfaceType);
 
       // the callback is identified by its erased type, consistent with the proxy builder
       if (StageRunnerCallback.class.isAssignableFrom(parameters[p].getType()))
@@ -752,6 +752,9 @@ public class StageRunnerFactoryProcessor<R>
    * context and the entries of the stage runner data map. The stage function class is generated at runtime using
    * ByteBuddy.
    * <p>
+   * The parameter types of {@code method} are resolved against the target class of {@code bean}, so a method inherited
+   * from a generic superclass or interface is bound using the actual type arguments of the bean class.
+   * <p>
    * This method allows a subclass overriding {@link #registerStageFunction(AnnotationAttributes, Method, Object)} to
    * create the stage functions it registers.
    *
@@ -768,8 +771,10 @@ public class StageRunnerFactoryProcessor<R>
    * @since 0.5.0
    */
   protected final <S extends Enum<S>> @NotNull StageFunction<S> createStageFunction(@NotNull Method method,
-                                                                                    @NotNull Object bean) {
-    return getStageFunctionBuilder().createStageFunction(stageFunctionAnnotation, dataNameTypeMap, method, bean);
+                                                                                    @NotNull Object bean)
+  {
+    return getStageFunctionBuilder()
+        .createStageFunction(stageFunctionAnnotation, dataNameTypeMap, method, determineStageFunctionType(bean), bean);
   }
 
 

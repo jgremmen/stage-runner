@@ -66,7 +66,7 @@ class MissingParameterNamesTest
     factory.addStageFunction(TestStage.INIT, builder.createStageFunction(
         StageFunctionAnnotation.buildFrom(StageDef.class),
         Map.of("arg0", ResolvableType.forClass(Integer.class), "text", ResolvableType.forClass(String.class)),
-        method, bean));
+        method, beanType, bean));
 
     assertTrue(factory.createRunner().run(Map.of("arg0", 42, "text", "data")));
     assertEquals("data", beanType.getField("value").get(bean));
@@ -82,7 +82,7 @@ class MissingParameterNamesTest
     final var ex = assertThrows(StageRunnerConfigurationException.class,
         () -> builder.createStageFunction(StageFunctionAnnotation.buildFrom(StageDef.class),
             Map.of("first", ResolvableType.forClass(String.class), "text", ResolvableType.forClass(String.class)),
-            beanType.getMethod("bind", String.class), beanType.getConstructor().newInstance()));
+            beanType.getMethod("bind", String.class), beanType, beanType.getConstructor().newInstance()));
 
     assertTrue(ex.getMessage().contains("compile " + NamelessBean.class.getName() + " with -parameters"),
         ex.getMessage());
@@ -99,7 +99,7 @@ class MissingParameterNamesTest
     factory.addStageFunction(TestStage.INIT, builder.createStageFunction(
         StageFunctionAnnotation.buildFrom(StageDef.class),
         Map.of("first", ResolvableType.forClass(String.class), "text", ResolvableType.forClass(String.class)),
-        NamelessBean.class.getMethod("bind", String.class), bean));
+        NamelessBean.class.getMethod("bind", String.class), NamelessBean.class, bean));
 
     assertTrue(factory.createRunner().run(Map.of("first", "other", "text", "data")));
     assertEquals("data", bean.value);
@@ -107,7 +107,7 @@ class MissingParameterNamesTest
     final var ex = assertThrows(StageRunnerConfigurationException.class,
         () -> builder.createStageFunction(StageFunctionAnnotation.buildFrom(StageDef.class),
             Map.of("first", ResolvableType.forClass(String.class), "second", ResolvableType.forClass(String.class)),
-            NamelessBean.class.getMethod("bind", String.class), bean));
+            NamelessBean.class.getMethod("bind", String.class), NamelessBean.class, bean));
 
     assertFalse(ex.getMessage().contains("-parameters"), ex.getMessage());
   }

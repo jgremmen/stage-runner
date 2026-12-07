@@ -93,7 +93,8 @@ class StageFunctionBuilderTest
     final var method = TestTarget.class.getMethod("process", CharSequence.class);
 
     assertThrows(StageRunnerConfigurationException.class, () -> builder.createStageFunction(
-        StageFunctionAnnotation.buildFrom(StageDef.class), dataNameTypeMap, method, new TestTarget()));
+        StageFunctionAnnotation.buildFrom(StageDef.class), dataNameTypeMap, method, TestTarget.class,
+        new TestTarget()));
   }
 
 
@@ -106,11 +107,11 @@ class StageFunctionBuilderTest
     final var bean = new TestTarget();
 
     final var function1 = builder.createStageFunction(
-        annotation, Map.of("value", ResolvableType.forClass(String.class)), method, bean);
+        annotation, Map.of("value", ResolvableType.forClass(String.class)), method, TestTarget.class, bean);
     final var function2 = builder.createStageFunction(
-        annotation, Map.of("value", ResolvableType.forClass(String.class)), method, bean);
+        annotation, Map.of("value", ResolvableType.forClass(String.class)), method, TestTarget.class, bean);
     final var otherBinding = builder.createStageFunction(
-        annotation, Map.of("value", ResolvableType.forClass(Integer.class)), method, bean);
+        annotation, Map.of("value", ResolvableType.forClass(Integer.class)), method, TestTarget.class, bean);
 
     assertNotSame(function1, function2);
     assertSame(function1.getClass(), function2.getClass());
@@ -130,7 +131,7 @@ class StageFunctionBuilderTest
     // matched by parameter name
     final var byName = TestTarget.class.getMethod("process", CharSequence.class);
     final var byNameException = assertThrows(StageRunnerConfigurationException.class,
-        () -> builder.createStageFunction(annotation, dataNameTypeMap, byName, new TestTarget()));
+        () -> builder.createStageFunction(annotation, dataNameTypeMap, byName, TestTarget.class, new TestTarget()));
 
     assertEquals("Data 'value' of type java.lang.Thread cannot be supplied to parameter " +
         byName.getParameters()[0] + " of method " + byName, byNameException.getMessage());
@@ -138,7 +139,8 @@ class StageFunctionBuilderTest
     // matched by @Data annotation
     final var byAnnotation = TestTarget.class.getMethod("annotated", CharSequence.class);
     final var byAnnotationException = assertThrows(StageRunnerConfigurationException.class,
-        () -> builder.createStageFunction(annotation, dataNameTypeMap, byAnnotation, new TestTarget()));
+        () -> builder.createStageFunction(annotation, dataNameTypeMap, byAnnotation, TestTarget.class,
+            new TestTarget()));
 
     assertEquals("Data 'other' of type java.lang.Thread cannot be supplied to parameter " +
         byAnnotation.getParameters()[0] + " of method " + byAnnotation, byAnnotationException.getMessage());
@@ -155,7 +157,7 @@ class StageFunctionBuilderTest
         () -> builder.createStageFunction(
             StageFunctionAnnotation.buildFrom(StageDef.class),
             Map.of("value", ResolvableType.forClass(String.class)),
-            method, new TestTarget()));
+            method, TestTarget.class, new TestTarget()));
 
     assertEquals("@Data without name is only allowed for a parameter which can be assigned the stage context: " +
         "parameter " + method.getParameters()[0] + " of method " + method, exception.getMessage());
@@ -172,7 +174,7 @@ class StageFunctionBuilderTest
     final var exception = assertThrows(
         StageRunnerConfigurationException.class,
         () -> builder.createStageFunction(StageFunctionAnnotation.buildFrom(StageDef.class), Map.of(),
-            method, new TestTarget()));
+            method, TestTarget.class, new TestTarget()));
 
     assertTrue(exception.getMessage().startsWith("Unknown data type for parameter "), exception.getMessage());
   }
@@ -208,7 +210,7 @@ class StageFunctionBuilderTest
 
     factory.addStageFunction(TestStage.INIT, builder.createStageFunction(
         StageFunctionAnnotation.buildFrom(StageDef.class), Map.of("$context", ResolvableType.forClass(String.class)),
-        TestTarget.class.getMethod("contextNamed", CharSequence.class), bean));
+        TestTarget.class.getMethod("contextNamed", CharSequence.class), TestTarget.class, bean));
 
     assertTrue(factory.createRunner().run(Map.of("$context", "data")));
     assertEquals("data", bean.value);
@@ -265,7 +267,7 @@ class StageFunctionBuilderTest
 
     factory.addStageFunction(TestStage.INIT, builder.createStageFunction(
         StageFunctionAnnotation.buildFrom(StageDef.class), dataNameTypeMap,
-        TestTarget.class.getMethod("process", CharSequence.class), bean));
+        TestTarget.class.getMethod("process", CharSequence.class), TestTarget.class, bean));
 
     for(var name: dataNameTypeMap.keySet())
       data.put(name, "weak".equals(name) ? new StringBuilder(name) : name);

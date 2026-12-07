@@ -52,7 +52,7 @@ class IsolatedClassLoaderTest
 
     final var ex = assertThrows(StageRunnerConfigurationException.class,
         () -> builder.createStageFunction(StageFunctionAnnotation.buildFrom(StageDef.class), Map.of(),
-            beanType.getMethod("run"), beanType.getConstructor().newInstance()));
+            beanType.getMethod("run"), beanType, beanType.getConstructor().newInstance()));
 
     assertInstanceOf(LinkageError.class, ex.getCause());
     assertTrue(ex.getMessage().contains("class loader"), ex.getMessage());

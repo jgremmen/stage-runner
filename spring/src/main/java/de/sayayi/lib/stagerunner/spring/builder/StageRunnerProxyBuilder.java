@@ -39,7 +39,6 @@ import net.bytebuddy.implementation.bytecode.member.FieldAccess;
 import net.bytebuddy.implementation.bytecode.member.MethodInvocation;
 import net.bytebuddy.implementation.bytecode.member.MethodReturn;
 import net.bytebuddy.implementation.bytecode.member.MethodVariableAccess;
-import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.ApiStatus.Internal;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
@@ -147,7 +146,7 @@ public final class StageRunnerProxyBuilder extends AbstractBuilder
           .defineConstructor(PUBLIC)
               .withParameters(stageRunnerFactoryType)
               .intercept(new ProxyConstructorImplementation())
-          .define(stageRunnerInterfaceMethod)
+          .method(is(stageRunnerInterfaceMethod))
               .intercept(new ProxyMethodImplementation(method, List.copyOf(parameters), callbackParameterIndex))
               .annotateMethod(copyInterfaceMethodAnnotations ? method.getDeclaredAnnotations() : List.of())
           .method(named("getStageRunnerFactory"))

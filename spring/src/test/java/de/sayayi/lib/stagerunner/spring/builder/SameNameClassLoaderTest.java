@@ -56,9 +56,9 @@ class SameNameClassLoaderTest
     assertNotSame(beanType1, beanType2);
 
     final var function1 =
-        builder.<TestStage>createStageFunction(annotation, Map.of(), beanType1.getMethod("run"), bean1);
+        builder.<TestStage>createStageFunction(annotation, Map.of(), beanType1.getMethod("run"), beanType1, bean1);
     final var function2 =
-        builder.<TestStage>createStageFunction(annotation, Map.of(), beanType2.getMethod("run"), bean2);
+        builder.<TestStage>createStageFunction(annotation, Map.of(), beanType2.getMethod("run"), beanType2, bean2);
 
     assertNotSame(function1.getClass(), function2.getClass());
     assertSame(beanType1.getClassLoader(), function1.getClass().getClassLoader());

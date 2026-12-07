@@ -43,7 +43,6 @@ import net.bytebuddy.implementation.bytecode.member.FieldAccess;
 import net.bytebuddy.implementation.bytecode.member.MethodInvocation;
 import net.bytebuddy.implementation.bytecode.member.MethodReturn;
 import net.bytebuddy.implementation.bytecode.member.MethodVariableAccess;
-import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.ApiStatus.Internal;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
@@ -148,8 +147,10 @@ public final class StageFunctionBuilder extends AbstractBuilder
    * corresponding parameter of a method it overrides or implements (see {@link #findDataAnnotations(Method)}). If the
    * method is static, {@code bean} is ignored.
    * <p>
-   * Parameters are bound using {@code stageFunction} as declared on the target class. If {@code bean} is a JDK dynamic
-   * proxy, the generated stage function invokes the corresponding interface method on the proxy instead.
+   * Parameters are bound using {@code stageFunction} as declared on the target class. Their types are resolved against
+   * {@code beanType}, so type variables of a method inherited from a generic superclass or interface are replaced by
+   * the type arguments of the bean class. If {@code bean} is a JDK dynamic proxy, the generated stage function invokes
+   * the corresponding interface method on the proxy instead.
    * <p>
    * The stage function class is defined in the class loader of the class declaring the invoked method. That class
    * loader must be able to load the stage runner library and Spring.
@@ -159,6 +160,8 @@ public final class StageFunctionBuilder extends AbstractBuilder
    * @param dataNameTypeMap          mapping of data names to their resolvable types as expected by the method
    *                                 parameters, not {@code null}
    * @param stageFunction            the annotated method to invoke, as declared on the bean's target class, not
+   *                                 {@code null}
+   * @param beanType                 target class of the bean, which declares or inherits {@code stageFunction}, not
    *                                 {@code null}
    * @param bean                     the bean instance on which the method is invoked, not {@code null}
    *
@@ -177,6 +180,7 @@ public final class StageFunctionBuilder extends AbstractBuilder
       @NotNull StageFunctionAnnotation stageFunctionAnnotation,
       @NotNull Map<String,ResolvableType> dataNameTypeMap,
       @NotNull Method stageFunction,
+      @NotNull Class<?> beanType,
       @NotNull Object bean)
   {
     final var methodParameters = stageFunction.getParameters();
@@ -187,7 +191,7 @@ public final class StageFunctionBuilder extends AbstractBuilder
 
     for(var p = 0; p < methodParameters.length; p++)
     {
-      final var parameterType = new TypeDescriptor(new MethodParameter(stageFunction, p));
+      final var parameterType = new TypeDescriptor(new MethodParameter(stageFunction, p).withContainingClass(beanType));
       final var dataAnnotation = dataAnnotations[p];
       final var acceptsStageContext = parameterType.getResolvableType().isAssignableFrom(stageContextType);
 

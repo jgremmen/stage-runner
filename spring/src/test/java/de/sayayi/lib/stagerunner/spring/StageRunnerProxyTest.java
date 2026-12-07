@@ -17,15 +17,21 @@ package de.sayayi.lib.stagerunner.spring;
 
 import de.sayayi.lib.stagerunner.StageContext;
 import de.sayayi.lib.stagerunner.TestStage;
+import de.sayayi.lib.stagerunner.spi.DefaultStageRunnerFactory;
+import de.sayayi.lib.stagerunner.spring.builder.StageRunnerProxyBuilder;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+import java.lang.annotation.Retention;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 
+import static java.lang.annotation.RetentionPolicy.RUNTIME;
 import static org.junit.jupiter.api.Assertions.*;
 
 
@@ -33,7 +39,8 @@ import static org.junit.jupiter.api.Assertions.*;
  * Tests the generated stage runner proxy.
  * <p>
  * Covered aspects are passing boxed primitive arguments of a {@code void} interface method to instance and static
- * stage functions, and the result of a {@code boolean} interface method for an aborted run.
+ * stage functions, the result of a {@code boolean} interface method for an aborted run, and copying the annotations of
+ * the interface method to the proxy method.
  *
  * @author Jeroen Gremmen
  * @since 0.4.0
@@ -65,6 +72,37 @@ class StageRunnerProxyTest
       assertTrue(runner.run(false));
       assertFalse(runner.run(true));
     }
+  }
+
+
+  @ParameterizedTest(name = "copyInterfaceMethodAnnotations = {0}")
+  @ValueSource(booleans = { true, false })
+  @DisplayName("Interface method annotations are copied to the proxy method only if enabled")
+  void copyInterfaceMethodAnnotations(boolean copyInterfaceMethodAnnotations) throws NoSuchMethodException
+  {
+    final var proxy = new StageRunnerProxyBuilder(copyInterfaceMethodAnnotations).createProxy(
+        TestStage.class, AnnotatedRunner.class, AnnotatedRunner.class.getMethod("run"), List.of(),
+        new DefaultStageRunnerFactory<>(TestStage.class));
+
+    assertEquals(copyInterfaceMethodAnnotations,
+        proxy.getClass().getMethod("run").isAnnotationPresent(Marker.class));
+  }
+
+
+
+
+  @Retention(RUNTIME)
+  @interface Marker {
+  }
+
+
+
+
+  @FunctionalInterface
+  interface AnnotatedRunner
+  {
+    @Marker
+    boolean run();
   }
 
 
