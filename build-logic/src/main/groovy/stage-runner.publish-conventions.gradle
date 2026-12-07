@@ -42,11 +42,30 @@ publishOnCentral {
 }
 
 
+// compileOnlyApi dependencies (e.g. annotations) are only needed for compiling against the library. Maven has no
+// matching scope, so they are published with compile scope; marking them optional keeps them off the runtime classpath
+// of Maven consumers. Gradle consumers use the module metadata, which already handles them correctly.
+def compileOnlyApiModules = providers.provider {
+  configurations.compileOnlyApi.allDependencies.collect { "${it.group}:${it.name}".toString() } as Set
+}
+
+
 publishing {
   publications {
     withType(MavenPublication).configureEach {
       pom {
         inceptionYear = '2024'
+
+        withXml {
+          def optionalModules = compileOnlyApiModules.get()
+
+          asNode().dependencies.dependency.each { dependency ->
+            def module = "${dependency.groupId.text()}:${dependency.artifactId.text()}".toString()
+
+            if (module in optionalModules && dependency.optional.isEmpty())
+              dependency.appendNode('optional', 'true')
+          }
+        }
 
         developers {
           developer {
