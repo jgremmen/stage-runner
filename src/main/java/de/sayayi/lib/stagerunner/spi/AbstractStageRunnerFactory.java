@@ -24,8 +24,11 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
-import java.util.concurrent.locks.ReentrantReadWriteLock;
+import java.util.SequencedMap;
+import java.util.concurrent.locks.ReentrantLock;
 
+import static java.util.Collections.emptySortedMap;
+import static java.util.Collections.unmodifiableSequencedMap;
 import static java.util.Objects.requireNonNull;
 
 
@@ -54,18 +57,27 @@ public abstract class AbstractStageRunnerFactory<S extends Enum<S>>
   /** Stage enum class of the stages handled by this factory, never {@code null}. */
   private final Class<S> stageEnumType;
 
-  /** Regular stage functions, executed for every stage runner execution. */
-  private final StageOrderFunctionArray<S> functionArray;
-
-  /** Named stage functions keyed by name in registration order, executed only if enabled. */
-  private final Map<String,StageOrderFunction<S>> namedStageFunctions;
+  /**
+   * Regular stage functions, executed for every stage runner execution.
+   * <p>
+   * The array is replaced as a whole on every change and never modified after it has been published, so readers can
+   * copy it without locking.
+   */
+  private volatile StageOrderFunctionArray<S> functionArray;
 
   /**
-   * Lock guarding {@link #functionArray} and {@link #namedStageFunctions}.
+   * Named stage functions keyed by name in registration order, executed only if enabled.
+   * <p>
+   * The unmodifiable map is replaced as a whole on every change, so readers can use it without locking.
+   */
+  private volatile SequencedMap<String,StageOrderFunction<S>> namedStageFunctions;
+
+  /**
+   * Lock serializing changes to {@link #functionArray} and {@link #namedStageFunctions}. Readers do not lock.
    *
    * @since 0.4.0
    */
-  private final ReentrantReadWriteLock configurationLock = new ReentrantReadWriteLock();
+  private final ReentrantLock configurationLock = new ReentrantLock();
 
 
   /**
@@ -80,7 +92,7 @@ public abstract class AbstractStageRunnerFactory<S extends Enum<S>>
     this.stageEnumType = requireNonNull(stageEnumType, "stageEnumType must not be null");
 
     functionArray = new StageOrderFunctionArray<>();
-    namedStageFunctions = new LinkedHashMap<>();
+    namedStageFunctions = emptySortedMap();
   }
 
 
@@ -107,13 +119,16 @@ public abstract class AbstractStageRunnerFactory<S extends Enum<S>>
   @Override
   public void addStageFunction(@NotNull S stage, int order, String description, @NotNull StageFunction<S> function)
   {
-    final var writeLock = configurationLock.writeLock();
+    final var stageFunction = new StageOrderFunction<>(stage, description, order, function);
 
-    writeLock.lock();
+    configurationLock.lock();
     try {
-      functionArray.add(new StageOrderFunction<>(stage, description, order, function));
+      final var newFunctionArray = new StageOrderFunctionArray<>(functionArray);
+      newFunctionArray.add(stageFunction);
+
+      functionArray = newFunctionArray;
     } finally {
-      writeLock.unlock();
+      configurationLock.unlock();
     }
   }
 
@@ -134,16 +149,19 @@ public abstract class AbstractStageRunnerFactory<S extends Enum<S>>
     if (requireNonNull(name, "name must not be null").isEmpty())
       throw new StageRunnerConfigurationException("name must not be empty");
 
-    final var writeLock = configurationLock.writeLock();
+    final var stageFunction = new StageOrderFunction<>(stage, description, order, function);
 
-    writeLock.lock();
+    configurationLock.lock();
     try {
       if (namedStageFunctions.containsKey(name))
         throw new StageRunnerConfigurationException("name '" + name + "' must be unique for this stage runner factory");
 
-      namedStageFunctions.put(name, new StageOrderFunction<>(stage, description, order, function));
+      final var newNamedStageFunctions = new LinkedHashMap<>(namedStageFunctions);
+      newNamedStageFunctions.put(name, stageFunction);
+
+      namedStageFunctions = unmodifiableSequencedMap(newNamedStageFunctions);
     } finally {
-      writeLock.unlock();
+      configurationLock.unlock();
     }
   }
 
@@ -157,16 +175,8 @@ public abstract class AbstractStageRunnerFactory<S extends Enum<S>>
    * @since 0.4.0
    */
   @Contract(pure = true)
-  @NotNull StageOrderFunctionArray<S> functionArray()
-  {
-    final var readLock = configurationLock.readLock();
-
-    readLock.lock();
-    try {
-      return new StageOrderFunctionArray<>(functionArray);
-    } finally {
-      readLock.unlock();
-    }
+  @NotNull StageOrderFunctionArray<S> functionArray() {
+    return new StageOrderFunctionArray<>(functionArray);
   }
 
 
@@ -180,37 +190,21 @@ public abstract class AbstractStageRunnerFactory<S extends Enum<S>>
    * @since 0.4.0
    */
   @Contract(pure = true)
-  StageOrderFunction<S> namedStageFunction(@NotNull String name)
-  {
-    final var readLock = configurationLock.readLock();
-
-    readLock.lock();
-    try {
-      return namedStageFunctions.get(name);
-    } finally {
-      readLock.unlock();
-    }
+  StageOrderFunction<S> namedStageFunction(@NotNull String name) {
+    return namedStageFunctions.get(name);
   }
 
 
   /**
-   * Creates a consistent copy of the current named stage functions, safe to iterate even if {@link #namedStageFunction}
-   * is invoked concurrently on another thread.
+   * Returns an unmodifiable snapshot of the current named stage functions, safe to iterate even if
+   * {@link #namedStageFunction} is invoked concurrently on another thread.
    *
-   * @return  copy of the current named stage functions, keyed by name in registration order, never {@code null}
+   * @return  snapshot of the current named stage functions, keyed by name in registration order, never {@code null}
    *
    * @since 0.4.0
    */
   @Contract(pure = true)
-  @NotNull Map<String,StageOrderFunction<S>> namedStageFunctions()
-  {
-    final var readLock = configurationLock.readLock();
-
-    readLock.lock();
-    try {
-      return new LinkedHashMap<>(namedStageFunctions);
-    } finally {
-      readLock.unlock();
-    }
+  @NotNull Map<String,StageOrderFunction<S>> namedStageFunctions() {
+    return namedStageFunctions;
   }
 }
