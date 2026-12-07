@@ -22,3 +22,12 @@ dependencyResolutionManagement {
 
 
 rootProject.name = 'stage-runner'
+
+
+include 'stage-runner'
+project(':stage-runner').projectDir = file('core')
+
+['spring5', 'spring6', 'spring7'].each { variant ->
+  include "stage-runner-${variant}"
+  project(":stage-runner-${variant}").projectDir = file("spring/${variant}")
+}

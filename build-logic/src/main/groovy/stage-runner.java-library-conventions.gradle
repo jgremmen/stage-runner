@@ -15,14 +15,19 @@
  */
 
 
-// Java library conventions: toolchain, build directory, optional dependencies, unit and module path tests,
-// jar manifest and test logging.
+// Java library conventions: coordinates, toolchain, build directory, unit and module path tests, jar manifest and
+// test logging.
 
 plugins {
   id 'java-library'
   id 'com.adarshr.test-logger'
 }
 
+
+def libs = versionCatalogs.named('libs')
+
+group = 'de.sayayi.lib'
+version = libs.findVersion('stage-runner').get().requiredVersion
 
 layout.buildDirectory = '.build'
 
@@ -34,24 +39,25 @@ sourceSets {
 
 
 configurations {
-  // optional dependencies: on the compile and test classpaths, published as <optional> maven dependencies
-  optionalApi
-
-  compileClasspath.extendsFrom optionalApi
-  runtimeClasspath.extendsFrom optionalApi
-  testCompileClasspath.extendsFrom optionalApi
-  testRuntimeClasspath.extendsFrom optionalApi
-
-  moduleTestCompileClasspath.extendsFrom optionalApi
-  moduleTestRuntimeClasspath.extendsFrom optionalApi
-
-  moduleTestImplementation.extendsFrom testImplementation
-  moduleTestRuntimeOnly.extendsFrom testRuntimeOnly
+  // the module path tests only see the library and its dependencies, not the unit test dependencies
+  moduleTestImplementation.extendsFrom implementation
+  moduleTestRuntimeOnly.extendsFrom runtimeOnly
 }
 
 
 dependencies {
+  // java
+  compileOnlyApi libs.findLibrary('jetbrains-annotations').get()
+
+  // test
+  def junitJupiter = libs.findLibrary('junit-jupiter').get()
+
+  testImplementation junitJupiter
+  testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
   moduleTestImplementation sourceSets.main.output
+  moduleTestImplementation junitJupiter
+  moduleTestRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
 
@@ -112,7 +118,7 @@ tasks.withType(Jar).configureEach {
   }
 
   metaInf {
-    from files('LICENSE')
+    from rootProject.file('LICENSE')
     expand(
         copyright: new Date().format('yyyy'),
         version: project.version)

@@ -7,7 +7,7 @@ Stage Runner lets you model a workflow as a series of well-defined stages (for e
 `CLEANUP`, `END`), register one or more functions per stage, and run them in a predictable order. While the runner is
 executing, functions can share data, inspect progress, add new work dynamically, or abort the run altogether.
 
-An optional Spring integration wires stage functions directly from annotated methods on Spring managed beans.
+A separate Spring integration wires stage functions directly from annotated methods on Spring managed beans.
 
 The complete user and developer manual is available at <https://lib.sayayi.de/stage-runner/>.
 
@@ -22,61 +22,60 @@ The complete user and developer manual is available at <https://lib.sayayi.de/st
 - Cooperative abort through `StageContext.abort()`.
 - Thread-safe factory configuration; runners can be executed concurrently.
 - Ready-to-use `DefaultStageRunnerFactory`, or subclass `AbstractStageRunnerFactory` for full control.
-- Optional Spring integration that binds an application-defined runner interface to annotated beans.
-- Java Platform Module System (JPMS) ready: the library is the named module `de.sayayi.lib.stagerunner`.
+- Spring integration for Spring Framework 5, 6 and 7 that binds an application-defined runner interface to annotated
+  beans.
+- Java Platform Module System (JPMS) ready: the library is the named module `de.sayayi.lib.stagerunner`, the Spring
+  integration the named module `de.sayayi.lib.stagerunner.spring`.
 
 ## Requirements
 
 - Java 21 or newer.
-- Optional runtime dependencies, only required for the Spring integration:
+- The core library has no runtime dependencies.
+- The Spring integration depends on:
   - Spring Framework 5.3 up to 7.1 (`spring-context`).
-  - Byte Buddy 1.15 up to 1.18 (used by the default builders to generate the runner proxy and stage function
-    classes; not needed if both builders are replaced).
+  - Byte Buddy 1.15 up to 1.18 (used to generate the runner proxy and stage function classes).
 
 ## Installation
 
-The library is published to Maven Central under the coordinates:
+The library is published to Maven Central with the group id `de.sayayi.lib`:
 
-- **Group id:** `de.sayayi.lib`
-- **Artifact id:** `stage-runner`
+| Artifact id            | Content                                                         |
+|------------------------|-----------------------------------------------------------------|
+| `stage-runner`         | Core API, without runtime dependencies.                         |
+| `stage-runner-spring5` | Spring integration for Spring Framework 5.3.                    |
+| `stage-runner-spring6` | Spring integration for Spring Framework 6.x.                    |
+| `stage-runner-spring7` | Spring integration for Spring Framework 7.0 and 7.1.            |
 
-Spring and Byte Buddy are declared as *optional* dependencies, so they are not added to your project transitively.
-Add them yourself if you use the Spring integration.
+The Spring integration artifacts contain the same API and differ only in the Spring version they are built for. Add
+the one matching your Spring version; it brings `stage-runner`, `spring-context` and Byte Buddy along transitively.
 
 ### Gradle
 
 ```groovy
 dependencies {
+  // core API only
   implementation 'de.sayayi.lib:stage-runner:<version>'
 
-  // only needed for the Spring integration
-  implementation 'org.springframework:spring-context:<spring-version>'
-  implementation 'net.bytebuddy:byte-buddy:<byte-buddy-version>'
+  // or: core API with the Spring integration for Spring Framework 7
+  implementation 'de.sayayi.lib:stage-runner-spring7:<version>'
 }
 ```
-
-When your build manages Spring versions through a BOM (for example with Spring Boot), the Spring and Byte Buddy
-versions can be omitted.
 
 ### Maven
 
 ```xml
+<!-- core API only -->
 <dependency>
   <groupId>de.sayayi.lib</groupId>
   <artifactId>stage-runner</artifactId>
   <version>${stage-runner.version}</version>
 </dependency>
 
-<!-- only needed for the Spring integration -->
+<!-- or: core API with the Spring integration for Spring Framework 7 -->
 <dependency>
-  <groupId>org.springframework</groupId>
-  <artifactId>spring-context</artifactId>
-  <version>${spring.version}</version>
-</dependency>
-<dependency>
-  <groupId>net.bytebuddy</groupId>
-  <artifactId>byte-buddy</artifactId>
-  <version>${byte-buddy.version}</version>
+  <groupId>de.sayayi.lib</groupId>
+  <artifactId>stage-runner-spring7</artifactId>
+  <version>${stage-runner.version}</version>
 </dependency>
 ```
 
@@ -392,7 +391,7 @@ Once all non-lazy singletons have been instantiated, the processor:
 - scans the public methods of all singleton beans for methods annotated with `@StageDef` (also when the annotation
   is inherited from an overridden or implemented method, or present on a composed annotation),
 - passes each candidate to the `StageFunctionFilter`, skipping rejected candidates,
-- turns each accepted method into a `StageFunction` (using the `StageFunctionBuilder`), and
+- turns each accepted method into a `StageFunction` (a class generated with Byte Buddy), and
 - registers it with the stage runner factory behind the proxy, as named stage function if it has a name.
 
 Notes:
@@ -423,11 +422,9 @@ Notes:
 | `setConversionService`              | Conversion service for parameter values (default: the unique `ConversionService` bean, or the shared default conversion service). |
 | `setCopyInterfaceMethodAnnotations` | Copies the annotations of the runner interface method to the generated proxy method.          |
 | `setCreateLazySingletons`           | Instantiates all lazy-init singletons and factory bean products during discovery, regardless of their declared type. |
-| `setStageFunctionBuilder`           | Replaces the default stage function builder.                                                  |
-| `setStageRunnerProxyBuilder`        | Replaces the default runner proxy builder.                                                    |
 
-`setConversionService` and `setCopyInterfaceMethodAnnotations` only affect the default builders and must be invoked
-before the corresponding builder exists. `setCreateLazySingletons` must be invoked before the stage functions are
+`setConversionService` must be invoked before the first stage function is registered, and
+`setCopyInterfaceMethodAnnotations` before the processor has been initialized. `setCreateLazySingletons` must be invoked before the stage functions are
 discovered. For further customization, subclass the processor and use its protected methods.
 
 The generated proxy implements `FactoryAccessor`, which gives access to the underlying factory for registering
@@ -447,30 +444,28 @@ accessor.getStageFunctionConfigurer().addStageFunction(MyStage.END, ctx -> notif
 | `de.sayayi.lib.stagerunner`                   | Public API: `StageRunner`, `StageRunnerFactory`, `StageContext`, `StageFunction`, `StageFunctionConfigurer`, `StageRunnerCallback`. |
 | `de.sayayi.lib.stagerunner.exception`         | `StageRunnerException`, `StageRunnerConfigurationException`.                                             |
 | `de.sayayi.lib.stagerunner.spi`               | Base implementations: `AbstractStageRunnerFactory`, `AbstractStageRunner`, `DefaultStageRunnerFactory`.  |
-| `de.sayayi.lib.stagerunner.spring`            | Spring integration: `StageRunnerFactoryProcessor`, `StageFunctionBuilder`, `StageRunnerProxyBuilder`, `StageFunctionFilter`, `StageFunctionAnnotation`, `StageRunnerParameter`, `FactoryAccessor`. |
+| `de.sayayi.lib.stagerunner.spring`            | Spring integration: `StageRunnerFactoryProcessor`, `StageFunctionFilter`, `StageFunctionAnnotation`, `FactoryAccessor`. |
 | `de.sayayi.lib.stagerunner.spring.annotation` | Annotation building blocks: `StageDefinition`, `Data`.                                                   |
 
-The default builder implementations in `de.sayayi.lib.stagerunner.spring.builder` are internal and not exported.
+The Byte Buddy based builders in `de.sayayi.lib.stagerunner.spring.builder` are internal and not exported.
 
-The JPMS module name is `de.sayayi.lib.stagerunner`. Spring and Byte Buddy are declared as `requires static`, so they
-are only needed on the module path when the Spring integration is used.
+The core library is the JPMS module `de.sayayi.lib.stagerunner`. It has no module requirements besides the
+compile-time only JetBrains annotations.
 
-When using the Spring integration from a named application module:
+The Spring integration is the JPMS module `de.sayayi.lib.stagerunner.spring`. It requires the core module
+transitively, as well as Byte Buddy and the Spring modules it uses. The logging module differs per variant:
+`spring.jcl` for Spring Framework 5 and 6, `org.apache.commons.logging` for Spring Framework 7.
 
-- Byte Buddy must be resolved at runtime. As it is an optional dependency of the library, require it in your module
-  (or add it with `--add-modules net.bytebuddy`).
-- The packages containing the stage runner interface and the beans with stage functions must be open to the library,
-  because the generated stage functions and runner proxies are defined in these packages.
-- With Spring Framework 7, Apache Commons Logging is an explicit module which is not resolved automatically. Require
-  `org.apache.commons.logging` in your module (or add it with `--add-modules org.apache.commons.logging`).
+When using the Spring integration from a named application module, the packages containing the stage runner interface
+and the beans with stage functions must be open to the Spring integration module, because the generated stage
+functions and runner proxies are defined in these packages.
 
 ```java
 module my.app {
-  requires de.sayayi.lib.stagerunner;
-  requires net.bytebuddy;
+  requires de.sayayi.lib.stagerunner.spring;
   requires spring.context;
 
-  opens my.app.stages to de.sayayi.lib.stagerunner, spring.core, spring.beans, spring.context;
+  opens my.app.stages to de.sayayi.lib.stagerunner.spring, spring.core, spring.beans, spring.context;
 }
 ```
 
@@ -483,15 +478,19 @@ loaders must be able to load the stage runner library and Spring. Otherwise, the
 
 The project uses the Gradle wrapper and a Java 21 toolchain.
 
+The core library is located in `core/`. The sources and tests of the Spring integration are located in `spring/src/`
+and are shared by the variants in `spring/spring5/`, `spring/spring6/` and `spring/spring7/`. Each variant provides its
+own `module-info.java` and is compiled and tested against its Spring Framework major version.
+
 ```bash
-./gradlew build                    # compile, test, and assemble
-./gradlew test                     # run unit tests (includes the module path tests)
-./gradlew moduleTest               # run the module path integration tests only
-./gradlew springCompatibilityTest  # run all tests against Spring 5, 6 and 7 (part of build)
-./gradlew javadoc                  # generate API documentation
+./gradlew build                       # compile, test, and assemble all projects
+./gradlew test                        # run unit tests (includes the module path tests)
+./gradlew moduleTest                  # run the module path integration tests only
+./gradlew javadoc                     # generate API documentation
+./gradlew :stage-runner-spring6:test  # run the tests of a single project
 ```
 
-Build outputs are written to `.build/`.
+Build outputs are written to `.build/` in each project directory.
 
 ## License
 

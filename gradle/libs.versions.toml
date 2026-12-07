@@ -6,9 +6,8 @@ byte-buddy = '[1.15,1.19)'
 jetbrains-annotations = '[26.0,26.2)'
 junit = '6.1.+'
 lombok =  '[1.18,1.19)'
-spring = '[5.3,7.2)'
 
-# Spring Framework major versions the library is tested against (stage-runner.spring-compatibility)
+# Spring Framework version range for each Spring integration variant (stage-runner.spring-variant-conventions)
 spring5 = '[5.3,6.0)'
 spring6 = '[6.0,7.0)'
 spring7 = '[7.0,7.2)'
@@ -18,8 +17,8 @@ byte-buddy = { module = 'net.bytebuddy:byte-buddy', version.ref = 'byte-buddy' }
 jetbrains-annotations = { module = 'org.jetbrains:annotations', version.ref = 'jetbrains-annotations' }
 junit-jupiter = { module = 'org.junit.jupiter:junit-jupiter', version.ref = 'junit' }
 lombok = { module = 'org.projectlombok:lombok', version.ref = 'lombok' }
-spring-context = { module = 'org.springframework:spring-context', version.ref = 'spring' }
-spring-test = { module = 'org.springframework:spring-test', version.ref = 'spring' }
+spring-context = { module = 'org.springframework:spring-context' }
+spring-test = { module = 'org.springframework:spring-test' }
 
 [plugins]
 publish-on-central = { id = 'org.danilopianini.publish-on-central', version = '9.3.4' }

@@ -3,7 +3,7 @@
 The library cannot ship a ready-made annotation for stage functions, because the type of the `stage` property depends
 on the stage enum of the application. Instead, the application defines its own annotation and marks its properties
 with the meta-annotations of
-[`StageDefinition`](https://javadoc.io/doc/de.sayayi.lib/stage-runner/0.4.2/de.sayayi.lib.stagerunner/de/sayayi/lib/stagerunner/spring/annotation/StageDefinition.html).
+[`StageDefinition`](https://javadoc.io/doc/de.sayayi.lib/stage-runner-spring7/0.4.2/de.sayayi.lib.stagerunner.spring/de/sayayi/lib/stagerunner/spring/annotation/StageDefinition.html).
 The library reads the annotation through these meta-annotations, so the names of the properties are up to the
 application.
 

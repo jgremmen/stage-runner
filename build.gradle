@@ -14,37 +14,6 @@
  * limitations under the License.
  */
 
-plugins {
-  id 'stage-runner.java-library-conventions'
-  id 'stage-runner.spring-compatibility'
-  id 'stage-runner.publish-conventions'
-}
-
-
-description = 'Stage Runner Framework'
-group = 'de.sayayi.lib'
-version = libs.versions.stage.runner.get()
-
-
-dependencies {
-  // java
-  compileOnlyApi libs.jetbrains.annotations
-
-  optionalApi libs.spring.context
-  optionalApi libs.byte.buddy
-
-
-  // test
-  testAnnotationProcessor libs.lombok
-  testCompileOnly libs.lombok
-
-  testImplementation libs.junit.jupiter
-  testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
-
-  testImplementation libs.spring.test
-}
-
-
 wrapper {
   distributionType = Wrapper.DistributionType.BIN
 }

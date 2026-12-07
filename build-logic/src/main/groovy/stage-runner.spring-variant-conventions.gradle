@@ -1,0 +1,87 @@
+/*
+ * Copyright 2026 Jeroen Gremmen
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *   https://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+
+// Conventions for a Spring integration variant, located in 'spring/spring<major>' and named
+// 'stage-runner-spring<major>'.
+//
+// All variants share the sources, unit tests and module path tests in 'spring/src'. A variant only provides its own
+// module-info.java, as the module requirements differ between Spring Framework major versions. The variant compiles
+// and tests against the Spring version range declared by version catalog entry 'spring<major>'
+// (e.g. spring5 = '[5.3,6.0)'), which is also the version range published in its pom.
+
+plugins {
+  id 'stage-runner.java-library-conventions'
+  id 'stage-runner.publish-conventions'
+}
+
+
+def springMajor = (project.name =~ /^stage-runner-spring(\d+)$/).with { it.matches() ? it.group(1) : null }
+if (springMajor == null)
+  throw new GradleException("project name '${project.name}' does not match 'stage-runner-spring<major>'")
+
+def libs = versionCatalogs.named('libs')
+def springVersion = libs.findVersion("spring${springMajor}")
+    .orElseThrow { new GradleException("version catalog 'libs' does not declare version 'spring${springMajor}'") }
+    .requiredVersion
+
+def springSources = rootProject.layout.projectDirectory.dir('spring/src')
+
+
+description = "Stage Runner Spring ${springMajor} Integration"
+
+
+publishOnCentral {
+  projectDescription = "Spring Framework ${springMajor} integration for the stage runner library, registering " +
+                       'annotated bean methods as stage functions and implementing stage runner interfaces'
+}
+
+
+sourceSets {
+  main.java.srcDir springSources.dir('main/java')
+  test.java.srcDir springSources.dir('test/java')
+  moduleTest.java.srcDir springSources.dir('moduleTest/java')
+}
+
+
+dependencies {
+  api project(':stage-runner')
+
+  api(libs.findLibrary('spring-context').get()) {
+    version { require springVersion }
+  }
+
+  implementation libs.findLibrary('byte-buddy').get()
+
+
+  // test
+  testImplementation(libs.findLibrary('spring-test').get()) {
+    version { require springVersion }
+  }
+}
+
+
+// keep every Spring artifact on the variant's version range, including those pulled in transitively by test
+// dependencies
+configurations.configureEach {
+  resolutionStrategy.eachDependency { details ->
+    if (details.requested.group == 'org.springframework')
+    {
+      details.useVersion springVersion
+      details.because "Spring ${springMajor} integration"
+    }
+  }
+}

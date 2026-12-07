@@ -1,7 +1,7 @@
 # Registering the Processor
 
 The stage function annotation and the stage runner interface are plain Java types. The
-[`StageRunnerFactoryProcessor`](https://javadoc.io/doc/de.sayayi.lib/stage-runner/0.4.2/de.sayayi.lib.stagerunner/de/sayayi/lib/stagerunner/spring/StageRunnerFactoryProcessor.html)
+[`StageRunnerFactoryProcessor`](https://javadoc.io/doc/de.sayayi.lib/stage-runner-spring7/0.4.2/de.sayayi.lib.stagerunner.spring/de/sayayi/lib/stagerunner/spring/StageRunnerFactoryProcessor.html)
 connects them and makes the integration work. It registers the bean implementing the stage runner interface, discovers
 the stage functions of the application context and registers them with the stage runner factory behind that bean.
 

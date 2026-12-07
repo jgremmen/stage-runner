@@ -272,9 +272,9 @@ functions as annotated methods of Spring beans. It uses the following types:
 - Beans used to show the extension points: enabling generated named stage functions, registering a stage function
   programmatically, and a deprecated stage function which a processor subclass ignores.
 
-`DeliveryProcessor`, `JdkProxyBuilder`
+`DeliveryProcessor`
 
-- A processor subclass and a stage runner proxy builder based on JDK dynamic proxies.
+- A processor subclass which ignores deprecated stage function methods.
 ///
 
 The domain types and the stage enum are shared by both variants.

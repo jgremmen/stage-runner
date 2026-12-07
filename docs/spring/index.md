@@ -268,17 +268,16 @@ an earlier invocation fails with a `StageRunnerException`. See [Troubleshooting]
 
 ## Packages
 
-The Spring integration is located in two packages of the module `de.sayayi.lib.stagerunner`. Both require Spring
-Framework at run time, and the default builders require Byte Buddy. See [Setup](setup.md).
+The Spring integration is located in two packages of the module `de.sayayi.lib.stagerunner.spring`. Both require
+Spring Framework and Byte Buddy at run time. See [Setup](setup.md).
 
 /// define
-[`de.sayayi.lib.stagerunner.spring`](https://javadoc.io/doc/de.sayayi.lib/stage-runner/0.4.2/de.sayayi.lib.stagerunner/de/sayayi/lib/stagerunner/spring/package-summary.html)
+[`de.sayayi.lib.stagerunner.spring`](https://javadoc.io/doc/de.sayayi.lib/stage-runner-spring7/0.4.2/de.sayayi.lib.stagerunner.spring/de/sayayi/lib/stagerunner/spring/package-summary.html)
 
-- The processor `StageRunnerFactoryProcessor`, the interface `FactoryAccessor` and the extension points
-  `StageFunctionFilter`, `StageFunctionBuilder`, `StageRunnerProxyBuilder`, `StageRunnerParameter` and
-  `StageFunctionAnnotation`.
+- The processor `StageRunnerFactoryProcessor`, the interface `FactoryAccessor`, the extension point
+  `StageFunctionFilter` and the descriptor `StageFunctionAnnotation`.
 
-[`de.sayayi.lib.stagerunner.spring.annotation`](https://javadoc.io/doc/de.sayayi.lib/stage-runner/0.4.2/de.sayayi.lib.stagerunner/de/sayayi/lib/stagerunner/spring/annotation/package-summary.html)
+[`de.sayayi.lib.stagerunner.spring.annotation`](https://javadoc.io/doc/de.sayayi.lib/stage-runner-spring7/0.4.2/de.sayayi.lib.stagerunner.spring/de/sayayi/lib/stagerunner/spring/annotation/package-summary.html)
 
 - The meta-annotations of `StageDefinition` for building the stage function annotation, and the annotation `@Data`
   for binding parameters to data entries.

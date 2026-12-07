@@ -1,13 +1,14 @@
 # Processor Configuration
 
 The `StageRunnerFactoryProcessor` works without configuration. Its setters adjust which stage functions are
-registered, how they are named, how parameter values are converted and how the generated classes are built. This page
+registered, how they are named, how parameter values are converted and whether the generated stage runner
+implementation carries the annotations of the interface method. This page
 lists all settings with their defaults, and describes when each of them may be changed.
 
 ## Configuring in the Bean Method
 
 The processor is configured in the static bean method which creates it. At that point, the processor has neither
-created its builders nor discovered any stage functions, so every setting can still be changed. The following version
+been initialized nor discovered any stage functions, so every setting can still be changed. The following version
 of `DeliveryConfiguration` from [Minimal Application](index.md#minimal-application) adds a switch for a quiet mode, in
 which no stage functions of `NOTIFY` are registered:
 
@@ -116,16 +117,13 @@ is not a restriction in practice.
 - The conversion service used to convert data entries to parameter types. See
   [Type Conversion](stage-function-methods.md#type-conversion). Default: the unique `ConversionService` bean of the
   application context, or the shared `DefaultConversionService` if there is none or more than one. The default is
-  looked up when the first stage function is registered. The setting is only used by the default stage function
-  builder. It can be changed until a stage function builder exists, that is, until `setStageFunctionBuilder` has been
-  invoked or discovery has created the default builder.
+  looked up when the first stage function is registered. It can be changed until the first stage function is
+  registered.
 
 `setCopyInterfaceMethodAnnotations(boolean)`
 
 - Copies the annotations of the functional method of the stage runner interface to the method of the generated
-  implementation. Default: `false`. The setting is only used by the default stage runner proxy builder. It can be
-  changed until a stage runner proxy builder exists, that is, until `setStageRunnerProxyBuilder` has been invoked or
-  the processor has been initialized. The processor is initialized right after its bean method returns, so the bean
+  implementation. Default: `false`. It can be changed until the processor has been initialized. The processor is initialized right after its bean method returns, so the bean
   method is the only place for this setting.
 
 `setCreateLazySingletons(boolean)`
@@ -134,32 +132,7 @@ is not a restriction in practice.
   Default: `false`, which creates only those whose declared type has stage functions. See
   [Lazy Beans with an Interface Type](discovery.md#lazy-beans-with-an-interface-type). Can be changed until the
   stage functions have been discovered.
-
-`setStageFunctionBuilder(StageFunctionBuilder)`
-
-- Replaces the builder which turns stage function methods into stage functions. Default: a builder which generates a
-  class per stage function method with Byte Buddy. Can be changed until the stage functions have been discovered. See
-  [Extending the Integration](extending.md).
-
-`setStageRunnerProxyBuilder(StageRunnerProxyBuilder)`
-
-- Replaces the builder which generates the implementation of the stage runner interface. Default: a builder which
-  generates the implementation with Byte Buddy. The setter accepts a new builder at any time, but the builder is only
-  used when the stage runner bean is created. A builder set after that has no effect. See
-  [Extending the Integration](extending.md).
 ///
 
 The setters with an object parameter reject `null` with a `NullPointerException`. A setting changed too late is
-rejected with an `IllegalStateException`, except for `setStageRunnerProxyBuilder`, as described above.
-
-## Dependencies Between Settings
-
-Two pairs of settings depend on each other, because one setting configures the default builder which the other one
-replaces:
-
-- `setConversionService` must be invoked before `setStageFunctionBuilder`. A custom stage function builder does not
-  use the conversion service of the processor.
-- `setCopyInterfaceMethodAnnotations` must be invoked before `setStageRunnerProxyBuilder`. A custom stage runner proxy
-  builder does not use this setting.
-
-In both cases, the wrong order throws an `IllegalStateException`.
+rejected with an `IllegalStateException`.

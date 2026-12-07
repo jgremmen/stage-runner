@@ -1,7 +1,8 @@
 # Installation
 
-The library is published to Maven Central with the group id `de.sayayi.lib` and the artifact id `stage-runner`. It
-requires Java 21 or newer.
+The library is published to Maven Central with the group id `de.sayayi.lib`. The core API is the artifact
+`stage-runner`; the Spring integration is published as a separate artifact for each supported Spring Framework major
+version. The library requires Java 21 or newer.
 
 ## Dependency
 
@@ -36,9 +37,9 @@ The core API has no runtime dependencies, so a single dependency declaration is 
     </dependency>
     ```
 
-The same artifact contains the Spring integration. Its dependencies, Spring Framework and Byte Buddy, are declared as
-optional and are therefore not added to the application. Applications using only the core API do not need them. The
-dependencies required for the Spring integration are listed in [Spring Integration Setup](../spring/setup.md).
+The Spring integration is contained in the artifacts `stage-runner-spring5`, `stage-runner-spring6` and
+`stage-runner-spring7`, which add the core API transitively. They are described in
+[Spring Integration Setup](../spring/setup.md).
 
 ## Module Declaration
 
@@ -54,7 +55,7 @@ module com.example.roastery {
 ```
 
 The module exports the packages `de.sayayi.lib.stagerunner`, `de.sayayi.lib.stagerunner.exception` and
-`de.sayayi.lib.stagerunner.spi` for the core API, as well as two packages for the Spring integration. All exported
-packages are described in the [Javadoc](https://javadoc.io/doc/de.sayayi.lib/stage-runner/0.4.2/de.sayayi.lib.stagerunner/module-summary.html).
-The Spring integration requires additional `opens` and `requires` clauses, which are described in
-[Spring Integration Setup](../spring/setup.md).
+`de.sayayi.lib.stagerunner.spi`, which are described in the
+[Javadoc](https://javadoc.io/doc/de.sayayi.lib/stage-runner/0.4.2/de.sayayi.lib.stagerunner/module-summary.html).
+The Spring integration is the separate module `de.sayayi.lib.stagerunner.spring`, whose module settings are described
+in [Spring Integration Setup](../spring/setup.md#module-declaration).

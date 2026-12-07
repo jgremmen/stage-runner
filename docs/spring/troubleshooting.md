@@ -93,7 +93,7 @@ Errors in a stage function method are detected when the processor discovers it. 
 
 `failed to access package ... the package must be open to`
 
-- On the module path, the package of the bean class is not open to `de.sayayi.lib.stagerunner`. See
+- On the module path, the package of the bean class is not open to `de.sayayi.lib.stagerunner.spring`. See
   [Module Declaration](setup.md#module-declaration).
 
 `... must be able to load the stage runner library and Spring`
@@ -109,12 +109,7 @@ The following failures are not reported as `StageRunnerConfigurationException`:
 /// define
 `NoClassDefFoundError` or `ClassNotFoundException` for a class of `net.bytebuddy`
 
-- Byte Buddy is missing, or on the module path not resolved. See [Dependencies](setup.md#dependencies).
-
-`NoClassDefFoundError: org/apache/commons/logging/LogFactory`
-
-- An application with Spring Framework 7 runs on the module path without resolving Apache Commons Logging. See
-  [Module Declaration](setup.md#module-declaration).
+- Byte Buddy has been excluded from the dependencies. See [Dependencies](setup.md#dependencies).
 
 `IllegalStateException` from a setter of the processor
 

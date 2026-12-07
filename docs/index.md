@@ -73,15 +73,15 @@ Extensibility
 
 Module system support
 
-- The library is the named module `de.sayayi.lib.stagerunner`. The Spring integration also works for applications on
-  the module path.
+- The core API is the named module `de.sayayi.lib.stagerunner`, the Spring integration the named module
+  `de.sayayi.lib.stagerunner.spring`. Both work for applications on the module path.
 ///
 
 ## Requirements
 
 The library requires Java 21 or newer. The core API has no further runtime dependencies. The Spring integration
-requires Spring Framework 5.3 up to 7.1 and, in its default configuration, Byte Buddy 1.15 up to 1.18. Both are
-optional dependencies of the library and must be declared by the application, as described in
+supports Spring Framework 5.3 up to 7.1, with a separate artifact for each major version, and uses Byte Buddy 1.15 up
+to 1.18. Both are dependencies of the Spring integration artifacts, as described in
 [Spring Integration Setup](spring/setup.md).
 
 ## About This Manual

@@ -43,11 +43,6 @@ Data parameter
 - A parameter of the functional method of a stage runner interface which becomes a data entry of the run. See
   [Parameters](../spring/runner-interface.md#parameters).
 
-Default builders
-
-- The stage function builder and the stage runner proxy builder which the processor uses unless replaced. Both
-  generate classes with Byte Buddy. See [Replacing the Builders](../spring/extending.md#replacing-the-builders).
-
 Default callback
 
 - The stateless callback returned by `StageRunnerCallback.defaultCallback()`. It ignores all notifications and ends
@@ -164,8 +159,8 @@ Stage function annotation
 
 Stage function builder
 
-- The `StageFunctionBuilder` which turns a stage function method into a stage function. See
-  [Replacing the Builders](../spring/extending.md#replacing-the-builders).
+- The internal builder of the processor which turns a stage function method into a stage function, by generating
+  a class with Byte Buddy. See [Dependencies](../spring/setup.md#dependencies).
 
 Stage function configurer
 
@@ -209,6 +204,6 @@ Stage runner interface
 
 Stage runner proxy builder
 
-- The `StageRunnerProxyBuilder` which generates the implementation of the stage runner interface. See
-  [Replacing the Builders](../spring/extending.md#replacing-the-builders).
+- The internal builder of the processor which generates the implementation of the stage runner interface with Byte
+  Buddy. See [Dependencies](../spring/setup.md#dependencies).
 ///

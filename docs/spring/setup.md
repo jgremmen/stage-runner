@@ -1,42 +1,51 @@
 # Setup
 
-The Spring integration is part of the `stage-runner` artifact, but depends on libraries which the core API does not
-need. This page describes the dependencies, the compiler setting and the module declaration the integration
-requires. A complete application is shown in [Minimal Application](index.md#minimal-application).
+The Spring integration is published separately from the core API, as one artifact for each supported Spring
+Framework major version. This page describes the dependencies, the compiler setting and the module declaration the
+integration requires. A complete application is shown in [Minimal Application](index.md#minimal-application).
 
 ## Dependencies
 
-The integration requires Spring Framework at run time and, in its default configuration, Byte Buddy. The library
-declares both as optional dependencies, so they are not added to the application automatically, and the application
-declares them itself:
+The application declares the artifact matching its Spring Framework version. All artifacts provide the same API:
 
 /// define
+`stage-runner-spring5`
+
+- Spring Framework 5.3.
+
+`stage-runner-spring6`
+
+- Spring Framework 6.
+
+`stage-runner-spring7`
+
+- Spring Framework 7.0 and 7.1.
+///
+
+Each artifact adds its dependencies to the application transitively:
+
+/// define
+Stage Runner
+
+- The core API, artifact `stage-runner`.
+
 Spring Framework
 
-- Versions 5.3 up to 7.1 are supported. The integration uses `spring-core`, `spring-beans` and `spring-aop`, all of
-  which `spring-context` includes.
+- `spring-context` in the version range of the artifact. The integration uses `spring-core`, `spring-beans` and
+  `spring-aop`, all of which `spring-context` includes.
 
 Byte Buddy
 
-- Versions 1.15 up to 1.18 are supported. Byte Buddy is used by the two default builders of the integration: the
-  default stage function builder generates a class for each stage function method, and the default stage runner proxy
-  builder generates the implementation of the stage runner interface.
+- Versions 1.15 up to 1.18. The integration generates a class for each stage function method and the
+  implementation of the stage runner interface with Byte Buddy.
 ///
-
-Byte Buddy is required as long as at least one of the default builders is used. Without it, startup fails because a
-Byte Buddy class cannot be found. An application which replaces both builders, using
-`setStageFunctionBuilder` and `setStageRunnerProxyBuilder` of the processor, does not need Byte Buddy, provided its own
-builders do not use it either. Replacing only one builder is not sufficient. Custom builders are described in
-[Extending the Integration](extending.md).
 
 === "Gradle (Groovy)"
 
     ```groovy title="build.gradle"
     dependencies {
-      // Stage Runner with the dependencies of its Spring integration
-      implementation 'de.sayayi.lib:stage-runner:0.4.2'
-      implementation 'org.springframework:spring-context:7.1.0'
-      implementation 'net.bytebuddy:byte-buddy:1.18.17'
+      // Stage Runner with its Spring integration for Spring Framework 7
+      implementation 'de.sayayi.lib:stage-runner-spring7:0.4.2'
     }
     ```
 
@@ -44,36 +53,24 @@ builders do not use it either. Replacing only one builder is not sufficient. Cus
 
     ```kotlin title="build.gradle.kts"
     dependencies {
-      // Stage Runner with the dependencies of its Spring integration
-      implementation("de.sayayi.lib:stage-runner:0.4.2")
-      implementation("org.springframework:spring-context:7.1.0")
-      implementation("net.bytebuddy:byte-buddy:1.18.17")
+      // Stage Runner with its Spring integration for Spring Framework 7
+      implementation("de.sayayi.lib:stage-runner-spring7:0.4.2")
     }
     ```
 
 === "Maven"
 
     ```xml title="pom.xml"
-    <!-- Stage Runner with the dependencies of its Spring integration -->
+    <!-- Stage Runner with its Spring integration for Spring Framework 7 -->
     <dependency>
       <groupId>de.sayayi.lib</groupId>
-      <artifactId>stage-runner</artifactId>
+      <artifactId>stage-runner-spring7</artifactId>
       <version>0.4.2</version>
-    </dependency>
-    <dependency>
-      <groupId>org.springframework</groupId>
-      <artifactId>spring-context</artifactId>
-      <version>7.1.0</version>
-    </dependency>
-    <dependency>
-      <groupId>net.bytebuddy</groupId>
-      <artifactId>byte-buddy</artifactId>
-      <version>1.18.17</version>
     </dependency>
     ```
 
-Applications whose build already manages the versions of Spring and Byte Buddy declare the dependencies without a
-version.
+Applications whose build manages the versions of Spring and Byte Buddy, for example through a BOM, keep control over
+the exact versions; the artifact only declares the supported version ranges.
 
 ## Parameter Names
 
@@ -135,23 +132,17 @@ default. Other builds enable it as follows:
 
 ## Module Declaration
 
-With the default builders, an application on the module path needs two settings beyond those of the
-[core API](../getting-started/installation.md#module-declaration):
+The Spring integration is the module `de.sayayi.lib.stagerunner.spring`. It requires the core module
+`de.sayayi.lib.stagerunner` transitively, as well as Byte Buddy and the Spring modules it uses, so an application module
+which requires the integration module needs no further `requires` clauses for them. The logging module required by the
+integration depends on the Spring Framework version: `spring.jcl` for Spring Framework 5 and 6, and
+`org.apache.commons.logging` for Spring Framework 7.
 
-/// define
-Byte Buddy must be resolved
-
-- The library module requires Byte Buddy only statically, so the module system does not resolve it on its own. The
-  application module requires `net.bytebuddy`, or the application is started with `--add-modules net.bytebuddy`.
-  Otherwise, startup fails with a `NoClassDefFoundError` for a Byte Buddy class.
-
-Packages must be open to the library
-
-- The default builders define the generated classes in the packages of the classes they belong to. The implementation of
-  the stage runner interface is defined in the package of the interface. Each generated stage function is defined in the
-  package of the class declaring the stage function method. These packages must be open to `de.sayayi.lib.stagerunner`.
-  Otherwise, startup fails with a `StageRunnerConfigurationException` which names the package.
-///
+The packages of the application must be open to the integration module. The integration defines the generated
+classes in the packages of the classes they belong to. The implementation of the stage
+runner interface is defined in the package of the interface. Each generated stage function is defined in the package of
+the class declaring the stage function method. These packages must be open to `de.sayayi.lib.stagerunner.spring`.
+Otherwise, startup fails with a `StageRunnerConfigurationException` which names the package.
 
 Defining the generated classes in these packages allows stage runner interfaces, bean classes and parameter types to be
 package-private. The following module declaration fits the [Minimal Application](index.md#minimal-application) example.
@@ -162,33 +153,24 @@ configuration class reflectively.
 ```java title="module-info.java"
 // application module using the Spring integration
 module com.example.roastery {
-  requires de.sayayi.lib.stagerunner;
-  requires net.bytebuddy;
+  requires de.sayayi.lib.stagerunner.spring;
   requires spring.context;
 
   // package of the stage runner interface
-  opens com.example.roastery.delivery to de.sayayi.lib.stagerunner;
+  opens com.example.roastery.delivery to de.sayayi.lib.stagerunner.spring;
 
   // package of the beans with stage functions
   opens com.example.roastery.delivery.steps to
-      de.sayayi.lib.stagerunner, spring.core, spring.beans;
+      de.sayayi.lib.stagerunner.spring, spring.core, spring.beans;
 
   opens com.example.roastery.config to
       spring.core, spring.beans, spring.context;
 }
 ```
 
-/// note | Apache Commons Logging with Spring 7
-Spring Framework 7 logs through Apache Commons Logging 1.3, whose jar contains an explicit module descriptor. Unlike
-the Spring jars, which are automatic modules, it is not resolved automatically. An application on the module path
-adds `requires org.apache.commons.logging` to its module declaration or starts with
-`--add-modules org.apache.commons.logging`. This is a requirement of Spring, not of Stage Runner. Spring
-Framework 5.3 and 6 log through their own `spring-jcl` jar, an automatic module, and need no such setting.
-///
-
 ## Class Loaders
 
-The default builders define each generated class in the class loader of the class it belongs to: the implementation
+The integration defines each generated class in the class loader of the class it belongs to: the implementation
 of the stage runner interface in the class loader of the interface, and each stage function in the class loader of the
 bean class. The generated classes refer to the library and to Spring, so these class loaders must be able to load both.
 

@@ -15,7 +15,8 @@
  */
 
 
-// Publishing conventions: Maven Central Portal release and snapshot publication.
+// Publishing conventions: Maven Central Portal release and snapshot publication. Projects applying these conventions
+// set publishOnCentral.projectDescription themselves.
 
 plugins {
   id 'stage-runner.java-library-conventions'
@@ -33,10 +34,6 @@ publishOnCentral {
   afterEvaluate {
     projectLongName = "${project.description}"
   }
-  projectDescription = 'Lightweight Java library for executing ordered stage functions grouped by the constants ' +
-                       'of a user-defined stage enum, with shared data, dynamic registration, callbacks and an ' +
-                       'optional Spring integration for annotated bean methods'
-
   licenseName = 'Apache License, Version 2.0'
   licenseUrl = 'https://www.apache.org/licenses/LICENSE-2.0'
 
@@ -50,19 +47,6 @@ publishing {
     withType(MavenPublication).configureEach {
       pom {
         inceptionYear = '2024'
-
-        withXml {
-          def dependenciesNode = asNode()['dependencies'][0]
-
-          configurations.optionalApi.allDependencies.each { dep ->
-            def node = dependenciesNode.appendNode('dependency')
-
-            node.appendNode('groupId', dep.group)
-            node.appendNode('artifactId', dep.name)
-            node.appendNode('version', dep.version)
-            node.appendNode('optional', 'true')
-          }
-        }
 
         developers {
           developer {
