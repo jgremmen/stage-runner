@@ -371,8 +371,10 @@ final class StageContextImpl<S extends Enum<S>> implements StageContext<S>
    * {@inheritDoc}
    */
   @Override
-  public void abort() {
-    aborted = true;
+  public void abort()
+  {
+    if (!state.isTerminated())
+      aborted = true;
   }
 
 

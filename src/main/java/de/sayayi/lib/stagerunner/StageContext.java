@@ -143,6 +143,8 @@ public interface StageContext<S extends Enum<S>> extends StageFunctionConfigurer
    * it returns. If invoked from {@link StageRunnerCallback#preStageCallback(StageContext) preStageCallback} or
    * {@link StageRunnerCallback#preStageFunctionCallback(StageContext, String) preStageFunctionCallback}, the stage
    * function about to be executed is not executed either. The stage runner then reports an unsuccessful run.
+   * <p>
+   * Once the execution has terminated, invoking this method has no effect.
    *
    * @see #isAborted()
    */

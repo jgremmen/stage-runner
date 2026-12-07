@@ -77,6 +77,24 @@ class StageRunnerTest
 
 
   @Test
+  @DisplayName("Abort after the execution has terminated has no effect")
+  void abortAfterTermination()
+  {
+    val factory = new MyStageRunnerFactory();
+    final List<StageContext<TestStage>> contexts = new ArrayList<>();
+
+    factory.addStageFunction(START, contexts::add);
+
+    assertTrue(factory.createRunner().run(emptyMap()));
+
+    val context = contexts.get(0);
+    context.abort();
+
+    assertFalse(context.isAborted());
+  }
+
+
+  @Test
   @DisplayName("Typed default callback")
   void typedDefaultCallback()
   {
