@@ -129,8 +129,8 @@ A handled failure leaves no trace
 `getData` assigned to `var` yields `Object`
 
 - `getData` infers its type from the assignment target. With `var`, there is none, so the type must be given
-  explicitly, as in `ctx.<Delivery>getData("delivery")`.
-  See [Reading Data Entries](stage-context.md#reading-data-entries).
+  explicitly, as in `ctx.<Delivery>getData("delivery")`. See
+  [Reading Data Entries](stage-context.md#reading-data-entries).
 
 A `ClassCastException` occurs in a stage function
 

@@ -158,7 +158,7 @@ public class SchedulerExample
 // context ready
 ```
 
-## When Runs Can Start
+## When Runs can Start
 
 The processor discovers the stage functions once all non-lazy singletons of the application context have been
 instantiated. Only then is the set of stage functions complete. Until discovery has completed, every invocation of

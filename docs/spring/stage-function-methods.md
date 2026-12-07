@@ -63,7 +63,7 @@ naming the parameter and the method.
 Matching by parameter name requires the bean class to be compiled with `-parameters`. Without it, rule 3 matches by
 type only. See [Parameter Names](setup.md#parameter-names).
 
-/// note | Parameters Typed as Object or StageFunctionConfigurer
+/// note | Parameters Typed as `Object` or `StageFunctionConfigurer`
 Only a parameter of type `StageContext` receives the stage context. A parameter of type `Object` or
 `StageFunctionConfigurer` is bound to a data entry like any other parameter. An `Object` parameter without a matching
 name accepts every data entry by type. It is therefore ambiguous as soon as the stage runner interface declares more

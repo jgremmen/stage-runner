@@ -90,9 +90,8 @@ is described in [Aborting a Run](stage-context.md#aborting-a-run). An exception 
 passed to an exception handler. It ends the run and propagates to the caller of `run`. The only exception to this rule
 is `addStageFunctionCallback`, whose exception propagates to the code adding the stage function. If that code is a
 stage function, the exception reaches the exception handler like any other exception of the stage function. An
-exception thrown by
-`postStageFunctionCallback` while the run is already ending with another exception does not replace that exception,
-but is added to it as a suppressed exception.
+exception thrown by `postStageFunctionCallback` while the run is already ending with another exception does not
+replace that exception, but is added to it as a suppressed exception.
 
 ## A Logging Callback
 

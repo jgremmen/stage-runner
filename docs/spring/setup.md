@@ -182,7 +182,7 @@ module com.example.roastery {
 Spring Framework 7 logs through Apache Commons Logging 1.3, whose jar contains an explicit module descriptor. Unlike
 the Spring jars, which are automatic modules, it is not resolved automatically. An application on the module path
 adds `requires org.apache.commons.logging` to its module declaration or starts with
-`--add-modules org.apache.commons.logging`. This is a requirement of Spring, not of the stage runner library. Spring
+`--add-modules org.apache.commons.logging`. This is a requirement of Spring, not of Stage Runner. Spring
 Framework 5.3 and 6 log through their own `spring-jcl` jar, an automatic module, and need no such setting.
 ///
 
@@ -190,8 +190,7 @@ Framework 5.3 and 6 log through their own `spring-jcl` jar, an automatic module,
 
 The default builders define each generated class in the class loader of the class it belongs to: the implementation
 of the stage runner interface in the class loader of the interface, and each stage function in the class loader of the
-bean class.
-The generated classes refer to the library and to Spring, so these class loaders must be able to load both.
+bean class. The generated classes refer to the library and to Spring, so these class loaders must be able to load both.
 
 In a flat class path, this is always the case. In hierarchical class loader setups, such as application servers or
 plugin systems, the library and Spring must be visible to the class loaders of the application classes. A class loader

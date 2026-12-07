@@ -129,7 +129,7 @@ The following failures are not reported as `StageRunnerConfigurationException`:
 have been discovered`
 
 - The stage runner interface has been invoked during the startup of the application context, for example from a
-  constructor or an `afterPropertiesSet` method. See [When Runs Can Start](processor.md#when-runs-can-start).
+  constructor or an `afterPropertiesSet` method. See [When Runs can Start](processor.md#when-runs-can-start).
 
 `NullPointerException`: `Data value '...' must not be null`
 
@@ -158,7 +158,7 @@ The bean is lazy and declared with an interface type
 The bean is not inspected
 
 - Beans of a parent context, beans of other scopes without scoped proxy, and beans registered after the refresh of
-  the application context are not inspected. See [Which Beans Are Inspected](discovery.md#which-beans-are-inspected).
+  the application context are not inspected. See [Which Beans are Inspected](discovery.md#which-beans-are-inspected).
 
 The stage function has been excluded
 

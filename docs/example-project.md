@@ -8,8 +8,8 @@ Authoring conventions for examples on all pages (not rendered):
   declined (delivery "D-1043"). Customer "C-12" "Lena Hart" has no e-mail address (empty string). Use example.com for
   all e-mail addresses.
 - Core examples use package com.example.roastery.delivery, Spring beans com.example.roastery.delivery.steps,
-  Spring configuration com.example.roastery.config, processor extensions com.example.roastery.extension, module
-  com.example.roastery.
+  Spring configuration com.example.roastery.config, scheduler com.example.roastery.schedule, SMS channel
+  com.example.roastery.sms, processor extensions com.example.roastery.extension, module com.example.roastery.
 - Callbacks used in examples: DeliveryLogCallback (logs stage boundaries and descriptions), a timing callback for
   performance-related examples.
 -->
@@ -241,9 +241,10 @@ functions as annotated methods of Spring beans. It uses the following types:
   DispatchReport report, StageRunnerCallback<DeliveryStage> callback)` passes the data entries `delivery`,
   `customer` and `report`, and the callback for the run.
 
-`StockService`, `PaymentService`, `RoastingService`, `PackingService`, `ShippingService`, `CustomerNotifier`
+`StockService`, `PaymentService`, `PackingService`, `ShippingService`, `CustomerNotifier`
 
-- The beans declaring the stage functions, one for each part of the application.
+- The beans declaring the stage functions, one for each part of the application. `StockService` adds the `ROAST`
+  stage function during the run, so no bean declares one.
 
 `NotificationChannel`, `EmailChannel`
 
@@ -265,13 +266,24 @@ functions as annotated methods of Spring beans. It uses the following types:
 `Notifier`, `SmsNotifier`, `SmsConfiguration`
 
 - An SMS channel declared as lazy bean, used to show how the declared type of a lazy bean affects discovery.
+
+`NotificationSelector`, `ReportArchiver`, `LegacyNotifier`
+
+- Beans used to show the extension points: enabling generated named stage functions, registering a stage function
+  programmatically, and a deprecated stage function which a processor subclass ignores.
+
+`DeliveryProcessor`, `JdkProxyBuilder`
+
+- A processor subclass and a stage runner proxy builder based on JDK dynamic proxies.
 ///
 
 The domain types and the stage enum are shared by both variants.
 
 ## Packages
 
-The core examples are located in the package `com.example.roastery.delivery`. The Spring variant adds the beans in
+The core examples are located in the package `com.example.roastery.delivery`. The Spring variant declares its
+annotations and the stage runner interface in the same package. It adds the beans in
 `com.example.roastery.delivery.steps`, the configuration in `com.example.roastery.config`, the scheduler in
-`com.example.roastery.schedule` and the SMS channel in `com.example.roastery.sms`. Examples for the Java module system
-use the module name `com.example.roastery`.
+`com.example.roastery.schedule`, the SMS channel in `com.example.roastery.sms` and the processor extensions in
+`com.example.roastery.extension`. Its example applications are located in `com.example.roastery`. Examples for the
+Java module system use the module name `com.example.roastery`.

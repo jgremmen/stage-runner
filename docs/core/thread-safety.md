@@ -69,8 +69,7 @@ may or may not include it. Each run sees either all or none of the effects of a 
 updated configuration.
 
 Named stage functions are not part of the snapshot. A run looks them up in the factory when it enables them, so a
-named stage function becomes available to all runs, including runs in progress, as soon as its registration
-completes.
+named stage function becomes available to all runs, including runs in progress, as soon as its registration completes.
 See [Changing the Factory While Runs are in Progress](running.md#changing-the-factory-while-runs-are-in-progress).
 
 ## Example

@@ -9,13 +9,13 @@ is silently ignored. This page describes the rules of the discovery.
 The processor discovers the stage functions once, after all non-lazy singletons of the application context have been
 instantiated. At that point, the beans contributing stage functions exist, regardless of the order in which they were
 created. Discovery completes before the application context finishes its refresh. Until then, the stage runner
-cannot be run. See [When Runs Can Start](processor.md#when-runs-can-start).
+cannot be run. See [When Runs can Start](processor.md#when-runs-can-start).
 
 Discovery does not repeat. A bean registered after the refresh of the application context, for example with
 `registerSingleton`, is not inspected. Stage functions can still be added to the factory later, through
 `FactoryAccessor`. See [Extending the Integration](extending.md).
 
-## Which Beans Are Inspected
+## Which Beans are Inspected
 
 The processor goes through the bean names of all singletons of its application context and decides for each one:
 
@@ -24,7 +24,8 @@ flowchart TD
   A{Target bean of a<br/>scoped proxy?} -- yes --> X[skipped]
   A -- no --> B{Singleton instance<br/>already created?}
   B -- yes --> I[inspected]
-  B -- no --> C{createLazySingletons enabled, or<br/>declared type has stage functions?}
+  C{createLazySingletons<br/>set, or declared type<br/>has stage functions?}
+  B -- no --> C
   C -- yes --> D[created and inspected]
   C -- no --> X
 ```
@@ -194,7 +195,7 @@ The processor logs each lazy bean it skips at debug level, naming the bean and i
 `de.sayayi.lib.stagerunner.spring.StageRunnerFactoryProcessor`.
 ///
 
-## Which Methods Are Stage Functions
+## Which Methods are Stage Functions
 
 Within an inspected bean, the processor considers the public methods of the bean class, including inherited ones. The
 bean class is the class of the bean itself, not of a proxy: for a proxied bean, the processor inspects the target

@@ -49,8 +49,8 @@ public class NotificationSelector
 }
 ```
 
-Names must be unique within the processor. A name generator which returns the same name for two methods makes the
-discovery fail with a `StageRunnerConfigurationException`.
+Names must be unique within the stage runner factory of the processor. A name generator which returns the same name
+for two methods makes the discovery fail with a `StageRunnerConfigurationException`.
 
 ## Registering Stage Functions Programmatically
 
