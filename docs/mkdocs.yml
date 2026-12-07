@@ -1,0 +1,38 @@
+nav:
+  - Home:
+      - index.md
+      - Example Project: example-project.md
+  - Getting Started:
+      - getting-started/index.md
+      - Installation: getting-started/installation.md
+      - First Stage Runner: getting-started/first-stage-runner.md
+  - Core API:
+      - core/index.md
+      - Stages and Stage Functions: core/stage-functions.md
+      - Factories and Runners: core/running.md
+      - Stage Context: core/stage-context.md
+      - Adding Stage Functions During a Run: core/dynamic-stage-functions.md
+      - Named Stage Functions: core/named-stage-functions.md
+      - Callbacks: core/callbacks.md
+      - Error Handling: core/error-handling.md
+      - Thread Safety: core/thread-safety.md
+      - Custom Factories and Runners: core/custom-factories.md
+      - Common Pitfalls: core/pitfalls.md
+  - Spring Integration:
+      - spring/index.md
+      - Setup: spring/setup.md
+      - Registering the Processor: spring/processor.md
+      - Stage Function Annotation: spring/stage-function-annotation.md
+      - Stage Runner Interface: spring/runner-interface.md
+      - Stage Function Methods: spring/stage-function-methods.md
+      - Stage Function Discovery: spring/discovery.md
+      - Processor Configuration: spring/configuration.md
+      - Extending the Integration: spring/extending.md
+      - Thread Safety: spring/thread-safety.md
+      - Troubleshooting: spring/troubleshooting.md
+  - Reference:
+      - reference/index.md
+      - Glossary: reference/glossary.md
+      - Changelog:
+          - Version 0.4.1: changelog/version-0.4.1.md
+          - Version 0.4.0: changelog/version-0.4.0.md
