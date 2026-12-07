@@ -272,12 +272,12 @@ The Spring integration is located in two packages of the module `de.sayayi.lib.s
 Spring Framework and Byte Buddy at run time. See [Setup](setup.md).
 
 /// define
-[`de.sayayi.lib.stagerunner.spring`](https://javadoc.io/doc/de.sayayi.lib/stage-runner-spring7/0.4.2/de.sayayi.lib.stagerunner.spring/de/sayayi/lib/stagerunner/spring/package-summary.html)
+[`de.sayayi.lib.stagerunner.spring`](https://javadoc.io/doc/de.sayayi.lib/stage-runner-spring7/0.5.0/de.sayayi.lib.stagerunner.spring/de/sayayi/lib/stagerunner/spring/package-summary.html)
 
 - The processor `StageRunnerFactoryProcessor`, the interface `FactoryAccessor`, the extension point
   `StageFunctionFilter` and the descriptor `StageFunctionAnnotation`.
 
-[`de.sayayi.lib.stagerunner.spring.annotation`](https://javadoc.io/doc/de.sayayi.lib/stage-runner-spring7/0.4.2/de.sayayi.lib.stagerunner.spring/de/sayayi/lib/stagerunner/spring/annotation/package-summary.html)
+[`de.sayayi.lib.stagerunner.spring.annotation`](https://javadoc.io/doc/de.sayayi.lib/stage-runner-spring7/0.5.0/de.sayayi.lib.stagerunner.spring/de/sayayi/lib/stagerunner/spring/annotation/package-summary.html)
 
 - The meta-annotations of `StageDefinition` for building the stage function annotation, and the annotation `@Data`
   for binding parameters to data entries.

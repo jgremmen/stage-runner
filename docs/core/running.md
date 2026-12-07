@@ -7,9 +7,9 @@ callback passed to it.
 
 ## Stage Runner Factories
 
-[`StageRunnerFactory`](https://javadoc.io/doc/de.sayayi.lib/stage-runner/0.4.2/de.sayayi.lib.stagerunner/de/sayayi/lib/stagerunner/StageRunnerFactory.html)
+[`StageRunnerFactory`](https://javadoc.io/doc/de.sayayi.lib/stage-runner/0.5.0/de.sayayi.lib.stagerunner/de/sayayi/lib/stagerunner/StageRunnerFactory.html)
 declares a single method, `createRunner()`. The ready-to-use implementation is
-[`DefaultStageRunnerFactory`](https://javadoc.io/doc/de.sayayi.lib/stage-runner/0.4.2/de.sayayi.lib.stagerunner/de/sayayi/lib/stagerunner/spi/DefaultStageRunnerFactory.html).
+[`DefaultStageRunnerFactory`](https://javadoc.io/doc/de.sayayi.lib/stage-runner/0.5.0/de.sayayi.lib.stagerunner/de/sayayi/lib/stagerunner/spi/DefaultStageRunnerFactory.html).
 Its constructor takes the class of the stage enum and rejects `null` with a `NullPointerException`. Besides creating
 runners, it implements `StageFunctionConfigurer` and `StageFunctionConfigurer.Named`, so stage functions and named
 stage functions are registered directly with the factory.
@@ -27,7 +27,7 @@ possible, but has no benefit.
 
 ## Running
 
-[`StageRunner`](https://javadoc.io/doc/de.sayayi.lib/stage-runner/0.4.2/de.sayayi.lib.stagerunner/de/sayayi/lib/stagerunner/StageRunner.html)
+[`StageRunner`](https://javadoc.io/doc/de.sayayi.lib/stage-runner/0.5.0/de.sayayi.lib.stagerunner/de/sayayi/lib/stagerunner/StageRunner.html)
 offers two methods. `run(Map, StageRunnerCallback)` starts a run with the given data and callback. `run(Map)` is a
 shortcut using the default callback, `StageRunnerCallback.defaultCallback()`. Both execute the run on the calling
 thread and return once it has ended. Passing `null` as data or callback throws a `NullPointerException`.

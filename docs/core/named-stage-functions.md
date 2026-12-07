@@ -10,7 +10,7 @@ only executes them if it enables them.
 ## Registering Named Stage Functions
 
 Named stage functions are registered with the `namedStageFunction` methods of
-[`StageFunctionConfigurer.Named`](https://javadoc.io/doc/de.sayayi.lib/stage-runner/0.4.2/de.sayayi.lib.stagerunner/de/sayayi/lib/stagerunner/StageFunctionConfigurer.Named.html),
+[`StageFunctionConfigurer.Named`](https://javadoc.io/doc/de.sayayi.lib/stage-runner/0.5.0/de.sayayi.lib.stagerunner/de/sayayi/lib/stagerunner/StageFunctionConfigurer.Named.html),
 which `DefaultStageRunnerFactory` implements. The overloads mirror those of `addStageFunction`, with an additional
 name as first argument:
 

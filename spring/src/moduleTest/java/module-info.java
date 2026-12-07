@@ -20,7 +20,7 @@
  * The test package is only opened to the modules which need reflective access: the Spring integration of the stage runner
  * library (for defining generated classes in the package), Spring and JUnit.
  *
- * @since 0.4.2
+ * @since 0.5.0
  */
 module de.sayayi.lib.stagerunner.spring.it
 {

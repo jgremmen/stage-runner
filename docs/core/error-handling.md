@@ -11,13 +11,13 @@ run reacts to it.
 All exceptions specific to the library are unchecked and located in the package `de.sayayi.lib.stagerunner.exception`:
 
 /// define
-[`StageRunnerException`](https://javadoc.io/doc/de.sayayi.lib/stage-runner/0.4.2/de.sayayi.lib.stagerunner/de/sayayi/lib/stagerunner/exception/StageRunnerException.html)
+[`StageRunnerException`](https://javadoc.io/doc/de.sayayi.lib/stage-runner/0.5.0/de.sayayi.lib.stagerunner/de/sayayi/lib/stagerunner/exception/StageRunnerException.html)
 
 - The base class of the library's exceptions. The default callback throws it when a stage function fails, with the
   original exception as cause. The stage context throws it when `getCurrentStage()` is invoked after the run has
   ended.
 
-[`StageRunnerConfigurationException`](https://javadoc.io/doc/de.sayayi.lib/stage-runner/0.4.2/de.sayayi.lib.stagerunner/de/sayayi/lib/stagerunner/exception/StageRunnerConfigurationException.html)
+[`StageRunnerConfigurationException`](https://javadoc.io/doc/de.sayayi.lib/stage-runner/0.5.0/de.sayayi.lib.stagerunner/de/sayayi/lib/stagerunner/exception/StageRunnerConfigurationException.html)
 
 - A subclass of `StageRunnerException`, signaling an invalid configuration. The factory throws it for a named stage
   function with an empty or duplicate name. The stage context throws it for a stage function which cannot be added or

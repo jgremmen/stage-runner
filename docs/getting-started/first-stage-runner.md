@@ -6,9 +6,9 @@ steps always happen in the same order, but they are implemented by unrelated par
 lets each part register its work for a stage, and executes all of it in a well-defined order.
 
 The example uses three building blocks of the core API. A stage enum defines the stages. A
-[`DefaultStageRunnerFactory`](https://javadoc.io/doc/de.sayayi.lib/stage-runner/0.4.2/de.sayayi.lib.stagerunner/de/sayayi/lib/stagerunner/spi/DefaultStageRunnerFactory.html)
+[`DefaultStageRunnerFactory`](https://javadoc.io/doc/de.sayayi.lib/stage-runner/0.5.0/de.sayayi.lib.stagerunner/de/sayayi/lib/stagerunner/spi/DefaultStageRunnerFactory.html)
 holds the registered stage functions. A
-[`StageRunner`](https://javadoc.io/doc/de.sayayi.lib/stage-runner/0.4.2/de.sayayi.lib.stagerunner/de/sayayi/lib/stagerunner/StageRunner.html)
+[`StageRunner`](https://javadoc.io/doc/de.sayayi.lib/stage-runner/0.5.0/de.sayayi.lib.stagerunner/de/sayayi/lib/stagerunner/StageRunner.html)
 created by the factory executes them.
 
 ## Defining the Stages
@@ -65,9 +65,9 @@ public record Customer(String id, String name, String email,
 ## Registering Stage Functions
 
 A stage function is a
-[`StageFunction`](https://javadoc.io/doc/de.sayayi.lib/stage-runner/0.4.2/de.sayayi.lib.stagerunner/de/sayayi/lib/stagerunner/StageFunction.html),
+[`StageFunction`](https://javadoc.io/doc/de.sayayi.lib/stage-runner/0.5.0/de.sayayi.lib.stagerunner/de/sayayi/lib/stagerunner/StageFunction.html),
 a functional interface whose single method receives the
-[`StageContext`](https://javadoc.io/doc/de.sayayi.lib/stage-runner/0.4.2/de.sayayi.lib.stagerunner/de/sayayi/lib/stagerunner/StageContext.html)
+[`StageContext`](https://javadoc.io/doc/de.sayayi.lib/stage-runner/0.5.0/de.sayayi.lib.stagerunner/de/sayayi/lib/stagerunner/StageContext.html)
 of the run. The stage context gives access to the data entries through `getData(String)`. The method casts the value
 to the type expected at the call site without any conversion. A missing data entry results in `null`, and a value of a
 different type results in a `ClassCastException` at the call site.
@@ -158,7 +158,7 @@ registered last. The stages `RESERVE`, `CHARGE`, `ROAST` and `PACK` have no stag
 ## Failing Stage Functions
 
 If a stage function throws an exception, `run(Map)` ends the run and throws a
-[`StageRunnerException`](https://javadoc.io/doc/de.sayayi.lib/stage-runner/0.4.2/de.sayayi.lib.stagerunner/de/sayayi/lib/stagerunner/exception/StageRunnerException.html)
+[`StageRunnerException`](https://javadoc.io/doc/de.sayayi.lib/stage-runner/0.5.0/de.sayayi.lib.stagerunner/de/sayayi/lib/stagerunner/exception/StageRunnerException.html)
 instead of returning. The original exception is available as its cause. The message names the stage and the cause,
 so a delivery without bags in the example above ends the run as follows:
 

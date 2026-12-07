@@ -28,7 +28,7 @@ therefore describe the complete workflow, including stages which are only popula
 ## Stage Functions
 
 A stage function implements the functional interface
-[`StageFunction`](https://javadoc.io/doc/de.sayayi.lib/stage-runner/0.4.2/de.sayayi.lib.stagerunner/de/sayayi/lib/stagerunner/StageFunction.html).
+[`StageFunction`](https://javadoc.io/doc/de.sayayi.lib/stage-runner/0.5.0/de.sayayi.lib.stagerunner/de/sayayi/lib/stagerunner/StageFunction.html).
 Its single method `process` receives the [stage context](stage-context.md) of the run and returns nothing. The stage
 context provides the data entries of the run, information about its progress and methods for controlling it. A stage
 function passes results on by modifying an object stored in a data entry, like the `DispatchReport` of the example
@@ -105,7 +105,7 @@ state in the data entries of the run rather than in fields. See [Thread Safety](
 ## Registering Stage Functions
 
 Stage functions are registered with the `addStageFunction` methods of
-[`StageFunctionConfigurer`](https://javadoc.io/doc/de.sayayi.lib/stage-runner/0.4.2/de.sayayi.lib.stagerunner/de/sayayi/lib/stagerunner/StageFunctionConfigurer.html),
+[`StageFunctionConfigurer`](https://javadoc.io/doc/de.sayayi.lib/stage-runner/0.5.0/de.sayayi.lib.stagerunner/de/sayayi/lib/stagerunner/StageFunctionConfigurer.html),
 which is implemented by the stage runner factory. Four overloads exist, with any combination of the optional order
 and description. A registration consists of the following properties:
 

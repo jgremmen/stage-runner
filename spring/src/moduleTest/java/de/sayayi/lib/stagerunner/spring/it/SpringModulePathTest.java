@@ -44,7 +44,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * package-private stage function beans of the application module.
  *
  * @author Jeroen Gremmen
- * @since 0.4.2
+ * @since 0.5.0
  */
 @DisplayName("Spring module path")
 class SpringModulePathTest

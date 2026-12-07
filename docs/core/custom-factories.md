@@ -4,25 +4,25 @@
 has to know the names and types of the data entries, and every factory accepts any registration. An application can
 replace both with its own types. A custom runner offers a typed API for the workflow, and a custom factory enforces
 rules for its registrations. The package
-[`de.sayayi.lib.stagerunner.spi`](https://javadoc.io/doc/de.sayayi.lib/stage-runner/0.4.2/de.sayayi.lib.stagerunner/de/sayayi/lib/stagerunner/spi/package-summary.html)
+[`de.sayayi.lib.stagerunner.spi`](https://javadoc.io/doc/de.sayayi.lib/stage-runner/0.5.0/de.sayayi.lib.stagerunner/de/sayayi/lib/stagerunner/spi/package-summary.html)
 provides the base classes for this.
 
 ## Extension Points
 
 /// define
-[`AbstractStageRunnerFactory`](https://javadoc.io/doc/de.sayayi.lib/stage-runner/0.4.2/de.sayayi.lib.stagerunner/de/sayayi/lib/stagerunner/spi/AbstractStageRunnerFactory.html)
+[`AbstractStageRunnerFactory`](https://javadoc.io/doc/de.sayayi.lib/stage-runner/0.5.0/de.sayayi.lib.stagerunner/de/sayayi/lib/stagerunner/spi/AbstractStageRunnerFactory.html)
 
 - The base class of all factories. It stores the registered stage functions and implements `StageFunctionConfigurer`
   and `StageFunctionConfigurer.Named`. A subclass passes the stage enum class to the protected constructor and
   implements `createRunner()`. The protected method `getStageEnumType()` returns the stage enum class.
 
-[`AbstractStageRunner`](https://javadoc.io/doc/de.sayayi.lib/stage-runner/0.4.2/de.sayayi.lib.stagerunner/de/sayayi/lib/stagerunner/spi/AbstractStageRunner.html)
+[`AbstractStageRunner`](https://javadoc.io/doc/de.sayayi.lib/stage-runner/0.5.0/de.sayayi.lib.stagerunner/de/sayayi/lib/stagerunner/spi/AbstractStageRunner.html)
 
 - The base class of all runners which execute the stage functions of an `AbstractStageRunnerFactory`. Its protected
   constructor takes the factory. It implements `run(Map, StageRunnerCallback)`, which creates a new stage context and
   executes the run. A subclass adds its own API on top and may override `run`.
 
-[`DefaultStageRunnerFactory`](https://javadoc.io/doc/de.sayayi.lib/stage-runner/0.4.2/de.sayayi.lib.stagerunner/de/sayayi/lib/stagerunner/spi/DefaultStageRunnerFactory.html)
+[`DefaultStageRunnerFactory`](https://javadoc.io/doc/de.sayayi.lib/stage-runner/0.5.0/de.sayayi.lib.stagerunner/de/sayayi/lib/stagerunner/spi/DefaultStageRunnerFactory.html)
 
 - The minimal subclass of `AbstractStageRunnerFactory`. Its `createRunner()` returns a plain `AbstractStageRunner`.
 ///

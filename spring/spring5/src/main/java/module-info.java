@@ -37,7 +37,7 @@
  * Spring's commons logging bridge {@code spring.jcl}, which is the logging API used by Spring Framework 5.
  *
  * @author Jeroen Gremmen
- * @since 0.4.2
+ * @since 0.5.0
  */
 module de.sayayi.lib.stagerunner.spring
 {

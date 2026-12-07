@@ -176,7 +176,7 @@ public class PreStageExample
 ## Rejected Stage Functions
 
 A stage function which violates the position rules is not added. Instead, the stage context aborts the run and throws
-a [`StageRunnerConfigurationException`](https://javadoc.io/doc/de.sayayi.lib/stage-runner/0.4.2/de.sayayi.lib.stagerunner/de/sayayi/lib/stagerunner/exception/StageRunnerConfigurationException.html)
+a [`StageRunnerConfigurationException`](https://javadoc.io/doc/de.sayayi.lib/stage-runner/0.5.0/de.sayayi.lib.stagerunner/de/sayayi/lib/stagerunner/exception/StageRunnerConfigurationException.html)
 which names the stage and order. Adding a stage function after the run has ended throws the same exception.
 
 How the exception propagates depends on where it occurs. Thrown out of a stage function, it is passed to the

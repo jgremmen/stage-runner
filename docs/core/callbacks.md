@@ -2,7 +2,7 @@
 
 Logging, monitoring and failure handling concern every stage function of a run, but belong to none of them. Placing
 such code in the stage functions would repeat it in each one. A
-[`StageRunnerCallback`](https://javadoc.io/doc/de.sayayi.lib/stage-runner/0.4.2/de.sayayi.lib.stagerunner/de/sayayi/lib/stagerunner/StageRunnerCallback.html)
+[`StageRunnerCallback`](https://javadoc.io/doc/de.sayayi.lib/stage-runner/0.5.0/de.sayayi.lib.stagerunner/de/sayayi/lib/stagerunner/StageRunnerCallback.html)
 observes a run from the outside instead. The run notifies it at the boundaries of stages and stage functions, and
 passes the exceptions thrown by stage functions to it.
 

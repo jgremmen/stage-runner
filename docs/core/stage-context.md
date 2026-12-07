@@ -2,7 +2,7 @@
 
 Stage functions are registered independently of each other, yet they take part in the same run. They need access to
 the input of the run, sometimes need to know how far the run has progressed, and must be able to stop it. The
-[`StageContext`](https://javadoc.io/doc/de.sayayi.lib/stage-runner/0.4.2/de.sayayi.lib.stagerunner/de/sayayi/lib/stagerunner/StageContext.html)
+[`StageContext`](https://javadoc.io/doc/de.sayayi.lib/stage-runner/0.5.0/de.sayayi.lib.stagerunner/de/sayayi/lib/stagerunner/StageContext.html)
 provides all of this. A new stage context is created for every run and passed to every stage function and callback
 method of that run.
 

@@ -37,7 +37,7 @@
  * Apache Commons Logging ({@code org.apache.commons.logging}), which is the logging API used by Spring Framework 7.
  *
  * @author Jeroen Gremmen
- * @since 0.4.2
+ * @since 0.5.0
  */
 module de.sayayi.lib.stagerunner.spring
 {

@@ -18,7 +18,7 @@ Stage
 Stage function
 
 - A unit of work executed in a specific stage, implemented as a
-  [`StageFunction`](https://javadoc.io/doc/de.sayayi.lib/stage-runner/0.4.2/de.sayayi.lib.stagerunner/de/sayayi/lib/stagerunner/StageFunction.html).
+  [`StageFunction`](https://javadoc.io/doc/de.sayayi.lib/stage-runner/0.5.0/de.sayayi.lib.stagerunner/de/sayayi/lib/stagerunner/StageFunction.html).
   Besides its stage, each stage function has an order within the stage and an optional description.
 
 Named stage function
@@ -28,7 +28,7 @@ Named stage function
 Stage function configurer
 
 - The interface for registering stage functions,
-  [`StageFunctionConfigurer`](https://javadoc.io/doc/de.sayayi.lib/stage-runner/0.4.2/de.sayayi.lib.stagerunner/de/sayayi/lib/stagerunner/StageFunctionConfigurer.html).
+  [`StageFunctionConfigurer`](https://javadoc.io/doc/de.sayayi.lib/stage-runner/0.5.0/de.sayayi.lib.stagerunner/de/sayayi/lib/stagerunner/StageFunctionConfigurer.html).
   It is implemented by the stage runner factory, where stage functions apply to all runs, and by the stage context,
   where they apply to the current run only. Its nested interface `StageFunctionConfigurer.Named` registers named stage
   functions.
@@ -36,14 +36,14 @@ Stage function configurer
 Stage runner factory
 
 - Holds the registered stage functions and creates stage runners, see
-  [`StageRunnerFactory`](https://javadoc.io/doc/de.sayayi.lib/stage-runner/0.4.2/de.sayayi.lib.stagerunner/de/sayayi/lib/stagerunner/StageRunnerFactory.html).
-  [`DefaultStageRunnerFactory`](https://javadoc.io/doc/de.sayayi.lib/stage-runner/0.4.2/de.sayayi.lib.stagerunner/de/sayayi/lib/stagerunner/spi/DefaultStageRunnerFactory.html)
+  [`StageRunnerFactory`](https://javadoc.io/doc/de.sayayi.lib/stage-runner/0.5.0/de.sayayi.lib.stagerunner/de/sayayi/lib/stagerunner/StageRunnerFactory.html).
+  [`DefaultStageRunnerFactory`](https://javadoc.io/doc/de.sayayi.lib/stage-runner/0.5.0/de.sayayi.lib.stagerunner/de/sayayi/lib/stagerunner/spi/DefaultStageRunnerFactory.html)
   is the ready-to-use implementation.
 
 Stage runner
 
 - Executes the stage functions of its factory, see
-  [`StageRunner`](https://javadoc.io/doc/de.sayayi.lib/stage-runner/0.4.2/de.sayayi.lib.stagerunner/de/sayayi/lib/stagerunner/StageRunner.html).
+  [`StageRunner`](https://javadoc.io/doc/de.sayayi.lib/stage-runner/0.5.0/de.sayayi.lib.stagerunner/de/sayayi/lib/stagerunner/StageRunner.html).
   A stage runner can be run any number of times.
 
 Run
@@ -58,14 +58,14 @@ Data entry
 Stage context
 
 - The state of a single run, see
-  [`StageContext`](https://javadoc.io/doc/de.sayayi.lib/stage-runner/0.4.2/de.sayayi.lib.stagerunner/de/sayayi/lib/stagerunner/StageContext.html).
+  [`StageContext`](https://javadoc.io/doc/de.sayayi.lib/stage-runner/0.5.0/de.sayayi.lib.stagerunner/de/sayayi/lib/stagerunner/StageContext.html).
   It is passed to every stage function and gives access to the data entries, the progress of the run and the stage
   functions of the run. It is also the stage function configurer for the current run.
 
 Stage runner callback
 
 - Receives notifications at stage and stage function boundaries and handles exceptions thrown by stage functions, see
-  [`StageRunnerCallback`](https://javadoc.io/doc/de.sayayi.lib/stage-runner/0.4.2/de.sayayi.lib.stagerunner/de/sayayi/lib/stagerunner/StageRunnerCallback.html).
+  [`StageRunnerCallback`](https://javadoc.io/doc/de.sayayi.lib/stage-runner/0.5.0/de.sayayi.lib.stagerunner/de/sayayi/lib/stagerunner/StageRunnerCallback.html).
   A run without an explicit callback uses the default callback.
 ///
 
@@ -221,17 +221,17 @@ to a single run: enabling `gift-wrap` in the second run has no effect on the fir
 The core API is located in the following packages of the module `de.sayayi.lib.stagerunner`:
 
 /// define
-[`de.sayayi.lib.stagerunner`](https://javadoc.io/doc/de.sayayi.lib/stage-runner/0.4.2/de.sayayi.lib.stagerunner/de/sayayi/lib/stagerunner/package-summary.html)
+[`de.sayayi.lib.stagerunner`](https://javadoc.io/doc/de.sayayi.lib/stage-runner/0.5.0/de.sayayi.lib.stagerunner/de/sayayi/lib/stagerunner/package-summary.html)
 
 - The API used by applications: stage function, stage function configurer, stage runner factory, stage runner,
   stage context and stage runner callback.
 
-[`de.sayayi.lib.stagerunner.exception`](https://javadoc.io/doc/de.sayayi.lib/stage-runner/0.4.2/de.sayayi.lib.stagerunner/de/sayayi/lib/stagerunner/exception/package-summary.html)
+[`de.sayayi.lib.stagerunner.exception`](https://javadoc.io/doc/de.sayayi.lib/stage-runner/0.5.0/de.sayayi.lib.stagerunner/de/sayayi/lib/stagerunner/exception/package-summary.html)
 
 - The unchecked exceptions thrown by the library: `StageRunnerException` and its subclass
   `StageRunnerConfigurationException`. See [Error Handling](error-handling.md).
 
-[`de.sayayi.lib.stagerunner.spi`](https://javadoc.io/doc/de.sayayi.lib/stage-runner/0.4.2/de.sayayi.lib.stagerunner/de/sayayi/lib/stagerunner/spi/package-summary.html)
+[`de.sayayi.lib.stagerunner.spi`](https://javadoc.io/doc/de.sayayi.lib/stage-runner/0.5.0/de.sayayi.lib.stagerunner/de/sayayi/lib/stagerunner/spi/package-summary.html)
 
 - The implementations: `DefaultStageRunnerFactory`, and the base classes `AbstractStageRunnerFactory` and
   `AbstractStageRunner` for [custom factories and runners](custom-factories.md).

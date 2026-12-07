@@ -13,7 +13,7 @@ The core API has no runtime dependencies, so a single dependency declaration is 
     ```groovy title="build.gradle"
     dependencies {
       // adds the Stage Runner core API to the application
-      implementation 'de.sayayi.lib:stage-runner:0.4.2'
+      implementation 'de.sayayi.lib:stage-runner:0.5.0'
     }
     ```
 
@@ -22,7 +22,7 @@ The core API has no runtime dependencies, so a single dependency declaration is 
     ```kotlin title="build.gradle.kts"
     dependencies {
       // adds the Stage Runner core API to the application
-      implementation("de.sayayi.lib:stage-runner:0.4.2")
+      implementation("de.sayayi.lib:stage-runner:0.5.0")
     }
     ```
 
@@ -33,7 +33,7 @@ The core API has no runtime dependencies, so a single dependency declaration is 
     <dependency>
       <groupId>de.sayayi.lib</groupId>
       <artifactId>stage-runner</artifactId>
-      <version>0.4.2</version>
+      <version>0.5.0</version>
     </dependency>
     ```
 
@@ -56,6 +56,6 @@ module com.example.roastery {
 
 The module exports the packages `de.sayayi.lib.stagerunner`, `de.sayayi.lib.stagerunner.exception` and
 `de.sayayi.lib.stagerunner.spi`, which are described in the
-[Javadoc](https://javadoc.io/doc/de.sayayi.lib/stage-runner/0.4.2/de.sayayi.lib.stagerunner/module-summary.html).
+[Javadoc](https://javadoc.io/doc/de.sayayi.lib/stage-runner/0.5.0/de.sayayi.lib.stagerunner/module-summary.html).
 The Spring integration is the separate module `de.sayayi.lib.stagerunner.spring`, whose module settings are described
 in [Spring Integration Setup](../spring/setup.md#module-declaration).

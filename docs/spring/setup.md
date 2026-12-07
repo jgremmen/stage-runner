@@ -45,7 +45,7 @@ Byte Buddy
     ```groovy title="build.gradle"
     dependencies {
       // Stage Runner with its Spring integration for Spring Framework 7
-      implementation 'de.sayayi.lib:stage-runner-spring7:0.4.2'
+      implementation 'de.sayayi.lib:stage-runner-spring7:0.5.0'
     }
     ```
 
@@ -54,7 +54,7 @@ Byte Buddy
     ```kotlin title="build.gradle.kts"
     dependencies {
       // Stage Runner with its Spring integration for Spring Framework 7
-      implementation("de.sayayi.lib:stage-runner-spring7:0.4.2")
+      implementation("de.sayayi.lib:stage-runner-spring7:0.5.0")
     }
     ```
 
@@ -65,7 +65,7 @@ Byte Buddy
     <dependency>
       <groupId>de.sayayi.lib</groupId>
       <artifactId>stage-runner-spring7</artifactId>
-      <version>0.4.2</version>
+      <version>0.5.0</version>
     </dependency>
     ```
 

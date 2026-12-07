@@ -765,7 +765,7 @@ public class StageRunnerFactoryProcessor<R>
    *
    * @throws StageRunnerConfigurationException  if the method cannot be adapted to a stage function
    *
-   * @since 0.4.2
+   * @since 0.5.0
    */
   protected final <S extends Enum<S>> @NotNull StageFunction<S> createStageFunction(@NotNull Method method,
                                                                                     @NotNull Object bean) {
