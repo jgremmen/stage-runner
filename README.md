@@ -492,6 +492,18 @@ own `module-info.java` and is compiled and tested against its Spring Framework m
 
 Build outputs are written to `.build/` in each project directory.
 
+The build is reproducible: building the same commit again produces identical jars. The versions in the version catalog
+are ranges, and the dependency lock files (`gradle.lockfile`) pin the versions the build uses. After changing a version
+in `gradle/libs.versions.toml`, update the lock files:
+
+```bash
+./gradlew :stage-runner:dependencies :stage-runner-spring5:dependencies :stage-runner-spring6:dependencies \
+    :stage-runner-spring7:dependencies --write-locks
+```
+
+The `Built-Date` attribute of the jar manifest is the date of the latest commit. It is omitted if `git` is not
+available.
+
 ## License
 
 Licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE) for the full text.

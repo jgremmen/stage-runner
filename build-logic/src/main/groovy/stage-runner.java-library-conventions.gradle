@@ -86,6 +86,13 @@ tasks.withType(Test).configureEach {
 }
 
 
+// dependency versions are declared as ranges; the lock files pin the versions the build is tested with. Update them
+// with the 'dependencies' task of every project and '--write-locks' after changing a version in the version catalog
+dependencyLocking {
+  lockAllConfigurations()
+}
+
+
 def moduleTest = tasks.register('moduleTest', Test) {
   description = 'Runs the integration tests on the module path.'
   group = 'verification'
@@ -100,9 +107,21 @@ tasks.named('test') {
 }
 
 
+// the build date is the date of the latest commit, so building the same commit again produces identical jars; without
+// a git client (e.g. on CI) the date is not available and the attribute is omitted
+def commitDate = providers.of(GitCommitDate) {
+  parameters.workingDirectory = layout.projectDirectory
+}
+
+// the JDK which compiles the classes, independent of the JDK running Gradle
+def toolchainVersion = javaToolchains
+    .compilerFor(java.toolchain)
+    .map { it.metadata.javaRuntimeVersion }
+
+
 tasks.withType(Jar).configureEach {
   includeEmptyDirs = false
-  preserveFileTimestamps = true
+  preserveFileTimestamps = false
   reproducibleFileOrder = true
 
   manifest {
@@ -112,9 +131,11 @@ tasks.withType(Jar).configureEach {
         'Implementation-Title': project.name,
         'Implementation-Version': project.version,
         'Implementation-URL': "https://lib.sayayi.de/stage-runner/${project.version.toString() - '-SNAPSHOT'}/",
-        'Created-By': System.getProperty('java.version'),
-        'Built-Date': new Date().format('yyyy-MM-dd HH:mm:ss')
+        'Created-By': toolchainVersion
     )
+
+    if (commitDate.present)
+      attributes('Built-Date': commitDate.get())
   }
 
   metaInf {
