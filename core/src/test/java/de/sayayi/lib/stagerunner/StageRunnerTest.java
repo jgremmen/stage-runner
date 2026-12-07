@@ -19,7 +19,6 @@ import de.sayayi.lib.stagerunner.exception.StageRunnerConfigurationException;
 import de.sayayi.lib.stagerunner.exception.StageRunnerException;
 import de.sayayi.lib.stagerunner.spi.AbstractStageRunner;
 import de.sayayi.lib.stagerunner.spi.AbstractStageRunnerFactory;
-import lombok.val;
 import org.jetbrains.annotations.NotNull;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -68,8 +67,8 @@ class StageRunnerTest
   @DisplayName("No stage functions")
   void noStageFunctions()
   {
-    val factory = new MyStageRunnerFactory();
-    val runner = factory.createRunner();
+    final var factory = new MyStageRunnerFactory();
+    final var runner = factory.createRunner();
 
     assertTrue(runner.run(emptyMap()));
     assertEquals(emptyList(), runner.log);
@@ -80,14 +79,14 @@ class StageRunnerTest
   @DisplayName("Abort after the execution has terminated has no effect")
   void abortAfterTermination()
   {
-    val factory = new MyStageRunnerFactory();
+    final var factory = new MyStageRunnerFactory();
     final List<StageContext<TestStage>> contexts = new ArrayList<>();
 
     factory.addStageFunction(START, contexts::add);
 
     assertTrue(factory.createRunner().run(emptyMap()));
 
-    val context = contexts.get(0);
+    final var context = contexts.get(0);
     context.abort();
 
     assertFalse(context.isAborted());
@@ -102,10 +101,10 @@ class StageRunnerTest
 
     assertSame(callback, StageRunnerCallback.<TestStage>defaultCallback());
 
-    val factory = new MyStageRunnerFactory();
+    final var factory = new MyStageRunnerFactory();
     factory.addStageFunction(INIT, ctx -> { throw new IllegalStateException("boom"); });
 
-    val ex = assertThrows(StageRunnerException.class, () -> factory.createRunner().run(emptyMap(), callback));
+    final var ex = assertThrows(StageRunnerException.class, () -> factory.createRunner().run(emptyMap(), callback));
     assertInstanceOf(IllegalStateException.class, ex.getCause());
   }
 
@@ -114,14 +113,14 @@ class StageRunnerTest
   @DisplayName("Pre/post callback hooks")
   void callbackHooks()
   {
-    val factory = new MyStageRunnerFactory();
+    final var factory = new MyStageRunnerFactory();
 
     factory.addStageFunction(PROCESS, ctx -> {});
     factory.addStageFunction(START, ctx -> {});
     factory.addStageFunction(END, ctx -> {});
     factory.addStageFunction(PROCESS, ctx -> {});
 
-    val runner = factory.createRunner();
+    final var runner = factory.createRunner();
 
     assertTrue(runner.run(emptyMap()));
     assertEquals(
@@ -134,7 +133,7 @@ class StageRunnerTest
   @DisplayName("Current stage reported by stage context")
   void currentStage()
   {
-    val factory = new MyStageRunnerFactory();
+    final var factory = new MyStageRunnerFactory();
 
     factory.addStageFunction(PROCESS, ctx -> assertEquals(PROCESS, ctx.getCurrentStage()));
     factory.addStageFunction(START, ctx -> assertEquals(START, ctx.getCurrentStage()));
@@ -151,7 +150,7 @@ class StageRunnerTest
   @DisplayName("Processed stages reported by stage context")
   void processedStages()
   {
-    val factory = new MyStageRunnerFactory();
+    final var factory = new MyStageRunnerFactory();
 
     factory.addStageFunction(PROCESS, ctx ->
         assertEquals(singleton(START), ctx.getProcessedStages()));
@@ -172,7 +171,7 @@ class StageRunnerTest
   @DisplayName("Remaining stages reported by stage context")
   void remainingStages()
   {
-    val factory = new MyStageRunnerFactory();
+    final var factory = new MyStageRunnerFactory();
 
     factory.addStageFunction(PROCESS, ctx ->
         assertEquals(singleton(END), ctx.getRemainingStages()));
@@ -193,12 +192,12 @@ class StageRunnerTest
   @DisplayName("Data reported by stage context")
   void data()
   {
-    val factory = new MyStageRunnerFactory();
+    final var factory = new MyStageRunnerFactory();
 
     factory.addStageFunction(START, ctx -> assertEquals(456, ctx.<Integer>getData("A")));
     factory.addStageFunction(END, ctx -> assertEquals(Boolean.FALSE, ctx.<Boolean>getData("B")));
 
-    val data = new HashMap<String,Object>();
+    final var data = new HashMap<String,Object>();
     data.put("A", 456);
     data.put("B", false);
 
@@ -212,13 +211,13 @@ class StageRunnerTest
   @DisplayName("Add stage function dynamically")
   void addFunctionDynamically()
   {
-    val factory = new MyStageRunnerFactory();
+    final var factory = new MyStageRunnerFactory();
 
     factory.addStageFunction(START, "S", ctx ->
         ctx.addStageFunction(PROCESS, "P", c -> {}));
     factory.addStageFunction(END, "E", ctx -> {});
 
-    val runner = factory.createRunner();
+    final var runner = factory.createRunner();
 
     assertTrue(runner.run(emptyMap()));
     assertEquals(
@@ -231,8 +230,8 @@ class StageRunnerTest
   @DisplayName("Rejected stage function is not added")
   void rejectedFunctionIsNotAdded()
   {
-    val factory = new MyStageRunnerFactory();
-    val functions = new ArrayList<StageContext.Function<TestStage>>();
+    final var factory = new MyStageRunnerFactory();
+    final var functions = new ArrayList<StageContext.Function<TestStage>>();
 
     factory.addStageFunction(START, "S", ctx -> {});
     factory.addStageFunction(PROCESS, "P", ctx -> {
@@ -252,8 +251,8 @@ class StageRunnerTest
   @DisplayName("Stage function added in front of the first function of a stage in preStageCallback is executed first")
   void addInFrontOfFirstFunctionInPreStageCallback()
   {
-    val factory = new MyStageRunnerFactory();
-    val log = new ArrayList<String>();
+    final var factory = new MyStageRunnerFactory();
+    final var log = new ArrayList<String>();
 
     factory.addStageFunction(START, "S", ctx -> log.add("S"));
     factory.addStageFunction(PROCESS, 10, "P", ctx -> log.add("P"));
@@ -280,9 +279,9 @@ class StageRunnerTest
   @DisplayName("Stage function added in front of the next function in preStageFunctionCallback is rejected")
   void addInFrontOfNextFunctionInPreStageFunctionCallbackIsRejected()
   {
-    val factory = new MyStageRunnerFactory();
-    val functions = new ArrayList<StageContext.Function<TestStage>>();
-    val exceptions = new ArrayList<StageRunnerConfigurationException>();
+    final var factory = new MyStageRunnerFactory();
+    final var functions = new ArrayList<StageContext.Function<TestStage>>();
+    final var exceptions = new ArrayList<StageRunnerConfigurationException>();
 
     factory.addStageFunction(START, "S", ctx -> {});
     factory.addStageFunction(PROCESS, 10, "P", ctx -> fail());
@@ -312,8 +311,8 @@ class StageRunnerTest
   @DisplayName("Stage function of a skipped stage added in preStageCallback is rejected")
   void addToSkippedStageInPreStageCallbackIsRejected()
   {
-    val factory = new MyStageRunnerFactory();
-    val exceptions = new ArrayList<StageRunnerConfigurationException>();
+    final var factory = new MyStageRunnerFactory();
+    final var exceptions = new ArrayList<StageRunnerConfigurationException>();
 
     factory.addStageFunction(START, "S", ctx -> {});
     factory.addStageFunction(END, "E", ctx -> fail());
@@ -339,8 +338,8 @@ class StageRunnerTest
   @DisplayName("Function failing with a rejected stage function is marked as failed")
   void rejectedFunctionMarksCurrentFunctionFailed()
   {
-    val factory = new MyStageRunnerFactory();
-    val functions = new ArrayList<StageContext.Function<TestStage>>();
+    final var factory = new MyStageRunnerFactory();
+    final var functions = new ArrayList<StageContext.Function<TestStage>>();
 
     factory.addStageFunction(START, "S", ctx ->
         ctx.addStageFunction(INIT, "late", c -> {}));
@@ -361,10 +360,10 @@ class StageRunnerTest
   @DisplayName("Function remains waiting and postStageFunctionCallback is skipped if preStageFunctionCallback fails")
   void failingPreStageFunctionCallbackKeepsFunctionWaiting()
   {
-    val factory = new MyStageRunnerFactory();
-    val contexts = new ArrayList<StageContext<TestStage>>();
-    val exception = new IllegalStateException("callback failed");
-    val postStageFunctionCallbacks = new ArrayList<StageContext<TestStage>>();
+    final var factory = new MyStageRunnerFactory();
+    final var contexts = new ArrayList<StageContext<TestStage>>();
+    final var exception = new IllegalStateException("callback failed");
+    final var postStageFunctionCallbacks = new ArrayList<StageContext<TestStage>>();
 
     factory.addStageFunction(START, "S", ctx -> fail());
     factory.addStageFunction(END, "E", ctx -> fail());
@@ -393,8 +392,8 @@ class StageRunnerTest
   @DisplayName("Rejected named stage function prevents enabling any accepted function")
   void rejectedNamedFunctionEnablesNone()
   {
-    val factory = new MyStageRunnerFactory();
-    val functions = new ArrayList<StageContext.Function<TestStage>>();
+    final var factory = new MyStageRunnerFactory();
+    final var functions = new ArrayList<StageContext.Function<TestStage>>();
 
     factory.namedStageFunction("early", INIT, "early", ctx -> fail());
     factory.namedStageFunction("later", END, "later", ctx -> fail());
@@ -414,11 +413,11 @@ class StageRunnerTest
   @DisplayName("Named stage functions with the same stage and order are executed in registration order")
   void namedFunctionsInRegistrationOrder()
   {
-    val factory = new MyStageRunnerFactory();
-    val names = asList("zeta", "alpha", "mid", "beta", "omega", "x1", "q");
-    val executed = new ArrayList<String>();
+    final var factory = new MyStageRunnerFactory();
+    final var names = asList("zeta", "alpha", "mid", "beta", "omega", "x1", "q");
+    final var executed = new ArrayList<String>();
 
-    for(val name: names)
+    for(var name: names)
       factory.namedStageFunction(name, PROCESS, ctx -> executed.add(name));
 
     factory.addStageFunction(START, ctx -> ctx.enableNamedStageFunctions(name -> true));
@@ -433,10 +432,10 @@ class StageRunnerTest
   @SuppressWarnings("DataFlowIssue")
   void functionsAreUnmodifiable()
   {
-    val factory = new MyStageRunnerFactory();
+    final var factory = new MyStageRunnerFactory();
 
     factory.addStageFunction(START, "S", ctx -> {
-      val functions = ctx.getFunctions();
+      final var functions = ctx.getFunctions();
 
       assertThrows(UnsupportedOperationException.class, () -> functions.set(0, functions.getFirst()));
       assertThrows(UnsupportedOperationException.class, functions::removeFirst);
@@ -450,8 +449,8 @@ class StageRunnerTest
   @DisplayName("Stage of a failed function is neither completed nor processed")
   void failedFunctionDoesNotCompleteStage()
   {
-    val factory = new MyStageRunnerFactory();
-    val context = new ArrayList<StageContext<TestStage>>();
+    final var factory = new MyStageRunnerFactory();
+    final var context = new ArrayList<StageContext<TestStage>>();
 
     factory.addStageFunction(START, ctx -> {});
     factory.addStageFunction(PROCESS, ctx -> {
@@ -460,7 +459,7 @@ class StageRunnerTest
     });
     factory.addStageFunction(END, ctx -> fail());
 
-    val runner = factory.createRunner();
+    final var runner = factory.createRunner();
 
     assertThrows(StageRunnerException.class, () -> runner.run(emptyMap()));
     assertEquals(asList(">START", ">fn", "<fn", "<START", ">PROCESS", ">fn", "<fn"), runner.log);
@@ -472,10 +471,10 @@ class StageRunnerTest
   @DisplayName("Error thrown by a stage function is rethrown unchanged without invoking the exception handler")
   void errorIsRethrownUnchanged()
   {
-    val factory = new MyStageRunnerFactory();
-    val functions = new ArrayList<StageContext.Function<TestStage>>();
-    val handled = new ArrayList<Throwable>();
-    val error = new StackOverflowError();
+    final var factory = new MyStageRunnerFactory();
+    final var functions = new ArrayList<StageContext.Function<TestStage>>();
+    final var handled = new ArrayList<Throwable>();
+    final var error = new StackOverflowError();
 
     factory.addStageFunction(START, "S", ctx -> { throw error; });
     factory.addStageFunction(END, "E", ctx -> {});
@@ -503,9 +502,9 @@ class StageRunnerTest
   @DisplayName("Exception from postStageFunctionCallback does not mask an error thrown by a stage function")
   void postStageFunctionCallbackDoesNotMaskError()
   {
-    val factory = new MyStageRunnerFactory();
-    val error = new StackOverflowError();
-    val callbackException = new IllegalStateException("callback");
+    final var factory = new MyStageRunnerFactory();
+    final var error = new StackOverflowError();
+    final var callbackException = new IllegalStateException("callback");
 
     factory.addStageFunction(START, ctx -> { throw error; });
 
@@ -525,13 +524,13 @@ class StageRunnerTest
   @DisplayName("Exception from postStageFunctionCallback does not mask the exception of the exception handler")
   void postStageFunctionCallbackDoesNotMaskHandlerException()
   {
-    val factory = new MyStageRunnerFactory();
-    val failure = new IllegalArgumentException("boom");
-    val callbackException = new IllegalStateException("callback");
+    final var factory = new MyStageRunnerFactory();
+    final var failure = new IllegalArgumentException("boom");
+    final var callbackException = new IllegalStateException("callback");
 
     factory.addStageFunction(START, ctx -> { throw failure; });
 
-    val ex = assertThrows(StageRunnerException.class,
+    final var ex = assertThrows(StageRunnerException.class,
         () -> factory.createRunner().run(emptyMap(), new StageRunnerCallback<>() {
           @Override
           public void postStageFunctionCallback(@NotNull StageContext<TestStage> stageContext) {
@@ -548,8 +547,8 @@ class StageRunnerTest
   @DisplayName("Exception from postStageFunctionCallback propagates if the stage function succeeded")
   void postStageFunctionCallbackExceptionPropagates()
   {
-    val factory = new MyStageRunnerFactory();
-    val callbackException = new IllegalStateException("callback");
+    final var factory = new MyStageRunnerFactory();
+    final var callbackException = new IllegalStateException("callback");
 
     factory.addStageFunction(START, ctx -> {});
 
@@ -567,8 +566,8 @@ class StageRunnerTest
   @DisplayName("Stage context reports the completed stage within postStageCallback")
   void contextWithinPostStageCallback()
   {
-    val factory = new MyStageRunnerFactory();
-    val log = new ArrayList<String>();
+    final var factory = new MyStageRunnerFactory();
+    final var log = new ArrayList<String>();
 
     factory.addStageFunction(START, ctx -> log.add("fn START"));
     factory.addStageFunction(PROCESS, ctx -> log.add("fn PROCESS"));
@@ -600,7 +599,7 @@ class StageRunnerTest
   @DisplayName("Stage function cannot be added to a completed stage within postStageCallback")
   void addToCompletedStageIsRejected()
   {
-    val factory = new MyStageRunnerFactory();
+    final var factory = new MyStageRunnerFactory();
 
     factory.addStageFunction(START, ctx -> {});
     factory.addStageFunction(PROCESS, ctx -> fail());
@@ -621,9 +620,9 @@ class StageRunnerTest
   @DisplayName("Abort in preStageCallback prevents the first function of the stage from running")
   void abortInPreStageCallback()
   {
-    val factory = new MyStageRunnerFactory();
-    val log = new ArrayList<String>();
-    val functions = new ArrayList<StageContext.Function<TestStage>>();
+    final var factory = new MyStageRunnerFactory();
+    final var log = new ArrayList<String>();
+    final var functions = new ArrayList<StageContext.Function<TestStage>>();
 
     factory.addStageFunction(START, "S", ctx -> {});
     factory.addStageFunction(PROCESS, "P", ctx -> fail());
@@ -661,9 +660,9 @@ class StageRunnerTest
   @DisplayName("Abort in preStageFunctionCallback skips the function")
   void abortInPreStageFunctionCallback()
   {
-    val factory = new MyStageRunnerFactory();
-    val log = new ArrayList<String>();
-    val functions = new ArrayList<StageContext.Function<TestStage>>();
+    final var factory = new MyStageRunnerFactory();
+    final var log = new ArrayList<String>();
+    final var functions = new ArrayList<StageContext.Function<TestStage>>();
 
     factory.addStageFunction(START, "S", ctx -> {});
     factory.addStageFunction(START, "A", ctx -> fail());
@@ -702,12 +701,12 @@ class StageRunnerTest
   @DisplayName("Stage runner can be run multiple times")
   void runnerIsReusable()
   {
-    val factory = new MyStageRunnerFactory();
-    val executed = new ArrayList<>();
+    final var factory = new MyStageRunnerFactory();
+    final var executed = new ArrayList<>();
 
     factory.addStageFunction(START, ctx -> executed.add(ctx.getData("run")));
 
-    val runner = factory.createRunner();
+    final var runner = factory.createRunner();
 
     assertTrue(runner.run(singletonMap("run", 1)));
     assertTrue(runner.run(singletonMap("run", 2)));
@@ -719,9 +718,9 @@ class StageRunnerTest
   @DisplayName("Abort in a stage function ends the run unsuccessfully after the function returns")
   void abortInStageFunction()
   {
-    val factory = new MyStageRunnerFactory();
-    val functions = new ArrayList<StageContext.Function<TestStage>>();
-    val aborted = new ArrayList<Boolean>();
+    final var factory = new MyStageRunnerFactory();
+    final var functions = new ArrayList<StageContext.Function<TestStage>>();
+    final var aborted = new ArrayList<Boolean>();
 
     factory.addStageFunction(START, "S", ctx -> {
       assertFalse(ctx.isAborted());
@@ -731,7 +730,7 @@ class StageRunnerTest
     factory.addStageFunction(START, "S2", ctx -> fail());
     factory.addStageFunction(END, "E", ctx -> fail());
 
-    val runner = factory.createRunner();
+    final var runner = factory.createRunner();
 
     assertFalse(runner.run(emptyMap(), new StageRunnerCallback<>() {
       @Override
@@ -754,9 +753,9 @@ class StageRunnerTest
   @DisplayName("Exception handler returning normally continues the run")
   void exceptionHandledByCallback()
   {
-    val factory = new MyStageRunnerFactory();
-    val functions = new ArrayList<StageContext.Function<TestStage>>();
-    val handled = new ArrayList<String>();
+    final var factory = new MyStageRunnerFactory();
+    final var functions = new ArrayList<StageContext.Function<TestStage>>();
+    final var handled = new ArrayList<String>();
 
     factory.addStageFunction(START, "S", ctx -> { throw new IllegalStateException("boom"); });
     factory.addStageFunction(END, "E", ctx -> {});
@@ -784,17 +783,17 @@ class StageRunnerTest
   @DisplayName("Default exception handler wraps exceptions and rethrows stage runner exceptions unchanged")
   void defaultExceptionHandler()
   {
-    val factory = new MyStageRunnerFactory();
-    val cause = new IllegalStateException("boom");
+    final var factory = new MyStageRunnerFactory();
+    final var cause = new IllegalStateException("boom");
 
     factory.addStageFunction(START, ctx -> { throw cause; });
 
-    val wrapped = assertThrows(StageRunnerException.class, () -> factory.createRunner().run(emptyMap()));
+    final var wrapped = assertThrows(StageRunnerException.class, () -> factory.createRunner().run(emptyMap()));
     assertEquals("stage function failed in stage START: java.lang.IllegalStateException: boom", wrapped.getMessage());
     assertSame(cause, wrapped.getCause());
 
-    val factory2 = new MyStageRunnerFactory();
-    val exception = new StageRunnerException("direct");
+    final var factory2 = new MyStageRunnerFactory();
+    final var exception = new StageRunnerException("direct");
 
     factory2.addStageFunction(START, ctx -> { throw exception; });
 
@@ -806,12 +805,12 @@ class StageRunnerTest
   @DisplayName("Default exception handler message names the stage for an exception without message")
   void defaultExceptionHandlerWithoutMessage()
   {
-    val factory = new MyStageRunnerFactory();
+    final var factory = new MyStageRunnerFactory();
 
     factory.addStageFunction(START, ctx -> {});
     factory.addStageFunction(PROCESS, ctx -> { throw new UnsupportedOperationException(); });
 
-    val wrapped = assertThrows(StageRunnerException.class, () -> factory.createRunner().run(emptyMap()));
+    final var wrapped = assertThrows(StageRunnerException.class, () -> factory.createRunner().run(emptyMap()));
     assertEquals("stage function failed in stage PROCESS: java.lang.UnsupportedOperationException",
         wrapped.getMessage());
   }
@@ -821,10 +820,10 @@ class StageRunnerTest
   @DisplayName("Configuration exceptions are passed to the configuration exception handler")
   void configurationExceptionHandler()
   {
-    val factory = new MyStageRunnerFactory();
-    val handled = new ArrayList<StageRunnerConfigurationException>();
-    val other = new ArrayList<Throwable>();
-    val exception = new StageRunnerConfigurationException("config");
+    final var factory = new MyStageRunnerFactory();
+    final var handled = new ArrayList<StageRunnerConfigurationException>();
+    final var other = new ArrayList<Throwable>();
+    final var exception = new StageRunnerConfigurationException("config");
 
     factory.addStageFunction(START, ctx -> { throw exception; });
     factory.addStageFunction(END, ctx -> {});
@@ -849,9 +848,9 @@ class StageRunnerTest
 
   private static List<String> states(List<StageContext.Function<TestStage>> functions)
   {
-    val states = new ArrayList<String>();
+    final var states = new ArrayList<String>();
 
-    for(val function: functions)
+    for(var function: functions)
       states.add(function.getDescription() + ':' + function.getFunctionState());
 
     return states;

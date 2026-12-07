@@ -17,7 +17,6 @@ package de.sayayi.lib.stagerunner.spi;
 
 import de.sayayi.lib.stagerunner.StageContext;
 import de.sayayi.lib.stagerunner.TestStage;
-import lombok.val;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -44,7 +43,7 @@ class StageOrderFunctionArrayTest
   @DisplayName("Sort by stage type")
   void sortByStageType()
   {
-    val array = new StageOrderFunctionArray<>(new StageOrderFunctionArray<TestStage>());
+    final var array = new StageOrderFunctionArray<>(new StageOrderFunctionArray<TestStage>());
 
     assertEquals(0, array.add(function(START)));
     assertEquals(1, array.add(function(CLEANUP)));
@@ -58,14 +57,14 @@ class StageOrderFunctionArrayTest
   @DisplayName("Sort by default order")
   void sortByDefaultOrder()
   {
-    val array = new StageOrderFunctionArray<TestStage>();
+    final var array = new StageOrderFunctionArray<TestStage>();
 
     // prepare
     assertEquals(0, array.add(function(START)));
     assertEquals(0, array.add(function(INIT)));
     assertEquals(2, array.add(function(CLEANUP)));
 
-    val arrayCopy = new StageOrderFunctionArray<>(array);
+    final var arrayCopy = new StageOrderFunctionArray<>(array);
 
     // add existing stage types
     assertEquals(2, arrayCopy.add(function(START)));
@@ -78,7 +77,7 @@ class StageOrderFunctionArrayTest
   @DisplayName("Sort by order")
   void sortByOrder()
   {
-    val array = new StageOrderFunctionArray<TestStage>();
+    final var array = new StageOrderFunctionArray<TestStage>();
 
     // prepare
     assertEquals(0, array.add(new StageOrderFunction<>(PROCESS, null, 100, ctx -> {})));
@@ -96,7 +95,7 @@ class StageOrderFunctionArrayTest
   @DisplayName("Insertion index does not modify the array")
   void insertionIndex()
   {
-    val array = new StageOrderFunctionArray<TestStage>();
+    final var array = new StageOrderFunctionArray<TestStage>();
 
     assertEquals(0, array.insertionIndex(function(START)));
     assertEquals(0, array.size);

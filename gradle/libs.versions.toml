@@ -5,7 +5,6 @@ stage-runner = '0.5.0-SNAPSHOT'
 byte-buddy = '[1.15,1.19)'
 jetbrains-annotations = '[26.0,26.2)'
 junit = '6.1.+'
-lombok =  '[1.18,1.19)'
 
 # Spring Framework version range for each Spring integration variant (stage-runner.spring-variant-conventions)
 spring5 = '[5.3,6.0)'
@@ -16,7 +15,6 @@ spring7 = '[7.0,7.2)'
 byte-buddy = { module = 'net.bytebuddy:byte-buddy', version.ref = 'byte-buddy' }
 jetbrains-annotations = { module = 'org.jetbrains:annotations', version.ref = 'jetbrains-annotations' }
 junit-jupiter = { module = 'org.junit.jupiter:junit-jupiter', version.ref = 'junit' }
-lombok = { module = 'org.projectlombok:lombok', version.ref = 'lombok' }
 spring-context = { module = 'org.springframework:spring-context' }
 spring-test = { module = 'org.springframework:spring-test' }
 

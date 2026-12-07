@@ -27,11 +27,3 @@ publishOnCentral {
   projectDescription = 'Lightweight Java library for executing ordered stage functions grouped by the constants ' +
                        'of a user-defined stage enum, with shared data, dynamic registration and callbacks'
 }
-
-
-dependencies {
-  // test
-  testAnnotationProcessor libs.lombok
-  testCompileOnly libs.lombok
-}
-
