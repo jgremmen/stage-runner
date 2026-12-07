@@ -50,7 +50,7 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
  * A stage function is then decorated with this annotation:
  * <pre>
  * &#x40;MyStageDef(stage = MyStage.INIT, priority = 100, comment = "initialize")
- * public void init(StageContext stageContext) {
+ * public void init(StageContext&lt;MyStage&gt; stageContext) {
  *   ...
  * }
  * </pre>
