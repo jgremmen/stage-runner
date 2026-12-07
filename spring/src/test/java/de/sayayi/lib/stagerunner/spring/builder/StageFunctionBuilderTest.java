@@ -24,6 +24,9 @@ import de.sayayi.lib.stagerunner.spring.StageFunctionAnnotation;
 import de.sayayi.lib.stagerunner.spring.annotation.Data;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 import org.springframework.core.MethodParameter;
 import org.springframework.core.ResolvableType;
 import org.springframework.core.convert.TypeDescriptor;
@@ -31,9 +34,13 @@ import org.springframework.core.convert.support.DefaultConversionService;
 
 import java.util.HashMap;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Named.named;
+import static org.junit.jupiter.params.provider.Arguments.arguments;
 
 
 /**
@@ -54,28 +61,28 @@ class StageFunctionBuilderTest
   private final StageFunctionBuilder builder = new StageFunctionBuilder(new DefaultConversionService());
 
 
-  @Test
-  @DisplayName("Best (strongest) match is picked regardless of data map iteration order")
-  void bestMatchIsSelectedIndependentOfMapOrder() throws ReflectiveOperationException
+  static Stream<Arguments> dataMapInsertionOrders()
   {
-    // insertion order deliberately puts the weaker (ASSIGNABLE) match before the stronger (IDENTICAL) one;
-    // a HashMap could easily iterate in this same order, which used to make the buggy code pick the wrong entry
-    final var dataNameTypeMap = new LinkedHashMap<String,ResolvableType>();
-    dataNameTypeMap.put("weak", ResolvableType.forClass(StringBuilder.class));
-    dataNameTypeMap.put("strong", ResolvableType.forClass(CharSequence.class));
-
-    assertEquals("strong", boundCharSequence(dataNameTypeMap));
+    // a HashMap could iterate the weaker match first, which used to make the buggy code pick the wrong entry
+    return Stream.of(
+        arguments(named("weaker match inserted first", List.of("weak", "strong"))),
+        arguments(named("stronger match inserted first", List.of("strong", "weak"))));
   }
 
 
-  @Test
-  @DisplayName("Best (strongest) match is picked regardless of data map iteration order (reversed insertion)")
-  void bestMatchIsSelectedIndependentOfMapOrderReversed() throws ReflectiveOperationException
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("dataMapInsertionOrders")
+  @DisplayName("Best (strongest) match is picked regardless of data map iteration order")
+  void bestMatchIsSelectedIndependentOfMapOrder(List<String> insertionOrder) throws ReflectiveOperationException
   {
-    // now insert the strongest match first: the outcome must not depend on this either
+    // "weak" is an ASSIGNABLE match for the CharSequence parameter, "strong" an IDENTICAL one
+    final var dataTypes = Map.of(
+        "weak", ResolvableType.forClass(StringBuilder.class),
+        "strong", ResolvableType.forClass(CharSequence.class));
     final var dataNameTypeMap = new LinkedHashMap<String,ResolvableType>();
-    dataNameTypeMap.put("strong", ResolvableType.forClass(CharSequence.class));
-    dataNameTypeMap.put("weak", ResolvableType.forClass(StringBuilder.class));
+
+    for(var name: insertionOrder)
+      dataNameTypeMap.put(name, dataTypes.get(name));
 
     assertEquals("strong", boundCharSequence(dataNameTypeMap));
   }
