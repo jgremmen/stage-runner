@@ -190,14 +190,14 @@ public abstract class AbstractStageRunnerFactory<S extends Enum<S>>
    * @since 0.4.0
    */
   @Contract(pure = true)
-  StageOrderFunction<S> namedStageFunction(@NotNull String name) {
+  StageOrderFunction<S> findNamedStageFunction(@NotNull String name) {
     return namedStageFunctions.get(name);
   }
 
 
   /**
    * Returns an unmodifiable snapshot of the current named stage functions, safe to iterate even if
-   * {@link #namedStageFunction} is invoked concurrently on another thread.
+   * {@link #namedStageFunction(String, Enum, int, String, StageFunction)} is invoked concurrently on another thread.
    *
    * @return  snapshot of the current named stage functions, keyed by name in registration order, never {@code null}
    *

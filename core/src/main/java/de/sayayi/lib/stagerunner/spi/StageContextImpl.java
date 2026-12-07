@@ -280,7 +280,7 @@ final class StageContextImpl<S extends Enum<S>> implements StageContext<S>
     if (enabledStageFunctionNames.contains(name))
       return false;
 
-    final var stageFunction = stageRunnerFactory.namedStageFunction(name);
+    final var stageFunction = stageRunnerFactory.findNamedStageFunction(name);
     if (stageFunction == null)
       return false;
 
