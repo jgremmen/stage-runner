@@ -670,7 +670,7 @@ public class StageRunnerFactoryProcessor<R>
     if (stageFunctionFilter.filter(bean, stageEnum, order, name))
     {
       final var description = stageFunctionAnnotation.getDescription(stageFunctionAnnotationAttributes);
-      final var function = createStageFunction(method, bean);
+      final var function = buildStageFunction(method, bean);
 
       if (logger.isDebugEnabled())
       {
@@ -761,22 +761,51 @@ public class StageRunnerFactoryProcessor<R>
    * from a generic superclass or interface is bound using the actual type arguments of the bean class.
    * <p>
    * This method allows a subclass overriding {@link #registerStageFunction(AnnotationAttributes, Method, Object)} to
-   * create the stage functions it registers.
+   * create the stage functions it registers. The stage type must be passed explicitly so that a mismatch with the stage
+   * type of the stage function annotation is detected here, like in {@link #getStageRunnerFactory(Class)}.
    *
-   * @param method  the annotated method to invoke, as declared on the bean's target class, not {@code null}
-   * @param bean    the bean instance on which the method is invoked, not {@code null}. For a static method the bean
-   *                is ignored
+   * @param stageType  stage enum type, as returned by {@link StageFunctionAnnotation#getStageType()}, not {@code null}
+   * @param method     the annotated method to invoke, as declared on the bean's target class, not {@code null}
+   * @param bean       the bean instance on which the method is invoked, not {@code null}. For a static method the bean
+   *                   is ignored
    *
    * @return  the executable stage function, never {@code null}
    *
    * @param <S>  stage enum type
    *
+   * @throws IllegalArgumentException           if {@code stageType} is not the stage type of the stage function
+   *                                            annotation
+   * @throws NullPointerException               if {@code stageType} is {@code null}
    * @throws StageRunnerConfigurationException  if the method cannot be adapted to a stage function
    *
    * @since 0.5.0
    */
-  protected final <S extends Enum<S>> @NotNull StageFunction<S> createStageFunction(@NotNull Method method,
+  protected final <S extends Enum<S>> @NotNull StageFunction<S> createStageFunction(@NotNull Class<S> stageType,
+                                                                                    @NotNull Method method,
                                                                                     @NotNull Object bean)
+  {
+    validateStageType(stageType);
+
+    return buildStageFunction(method, bean);
+  }
+
+
+  /**
+   * Creates a stage function which invokes {@code method} on {@code bean}, for the stage type of the stage function
+   * annotation.
+   *
+   * @param method  the annotated method to invoke, as declared on the bean's target class, not {@code null}
+   * @param bean    the bean instance on which the method is invoked, not {@code null}
+   *
+   * @return  the executable stage function, never {@code null}
+   *
+   * @param <S>  stage enum type, which must be the stage type of the stage function annotation
+   *
+   * @throws StageRunnerConfigurationException  if the method cannot be adapted to a stage function
+   *
+   * @since 0.5.0
+   */
+  private <S extends Enum<S>> @NotNull StageFunction<S> buildStageFunction(@NotNull Method method, @NotNull Object bean)
   {
     return getStageFunctionBuilder()
         .createStageFunction(stageFunctionAnnotation, dataNameTypeMap, method, determineStageFunctionType(bean), bean);
@@ -930,6 +959,25 @@ public class StageRunnerFactoryProcessor<R>
   @SuppressWarnings("unchecked")
   protected <S extends Enum<S>> @NotNull DefaultStageRunnerFactory<S> getStageRunnerFactory(@NotNull Class<S> stageType)
   {
+    validateStageType(stageType);
+
+    return (DefaultStageRunnerFactory<S>)stageRunnerFactory;
+  }
+
+
+  /**
+   * Validates that {@code stageType} is the stage type of the stage function annotation.
+   *
+   * @param stageType  stage enum type, not {@code null}
+   *
+   * @throws IllegalArgumentException  if {@code stageType} is not the stage type of the stage function annotation
+   * @throws NullPointerException      if {@code stageType} is {@code null}
+   *
+   * @since 0.5.0
+   */
+  @Contract(pure = true)
+  private void validateStageType(@NotNull Class<?> stageType)
+  {
     final var annotationStageType = stageFunctionAnnotation.getStageType();
 
     if (requireNonNull(stageType, "stageType must not be null") != annotationStageType)
@@ -937,8 +985,6 @@ public class StageRunnerFactoryProcessor<R>
       throw new IllegalArgumentException("stage type " + stageType.getName() + " does not match stage type " +
           annotationStageType.getName() + " of the stage function annotation");
     }
-
-    return (DefaultStageRunnerFactory<S>)stageRunnerFactory;
   }
 
 

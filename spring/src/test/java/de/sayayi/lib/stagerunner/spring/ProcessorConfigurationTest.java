@@ -51,7 +51,7 @@ class ProcessorConfigurationTest
     final var processor = createProcessor();
 
     processor.setConversionService(new DefaultConversionService());
-    processor.createStageFunction(ConfigurationBean.class.getMethod("init"), new ConfigurationBean());
+    processor.createStageFunction(TestStage.class, ConfigurationBean.class.getMethod("init"), new ConfigurationBean());
 
     assertThrows(IllegalStateException.class,
         () -> processor.setConversionService(new DefaultConversionService()));

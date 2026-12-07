@@ -39,7 +39,8 @@ import static org.junit.jupiter.api.Assertions.*;
  * protected accessors.
  * <p>
  * It also covers the rejection of a stage type which does not match the stage function annotation when accessing the
- * stage runner factory, and that the record of analyzed beans is released after discovery.
+ * stage runner factory or creating a stage function, and that the record of analyzed beans is released after
+ * discovery.
  *
  * @author Jeroen Gremmen
  * @since 0.4.0
@@ -98,6 +99,18 @@ class ProcessorSubclassTest
   }
 
 
+  @Test
+  @DisplayName("Stage function creation rejects a foreign stage type")
+  void foreignStageTypeForStageFunction() throws NoSuchMethodException
+  {
+    final var processor = new CustomProcessor();
+    final var method = SubclassBean.class.getMethod("log", String.class);
+
+    assertThrows(IllegalArgumentException.class,
+        () -> processor.createStageFunction(ForeignStage.class, method, new SubclassBean()));
+  }
+
+
 
 
   enum ForeignStage {
@@ -134,7 +147,7 @@ class ProcessorSubclassTest
       if (getStageFunctionFilter().filter(bean, stage, 1, null))
       {
         final DefaultStageRunnerFactory<TestStage> factory = getStageRunnerFactory(TestStage.class);
-        final StageFunction<TestStage> function = createStageFunction(method, bean);
+        final StageFunction<TestStage> function = createStageFunction(TestStage.class, method, bean);
 
         factory.addStageFunction(stage, 1, function);
         registered.add(stage + "#1");

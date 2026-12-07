@@ -42,27 +42,29 @@ class NullContractTest
   static Stream<Arguments> nullArgumentCases()
   {
     return Stream.of(
-        arguments("stageRunnerInterfaceType",
+        arguments("StageRunnerFactoryProcessor", "stageRunnerInterfaceType",
             (Executable)() -> new StageRunnerFactoryProcessor<>(null, StageDef.class)),
-        arguments("stageFunctionAnnotationType",
+        arguments("StageRunnerFactoryProcessor", "stageFunctionAnnotationType",
             (Executable)() -> new StageRunnerFactoryProcessor<>(MyRunnerInterface.class, null)),
-        arguments("stageFunctionAnnotation",
+        arguments("buildFrom", "stageFunctionAnnotation",
             (Executable)() -> StageFunctionAnnotation.buildFrom(null)),
-        arguments("conversionService",
+        arguments("setConversionService", "conversionService",
             (Executable)() -> processor().setConversionService(null)),
-        arguments("stageFunctionFilter",
+        arguments("setStageFunctionFilter", "stageFunctionFilter",
             (Executable)() -> processor().setStageFunctionFilter(null)),
-        arguments("stageFunctionNameGenerator",
+        arguments("setStageFunctionNameGenerator", "stageFunctionNameGenerator",
             (Executable)() -> processor().setStageFunctionNameGenerator(null)),
-        arguments("stageType",
-            (Executable)() -> processor().getStageRunnerFactory(null)));
+        arguments("getStageRunnerFactory", "stageType",
+            (Executable)() -> processor().getStageRunnerFactory(null)),
+        arguments("createStageFunction", "stageType",
+            (Executable)() -> processor().createStageFunction(null, Object.class.getMethod("toString"), new Object())));
   }
 
 
-  @ParameterizedTest(name = "{0}")
+  @ParameterizedTest(name = "{0}: {1}")
   @MethodSource("nullArgumentCases")
   @DisplayName("Null argument is rejected with a NullPointerException naming the parameter")
-  void nullArgument(String parameterName, Executable executable)
+  void nullArgument(@SuppressWarnings("unused") String method, String parameterName, Executable executable)
   {
     assertEquals(parameterName + " must not be null",
         assertThrows(NullPointerException.class, executable).getMessage());

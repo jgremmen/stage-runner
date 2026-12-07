@@ -142,7 +142,8 @@ The second group provides read access to the state of the processor: `getStageRu
 `getStageFunctionFilter()` and `getStageFunctionNameGenerator()`. `getStageRunnerFactory(Class)` returns the internal
 factory, typed for the given stage enum, and throws an `IllegalArgumentException` if the enum does not match the stage
 function annotation. A subclass which overrides `registerStageFunction` builds the stage function for a method and
-bean with `createStageFunction(Method, Object)`, which cannot be overridden.
+bean with `createStageFunction(Class, Method, Object)`, which cannot be overridden. Like
+`getStageRunnerFactory(Class)`, it rejects a stage enum which does not match the stage function annotation.
 
 The following subclass ignores stage function methods which are marked as `@Deprecated`. Unlike a filter, it can
 inspect the method itself:
