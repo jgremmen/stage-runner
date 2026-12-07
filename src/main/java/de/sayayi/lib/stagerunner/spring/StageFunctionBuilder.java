@@ -34,7 +34,6 @@ import java.util.Map;
  * @author Jeroen Gremmen
  * @since 0.3.0
  */
-@FunctionalInterface
 public interface StageFunctionBuilder
 {
   /**

@@ -32,7 +32,6 @@ import java.util.List;
  * @author Jeroen Gremmen
  * @since 0.3.0
  */
-@FunctionalInterface
 public interface StageRunnerProxyBuilder
 {
   /**

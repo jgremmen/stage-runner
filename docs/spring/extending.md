@@ -231,8 +231,8 @@ argument which is used as callback. The descriptor of the stage function annotat
 [`StageFunctionAnnotation`](https://javadoc.io/doc/de.sayayi.lib/stage-runner/0.4.2/de.sayayi.lib.stagerunner/de/sayayi/lib/stagerunner/spring/StageFunctionAnnotation.html),
 provides the stage enum and reads stage, order, description and name from the attributes of an annotation.
 
-Although both interfaces are annotated with `@FunctionalInterface`, their methods declare type parameters of their
-own. They cannot be implemented with lambda expressions, only with classes. Replacing both builders removes the
+Both interfaces have a single method, but it declares type parameters of its own. They are therefore not functional
+interfaces and are implemented with classes, not with lambda expressions. Replacing both builders removes the
 dependency on Byte Buddy, provided the replacements do not use it. See [Setup](setup.md#dependencies).
 
 The following builder implements stage runner interfaces with JDK dynamic proxies instead of generated classes. It
@@ -387,7 +387,7 @@ import java.util.List;
 
 public class ExtensionExample
 {
-  public static void main(String[] args)
+  static void main(String[] args)
   {
     try(var context = new AnnotationConfigApplicationContext(
         DeliveryConfiguration.class)) {
