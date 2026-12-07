@@ -5,9 +5,11 @@ Authoring conventions for examples on all pages (not rendered):
 - The word "order" is reserved for the order of a stage function and is never used for a business entity.
 - Sample values: delivery "D-1042" with bag "Ethiopia Guji" (250 g), customer "C-7" "Mila Novak"
   <mila.novak@example.com>. Customer "C-9" "Jonas Berg" <jonas.berg@example.com> is the customer whose payment is
-  declined (delivery "D-1043"). Use example.com for all e-mail addresses.
+  declined (delivery "D-1043"). Customer "C-12" "Lena Hart" has no e-mail address (empty string). Use example.com for
+  all e-mail addresses.
 - Core examples use package com.example.roastery.delivery, Spring beans com.example.roastery.delivery.steps,
-  Spring configuration com.example.roastery.config, module com.example.roastery.
+  Spring configuration com.example.roastery.config, processor extensions com.example.roastery.extension, module
+  com.example.roastery.
 - Callbacks used in examples: DeliveryLogCallback (logs stage boundaries and descriptions), a timing callback for
   performance-related examples.
 -->
@@ -255,6 +257,14 @@ functions as annotated methods of Spring beans. It uses the following types:
 `DeliveryScheduler`
 
 - A bean which dispatches due deliveries once the application context has been refreshed.
+
+`LabelPrinter`, `ThreadScopeConfiguration`
+
+- A label printer which is not thread safe, declared in a thread scope, and the configuration registering that scope.
+
+`Notifier`, `SmsNotifier`, `SmsConfiguration`
+
+- An SMS channel declared as lazy bean, used to show how the declared type of a lazy bean affects discovery.
 ///
 
 The domain types and the stage enum are shared by both variants.
@@ -262,5 +272,6 @@ The domain types and the stage enum are shared by both variants.
 ## Packages
 
 The core examples are located in the package `com.example.roastery.delivery`. The Spring variant adds the beans in
-`com.example.roastery.delivery.steps`, the configuration in `com.example.roastery.config` and the scheduler in
-`com.example.roastery.schedule`. Examples for the Java module system use the module name `com.example.roastery`.
+`com.example.roastery.delivery.steps`, the configuration in `com.example.roastery.config`, the scheduler in
+`com.example.roastery.schedule` and the SMS channel in `com.example.roastery.sms`. Examples for the Java module system
+use the module name `com.example.roastery`.
