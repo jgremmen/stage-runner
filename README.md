@@ -9,6 +9,8 @@ executing, functions can share data, inspect progress, add new work dynamically,
 
 An optional Spring integration wires stage functions directly from annotated methods on Spring managed beans.
 
+The complete user and developer manual is available at <https://lib.sayayi.de/stage-runner/>.
+
 ## Features
 
 - Type-safe stages driven by any user-defined `enum`.
@@ -28,7 +30,8 @@ An optional Spring integration wires stage functions directly from annotated met
 - Java 21 or newer.
 - Optional runtime dependencies, only required for the Spring integration:
   - Spring Framework 5.3 up to 7.1 (`spring-context`).
-  - Byte Buddy 1.15 up to 1.18 (used to generate the runner proxy and stage function classes).
+  - Byte Buddy 1.15 up to 1.18 (used by the default builders to generate the runner proxy and stage function
+    classes; not needed if both builders are replaced).
 
 ## Installation
 
@@ -133,7 +136,8 @@ Stage functions are executed in stage order. Within a stage, functions with a lo
 (defaulting to `StageFunctionConfigurer.DEFAULT_ORDER = 1000`); functions with the same stage and order are executed
 in the order they have been added.
 
-`run` returns `true` if all stage functions have been executed and `false` if the run has been aborted.
+`run` returns `true` if all stage functions have been executed and `false` if the run has been aborted. A callback
+which handles an exception lets the run continue, so `true` does not imply that every stage function has succeeded.
 
 ### Using the stage context
 
@@ -397,7 +401,8 @@ Notes:
   return type of the `@Bean` method, the bean class or the factory bean's object type) declares stage functions. A
   lazy `@Bean` method returning an interface whose implementation declares the stage functions is therefore skipped.
   Declare the implementation class as return type, or enable `setCreateLazySingletons` to instantiate all of them.
-  Beans of other scopes are not considered.
+  Beans of other scopes are only considered when exposed through a scoped proxy; their stage functions are then
+  invoked through the proxy.
 - Only beans of the application context the processor is registered in are discovered. Beans of a parent context,
   e.g. the root context of a Spring MVC application, are not.
 - Static methods are supported and registered once, even if several beans expose them.
@@ -423,8 +428,7 @@ Notes:
 
 `setConversionService` and `setCopyInterfaceMethodAnnotations` only affect the default builders and must be invoked
 before the corresponding builder exists. `setCreateLazySingletons` must be invoked before the stage functions are
-discovered. For further customization, subclass the processor and use its protected
-methods.
+discovered. For further customization, subclass the processor and use its protected methods.
 
 The generated proxy implements `FactoryAccessor`, which gives access to the underlying factory for registering
 additional stage functions programmatically:
@@ -457,6 +461,8 @@ When using the Spring integration from a named application module:
   (or add it with `--add-modules net.bytebuddy`).
 - The packages containing the stage runner interface and the beans with stage functions must be open to the library,
   because the generated stage functions and runner proxies are defined in these packages.
+- With Spring Framework 7, Apache Commons Logging is an explicit module which is not resolved automatically. Require
+  `org.apache.commons.logging` in your module (or add it with `--add-modules org.apache.commons.logging`).
 
 ```java
 module my.app {

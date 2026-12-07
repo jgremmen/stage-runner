@@ -105,6 +105,7 @@ tasks.withType(Jar).configureEach {
         'Implementation-Vendor-Id': 'de.sayayi',
         'Implementation-Title': project.name,
         'Implementation-Version': project.version,
+        'Implementation-URL': "https://lib.sayayi.de/stage-runner/${project.version.toString() - '-SNAPSHOT'}/",
         'Created-By': System.getProperty('java.version'),
         'Built-Date': new Date().format('yyyy-MM-dd HH:mm:ss')
     )
