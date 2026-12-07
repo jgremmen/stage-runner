@@ -219,10 +219,15 @@ public class StageRunnerFactoryProcessor<R>
    *                                            callback parameter is annotated with {@code @Data} or declares a
    *                                            different stage type, more than one callback parameter is declared, or a
    *                                            data name cannot be determined or is used for more than one parameter
+   * @throws NullPointerException               if {@code stageRunnerInterfaceType} or
+   *                                            {@code stageFunctionAnnotationType} is {@code null}
    */
   public StageRunnerFactoryProcessor(@NotNull Class<R> stageRunnerInterfaceType,
                                      @NotNull Class<? extends Annotation> stageFunctionAnnotationType)
   {
+    requireNonNull(stageRunnerInterfaceType, "stageRunnerInterfaceType must not be null");
+    requireNonNull(stageFunctionAnnotationType, "stageFunctionAnnotationType must not be null");
+
     var stageType =
         (stageFunctionAnnotation = StageFunctionAnnotation.buildFrom(stageFunctionAnnotationType)).getStageType();
     logger.debug("stage type = " + stageType);
@@ -1020,7 +1025,7 @@ public class StageRunnerFactoryProcessor<R>
    * @since 0.3.1
    */
   @Contract(mutates = "this")
-  public void setConversionService(ConversionService conversionService)
+  public void setConversionService(@NotNull ConversionService conversionService)
   {
     requireNonNull(conversionService, "conversionService must not be null");
 

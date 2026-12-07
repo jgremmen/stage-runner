@@ -31,6 +31,7 @@ import static de.sayayi.lib.stagerunner.StageFunctionConfigurer.DEFAULT_ORDER;
 import static java.lang.annotation.ElementType.ANNOTATION_TYPE;
 import static java.lang.annotation.ElementType.METHOD;
 import static java.lang.annotation.RetentionPolicy.RUNTIME;
+import static java.util.Objects.requireNonNull;
 import static org.springframework.util.StringUtils.hasLength;
 
 
@@ -255,11 +256,14 @@ public final class StageFunctionAnnotation
    *                                            run time, cannot be applied to methods, the mandatory {@code @Stage}
    *                                            property is missing, a meta annotation is declared more than once or
    *                                            a property has an unsupported return type
+   * @throws NullPointerException               if {@code stageFunctionAnnotation} is {@code null}
    */
   @Contract(pure = true)
   @SuppressWarnings("unchecked")
   public static @NotNull StageFunctionAnnotation buildFrom(@NotNull Class<? extends Annotation> stageFunctionAnnotation)
   {
+    requireNonNull(stageFunctionAnnotation, "stageFunctionAnnotation must not be null");
+
     // without runtime retention the annotation is invisible at run time and no stage function would ever be found
     final var retention = stageFunctionAnnotation.getAnnotation(Retention.class);
     if (retention == null || retention.value() != RUNTIME)
