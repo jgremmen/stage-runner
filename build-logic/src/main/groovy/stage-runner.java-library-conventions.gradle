@@ -147,11 +147,6 @@ tasks.withType(Jar).configureEach {
 }
 
 
-tasks.named('jar') {
-  dependsOn 'test'
-}
-
-
 tasks.named('javadoc', Javadoc) {
   options.addStringOption('Xdoclint:none', '-quiet')
 }

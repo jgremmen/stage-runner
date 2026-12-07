@@ -80,6 +80,13 @@ publishing {
 }
 
 
+// artifacts are only published after all checks have passed; this covers the snapshot repository as well as the
+// project local repository, which the Maven Central Portal release is built from
+tasks.withType(PublishToMavenRepository).configureEach {
+  dependsOn 'check'
+}
+
+
 // the project version is set by the build script, after this convention plugin has been applied
 afterEvaluate {
   def snapshot = version.toString().endsWith('-SNAPSHOT')
