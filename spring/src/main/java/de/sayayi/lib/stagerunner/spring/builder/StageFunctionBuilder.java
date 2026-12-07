@@ -230,7 +230,7 @@ public final class StageFunctionBuilder extends AbstractBuilder
           .getDeclaredConstructor(Object.class, ConversionService.class, TypeDescriptor[].class)
           .newInstance(bean, conversionService, Arrays
               .stream(parameters)
-              .map(p -> p instanceof DataBinding db && db.isConvertable() ? db.type : null)
+              .map(p -> p instanceof DataBinding db && db.isConvertible() ? db.type : null)
               .toArray(TypeDescriptor[]::new));
     } catch(StageRunnerConfigurationException ex) {
       throw ex;
@@ -688,7 +688,7 @@ public final class StageFunctionBuilder extends AbstractBuilder
       return TypeQualifier.ASSIGNABLE;
 
     if (conversionService.canConvert(new TypeDescriptor(dataType, null, null), parameterType))
-      return TypeQualifier.CONVERTABLE;
+      return TypeQualifier.CONVERTIBLE;
 
     return null;
   }
@@ -780,8 +780,8 @@ public final class StageFunctionBuilder extends AbstractBuilder
      * @return  {@code true} if a conversion is required, {@code false} otherwise
      */
     @Contract(pure = true)
-    boolean isConvertable() {
-      return qualifier == TypeQualifier.CONVERTABLE;
+    boolean isConvertible() {
+      return qualifier == TypeQualifier.CONVERTIBLE;
     }
 
 
@@ -851,7 +851,7 @@ public final class StageFunctionBuilder extends AbstractBuilder
     ASSIGNABLE,
 
     /** The data value can be converted into the parameter type through the {@link ConversionService}. */
-    CONVERTABLE,
+    CONVERTIBLE,
 
     /** The parameter is declared as {@link Object} and therefore accepts any data value. */
     ANYTHING
@@ -976,7 +976,7 @@ public final class StageFunctionBuilder extends AbstractBuilder
         {
           final var dataName = parameter.name;
 
-          if (!parameter.isConvertable())
+          if (!parameter.isConvertible())
           {
             // context.getData(dataName)
             stackManipulations.add(MethodVariableAccess.REFERENCE.loadFrom(1));
