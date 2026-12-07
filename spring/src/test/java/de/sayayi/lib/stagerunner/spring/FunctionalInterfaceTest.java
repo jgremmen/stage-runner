@@ -21,6 +21,9 @@ import de.sayayi.lib.stagerunner.exception.StageRunnerConfigurationException;
 import de.sayayi.lib.stagerunner.spring.annotation.Data;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -28,8 +31,11 @@ import org.springframework.context.annotation.Configuration;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Supplier;
+import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Named.named;
+import static org.junit.jupiter.params.provider.Arguments.arguments;
 
 
 /**
@@ -46,43 +52,26 @@ import static org.junit.jupiter.api.Assertions.*;
 @DisplayName("Stage runner functional interface")
 class FunctionalInterfaceTest
 {
-  @Test
-  @DisplayName("Default methods containing lambdas are ignored")
-  void lambdaInDefaultMethod() throws Exception
+  static Stream<Arguments> functionalMethodCases()
   {
-    assertFunctionalMethod(
-        RunnerWithLambda.class,
-        RunnerWithLambda.class.getMethod("run", String.class));
+    return Stream.of(
+        arguments(named("Default methods containing lambdas are ignored", RunnerWithLambda.class),
+            RunnerWithLambda.class),
+        arguments(named("Static and private methods are ignored", RunnerWithStatic.class), RunnerWithStatic.class),
+        arguments(named("Redeclared Object methods are ignored", RunnerWithObjectMethods.class),
+            RunnerWithObjectMethods.class),
+        arguments(named("Abstract method inherited from a super-interface is detected", InheritingRunner.class),
+            BaseRunner.class));
   }
 
 
-  @Test
-  @DisplayName("Static and private methods are ignored")
-  void staticAndPrivateMethods() throws Exception
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("functionalMethodCases")
+  @DisplayName("Functional method run(String) is detected")
+  void functionalMethod(Class<?> interfaceType, Class<?> declaringType) throws NoSuchMethodException
   {
-    assertFunctionalMethod(
-        RunnerWithStatic.class,
-        RunnerWithStatic.class.getMethod("run", String.class));
-  }
-
-
-  @Test
-  @DisplayName("Redeclared Object methods are ignored")
-  void objectMethods() throws Exception
-  {
-    assertFunctionalMethod(
-        RunnerWithObjectMethods.class,
-        RunnerWithObjectMethods.class.getMethod("run", String.class));
-  }
-
-
-  @Test
-  @DisplayName("Abstract method inherited from a super-interface is detected")
-  void inheritedMethod() throws Exception
-  {
-    assertFunctionalMethod(
-        InheritingRunner.class,
-        BaseRunner.class.getMethod("run", String.class));
+    assertEquals(declaringType.getMethod("run", String.class),
+        processor(interfaceType).getStageRunnerInterfaceMethod());
   }
 
 
@@ -97,23 +86,23 @@ class FunctionalInterfaceTest
   }
 
 
-  @Test
-  @DisplayName("Interface with more than one abstract method is rejected")
-  void twoAbstractMethods()
+  static Stream<Arguments> invalidInterfaceCases()
   {
-    final var exception =
-        assertThrows(StageRunnerConfigurationException.class, () -> processor(TwoMethodRunner.class));
-    assertEquals(TwoMethodRunner.class.getName() + " is not a functional interface", exception.getMessage());
+    return Stream.of(
+        arguments(named("Interface with more than one abstract method", TwoMethodRunner.class),
+            " is not a functional interface"),
+        arguments(named("Interface with a static method only", StaticOnlyRunner.class), " has no functional method"));
   }
 
 
-  @Test
-  @DisplayName("Interface with a static method only is rejected")
-  void staticMethodOnly()
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("invalidInterfaceCases")
+  @DisplayName("Interface without exactly one functional method is rejected")
+  void invalidInterface(Class<?> interfaceType, String messageSuffix)
   {
-    final var exception =
-        assertThrows(StageRunnerConfigurationException.class, () -> processor(StaticOnlyRunner.class));
-    assertEquals(StaticOnlyRunner.class.getName() + " has no functional method", exception.getMessage());
+    final var exception = assertThrows(StageRunnerConfigurationException.class, () -> processor(interfaceType));
+
+    assertEquals(interfaceType.getName() + messageSuffix, exception.getMessage());
   }
 
 
@@ -162,11 +151,6 @@ class FunctionalInterfaceTest
       assertTrue(context.getBean(InheritingRunner.class).run("bar"));
       assertEquals(List.of("bar"), context.getBean(InheritingBean.class).log);
     }
-  }
-
-
-  private static void assertFunctionalMethod(Class<?> interfaceType, Object expectedMethod) {
-    assertEquals(expectedMethod, processor(interfaceType).getStageRunnerInterfaceMethod());
   }
 
 
