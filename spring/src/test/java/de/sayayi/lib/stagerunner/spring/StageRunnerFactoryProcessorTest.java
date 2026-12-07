@@ -42,6 +42,7 @@ import static org.junit.jupiter.api.Assertions.*;
  *
  * @since 0.3.0
  */
+@DisplayName("Stage runner factory processor in an application context")
 @SpringJUnitConfig(StageRunnerFactoryProcessorTest.StageConfiguration.class)
 class StageRunnerFactoryProcessorTest
 {
@@ -58,8 +59,8 @@ class StageRunnerFactoryProcessorTest
 
 
   @Test
-  @DisplayName("Functional interface check")
-  void functionalInterface() throws Exception
+  @DisplayName("Functional method with an object, a generic list and a primitive parameter is detected")
+  void functionalMethodWithMixedParameters() throws Exception
   {
     assertEquals(
         MyRunnerInterface.class.getMethod("run", String.class, List.class, int.class),
